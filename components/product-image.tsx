@@ -11,6 +11,7 @@ interface ProductImageProps {
   alt: string
   sizes?: string
   priority?: boolean
+  fit?: "cover" | "contain"
   className?: string
   imageClassName?: string
 }
@@ -20,13 +21,14 @@ export function ProductImage({
   alt,
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
   priority = false,
+  fit = "cover",
   className,
   imageClassName,
 }: ProductImageProps) {
-  const [loaded, setLoaded] = React.useState(false)
+  const [loaded, setLoaded] = React.useState(priority)
 
   return (
-    <div className={cn("relative overflow-hidden bg-muted", className)}>
+    <div className={cn("relative overflow-hidden bg-secondary", className)}>
       {!loaded && (
         <SkeletonBox className="pointer-events-none absolute inset-0 size-full rounded-none" />
       )}
@@ -39,7 +41,8 @@ export function ProductImage({
         loading={priority ? "eager" : "lazy"}
         onLoad={() => setLoaded(true)}
         className={cn(
-          "object-cover transition-opacity duration-300",
+          fit === "contain" ? "object-contain" : "object-cover",
+          !priority && "transition-opacity duration-300",
           loaded ? "opacity-100" : "opacity-0",
           imageClassName
         )}

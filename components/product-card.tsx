@@ -1,14 +1,12 @@
 "use client"
 
-import { PlusIcon, StarIcon } from "lucide-react"
+import { PlusIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { ViewTransition } from "react"
 
 import { useCart } from "@/components/cart-provider"
 import { ProductImage } from "@/components/product-image"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { toast } from "@/components/ui/toast"
 import { getLocalized, type Product } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
@@ -29,7 +27,6 @@ export function ProductCard({
   const feedback = useFeedback("pop")
 
   const title = getLocalized(product.name, locale)
-  const shortDesc = getLocalized(product.shortDescription, locale)
 
   const handleQuickAdd = (event: React.MouseEvent) => {
     event.preventDefault()
@@ -54,84 +51,62 @@ export function ProductCard({
   }
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden p-0 transition-shadow hover:shadow-md">
-      <Link
-        href={`/products/${product.slug}`}
-        className="relative block aspect-[4/3] w-full overflow-hidden bg-muted"
-      >
-        <ViewTransition name={`product-image-${product.slug}`}>
-          <ProductImage
-            src={product.images[0]}
-            alt={title}
-            priority={priority}
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="size-full"
-            imageClassName="transition-transform duration-500 group-hover:scale-105"
-          />
-        </ViewTransition>
-        <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-          {product.badge ? (
-            <Badge variant="default" className="shadow-xs">
-              {getLocalized(product.badge, locale)}
-            </Badge>
-          ) : (
-            <span />
-          )}
-          <Badge
-            variant="secondary"
-            className="bg-background/85 backdrop-blur-xs"
-          >
-            {product.capacityLabel}
-          </Badge>
-        </div>
-      </Link>
+    <article className="group flex h-full flex-col gap-3">
+      <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-secondary">
+        <Link
+          href={`/products/${product.slug}`}
+          className="block size-full"
+          aria-label={title}
+        >
+          <ViewTransition name={`product-image-${product.slug}`}>
+            <ProductImage
+              src={product.images[0]}
+              alt={title}
+              priority={priority}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="size-full"
+              imageClassName="transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </ViewTransition>
+        </Link>
 
-      <CardContent className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span className="font-medium">{product.brand}</span>
-          <span className="inline-flex items-center gap-1">
-            <StarIcon className="size-3.5 fill-foreground text-foreground" />
-            <span>{product.rating.toFixed(1)}</span>
-            <span>({product.reviewCount})</span>
-          </span>
+        <div className="absolute end-3 bottom-3">
+          <Button
+            type="button"
+            variant="secondary"
+            size="icon-sm"
+            aria-label={`${tCommon("addToCart")} ${title}`}
+            onClick={handleQuickAdd}
+          >
+            <PlusIcon />
+          </Button>
         </div>
+      </div>
+
+      <div className="flex flex-1 flex-col gap-1">
+        <p className="text-xs text-muted-foreground">
+          {product.brand} · {product.capacityLabel}
+        </p>
 
         <Link href={`/products/${product.slug}`} className="block">
           <ViewTransition name={`product-title-${product.slug}`}>
-            <h3 className="line-clamp-2 text-base font-semibold leading-snug tracking-tight group-hover:underline">
+            <h3 className="line-clamp-2 text-sm font-medium leading-snug text-foreground underline-offset-4 group-hover:underline sm:text-base">
               {title}
             </h3>
           </ViewTransition>
         </Link>
 
-        <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          {shortDesc}
-        </p>
-      </CardContent>
-
-      <CardFooter className="mt-auto flex items-center justify-between gap-2 border-t px-4 py-3">
-        <div className="flex flex-col">
-          <span className="font-mono text-sm font-bold sm:text-base">
+        <div className="mt-0.5 flex flex-wrap items-baseline gap-2">
+          <span className="font-mono text-sm font-semibold tabular-nums text-foreground">
             {formatPkr(product.pricePkr, locale)}
           </span>
           {product.compareAtPkr && (
-            <span className="font-mono text-xs text-muted-foreground line-through">
+            <span className="font-mono text-xs tabular-nums text-muted-foreground line-through">
               {formatPkr(product.compareAtPkr, locale)}
             </span>
           )}
         </div>
-
-        <Button
-          type="button"
-          size="sm"
-          aria-label={`${tCommon("addToCart")} ${title}`}
-          onClick={handleQuickAdd}
-        >
-          <PlusIcon data-icon="inline-start" />
-          <span className="hidden sm:inline">{tCommon("addToCart")}</span>
-          <span className="sm:hidden">{locale === "ur" ? "شامل" : "Add"}</span>
-        </Button>
-      </CardFooter>
-    </Card>
+      </div>
+    </article>
   )
 }

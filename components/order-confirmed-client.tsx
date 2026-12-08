@@ -44,7 +44,7 @@ export function OrderConfirmedClient() {
   if (!order) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-        <Empty className="rounded-2xl border py-14">
+        <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <ShoppingBagIcon />
@@ -63,48 +63,48 @@ export function OrderConfirmedClient() {
   }
 
   const whatsAppSummary = buildWhatsAppUrl(
-    `Order ${order.id} — ${order.customer.fullName} (${order.customer.city})\nItems:\n${order.items
+    `Order ${order.id} - ${order.customer.fullName} (${order.customer.city})\nItems:\n${order.items
       .map((i) => `- ${i.quantity}x ${i.nameEn}`)
       .join("\n")}\nTotal: ${formatPkr(order.totalPkr, "en")}`
   )
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12 sm:px-6 lg:py-16">
       <div className="flex flex-col items-center gap-3 text-center">
-        <div className="inline-flex size-14 items-center justify-center rounded-full bg-secondary">
-          <CheckCircle2Icon className="size-7" />
-        </div>
+        <CheckCircle2Icon className="size-10 text-foreground" />
         <Badge variant="secondary">{t("status")}</Badge>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {t("title")}
         </h1>
-        <p className="max-w-lg text-sm text-muted-foreground">
+        <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
           {t("subtitle")}
         </p>
       </div>
 
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between gap-4">
-          <div>
-            <CardDescription>{t("orderId")}</CardDescription>
-            <CardTitle className="font-mono text-lg">{order.id}</CardTitle>
+        <CardHeader>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-0.5">
+              <CardDescription>{t("orderId")}</CardDescription>
+              <CardTitle className="font-mono text-lg">{order.id}</CardTitle>
+            </div>
+            <Badge variant="outline">{order.paymentMethod.toUpperCase()}</Badge>
           </div>
-          <Badge variant="outline" className="uppercase">
-            {order.paymentMethod}
-          </Badge>
         </CardHeader>
-        <CardContent className="flex flex-col gap-5">
-          <div className="grid gap-4 rounded-xl bg-muted/50 p-4 text-sm sm:grid-cols-2">
+        <CardContent className="flex flex-col gap-6">
+          <div className="grid gap-4 rounded-2xl bg-muted/50 p-4 text-sm sm:grid-cols-2">
             <div className="flex flex-col gap-1">
               <span className="text-xs font-medium text-muted-foreground">
                 {t("deliveryTo")}
               </span>
-              <span className="font-medium">{order.customer.fullName}</span>
+              <span className="font-medium text-foreground">
+                {order.customer.fullName}
+              </span>
               <span className="text-muted-foreground">
                 {order.customer.address}, {order.customer.city},{" "}
                 {order.customer.province}
               </span>
-              <span dir="ltr" className="w-fit text-muted-foreground">
+              <span dir="ltr" className="w-fit font-mono text-xs text-muted-foreground">
                 {order.customer.phone}
               </span>
             </div>
@@ -112,7 +112,7 @@ export function OrderConfirmedClient() {
               <span className="text-xs font-medium text-muted-foreground">
                 {t("paymentVia")}
               </span>
-              <span className="font-medium uppercase">
+              <span className="font-medium uppercase text-foreground">
                 {order.paymentMethod}
               </span>
               <span className="text-muted-foreground">
@@ -128,10 +128,10 @@ export function OrderConfirmedClient() {
                 className="flex items-center justify-between gap-2"
               >
                 <span>
-                  {item.quantity} ×{" "}
+                  {item.quantity} x{" "}
                   {locale === "ur" ? item.nameUr : item.nameEn}
                 </span>
-                <span className="font-mono font-medium">
+                <span className="font-mono font-medium tabular-nums">
                   {formatPkr(item.pricePkr * item.quantity, locale)}
                 </span>
               </div>
@@ -140,15 +140,16 @@ export function OrderConfirmedClient() {
 
           <Separator />
 
-          <div className="flex items-center justify-between text-base font-bold">
+          <div className="flex items-center justify-between text-base font-semibold">
             <span>{locale === "ur" ? "کل رقم" : "Total"}</span>
-            <span className="font-mono">
+            <span className="font-mono tabular-nums">
               {formatPkr(order.totalPkr, locale)}
             </span>
           </div>
 
           <div className="grid gap-2.5 sm:grid-cols-3">
             <Button
+              className="w-full"
               render={
                 <a
                   href={whatsAppSummary}
@@ -160,8 +161,16 @@ export function OrderConfirmedClient() {
               <MessageCircleIcon data-icon="inline-start" />
               {t("sendWhatsAppReceipt")}
             </Button>
-            <CalBookingButton label={t("bookInstall")} variant="outline" />
-            <Button variant="secondary" render={<Link href="/shop" />}>
+            <CalBookingButton
+              label={t("bookInstall")}
+              variant="outline"
+              className="w-full"
+            />
+            <Button
+              variant="secondary"
+              render={<Link href="/shop" />}
+              className="w-full"
+            >
               {t("continueShopping")}
             </Button>
           </div>

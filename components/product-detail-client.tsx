@@ -7,7 +7,6 @@ import {
   PlusIcon,
   ShieldCheckIcon,
   ShoppingBagIcon,
-  StarIcon,
   TruckIcon,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
@@ -18,7 +17,6 @@ import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { useCart } from "@/components/cart-provider"
 import { ProductCard } from "@/components/product-card"
 import { ProductImage } from "@/components/product-image"
-import { Badge } from "@/components/ui/badge"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -28,7 +26,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import {
   Table,
@@ -70,9 +67,7 @@ export function ProductDetailClient({
   const title = getLocalized(product.name, locale)
   const description = getLocalized(product.description, locale)
   const category = getCategoryBySlug(product.category)
-  const savings = product.compareAtPkr
-    ? product.compareAtPkr - product.pricePkr
-    : 0
+  const topSpecs = product.specs.slice(0, 3)
 
   const addPayload = {
     productId: product.id,
@@ -88,7 +83,7 @@ export function ProductDetailClient({
     feedback("pop")
     addItem(addPayload, quantity)
     toast.success(tCommon("addedToCart"), {
-      description: `${quantity} × ${title}`,
+      description: `${quantity} x ${title}`,
       action: {
         label: locale === "ur" ? "کارٹ دیکھیں" : "View Cart",
         onAction: () => setDrawerOpen(true),
@@ -104,282 +99,324 @@ export function ProductDetailClient({
 
   const whatsAppHref = buildWhatsAppUrl(
     locale === "ur"
-      ? `السلام علیکم اسمارٹ سن پاور، مجھے یہ پروڈکٹ آرڈر کرنی ہے: ${title} (تعداد: ${quantity}) — قیمت: ${formatPkr(product.pricePkr * quantity, "ur")}`
-      : `Assalam-o-Alaikum SmartSunPower, I would like to order: ${title} (Qty: ${quantity}) — Est. Total: ${formatPkr(product.pricePkr * quantity, "en")}`
+      ? `السلام علیکم اسمارٹ سن پاور، مجھے یہ پروڈکٹ آرڈر کرنی ہے: ${title} (تعداد: ${quantity})، قیمت: ${formatPkr(product.pricePkr * quantity, "ur")}`
+      : `Assalam-o-Alaikum SmartSunPower, I would like to order: ${title} (Qty: ${quantity}), Est. Total: ${formatPkr(product.pricePkr * quantity, "en")}`
   )
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-6 sm:px-6 sm:py-10">
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink render={<Link href="/" />}>
-              {tNav("home")}
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink render={<Link href="/shop" />}>
-              {tNav("shop")}
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          {category && (
-            <>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink render={<Link href={`/shop/${category.slug}`} />}>
-                  {getLocalized(category.name, locale)}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-            </>
-          )}
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{title}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+    <div className="mx-auto flex max-w-7xl flex-col gap-14 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <div className="flex flex-col gap-8">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink render={<Link href="/" />}>
+                {tNav("home")}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink render={<Link href="/shop" />}>
+                {tNav("shop")}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            {category && (
+              <>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbLink
+                    render={<Link href={`/shop/${category.slug}`} />}
+                  >
+                    {getLocalized(category.name, locale)}
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+              </>
+            )}
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>{title}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
 
-      <div className="grid gap-8 lg:grid-cols-12">
-        {/* Image gallery with React ViewTransition */}
-        <div className="flex flex-col gap-3 lg:col-span-6">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border bg-muted">
-            <ViewTransition name={`product-image-${product.slug}`}>
-              <ProductImage
-                src={product.images[selectedImage] ?? product.images[0]}
-                alt={title}
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="size-full"
-              />
-            </ViewTransition>
-          </div>
-          {product.images.length > 1 && (
-            <div className="flex gap-2.5 overflow-x-auto pb-1">
-              {product.images.map((img, idx) => (
-                <button
-                  key={img + idx}
-                  type="button"
-                  aria-label={`View image ${idx + 1} for ${title}`}
-                  onClick={() => {
-                    feedback("tick")
-                    setSelectedImage(idx)
-                  }}
-                  className={cn(
-                    "relative size-20 shrink-0 overflow-hidden rounded-xl border transition-all",
-                    selectedImage === idx
-                      ? "ring-2 ring-foreground"
-                      : "opacity-70 hover:opacity-100"
-                  )}
-                >
-                  <ProductImage
-                    src={img}
-                    alt={`${title} ${idx + 1}`}
-                    sizes="80px"
-                    className="size-full"
-                  />
-                </button>
-              ))}
+        <div className="flex flex-col gap-10 lg:grid lg:grid-cols-12 lg:items-start lg:gap-14">
+          <div className="flex flex-col gap-4 lg:sticky lg:top-24 lg:col-span-6">
+            <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-secondary">
+              <ViewTransition name={`product-image-${product.slug}`}>
+                <ProductImage
+                  src={product.images[selectedImage] ?? product.images[0]}
+                  alt={title}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="size-full"
+                />
+              </ViewTransition>
             </div>
-          )}
-        </div>
-
-        {/* Purchase panel */}
-        <div className="flex flex-col gap-5 lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">{product.brand}</Badge>
-            <Badge variant="outline">{product.capacityLabel}</Badge>
-            {product.inStock && (
-              <Badge variant="secondary">{tCommon("inStock")}</Badge>
-            )}
-            <span className="ms-auto inline-flex items-center gap-1 text-sm font-medium">
-              <StarIcon className="size-4 fill-foreground text-foreground" />
-              {product.rating.toFixed(1)}
-              <span className="text-muted-foreground">
-                ({product.reviewCount})
-              </span>
-            </span>
-          </div>
-
-          <ViewTransition name={`product-title-${product.slug}`}>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              {title}
-            </h1>
-          </ViewTransition>
-
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {description}
-          </p>
-
-          <div className="flex flex-wrap items-baseline gap-3">
-            <span className="font-mono text-2xl font-bold sm:text-3xl">
-              {formatPkr(product.pricePkr, locale)}
-            </span>
-            {product.compareAtPkr && (
-              <span className="font-mono text-base text-muted-foreground line-through">
-                {formatPkr(product.compareAtPkr, locale)}
-              </span>
-            )}
-            {savings > 0 && (
-              <Badge variant="secondary">
-                {t("saveAmount", { amount: formatPkr(savings, locale) })}
-              </Badge>
-            )}
-          </div>
-
-          <Separator />
-
-          {/* Quantity & primary actions */}
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-3">
-              <span className="text-sm font-medium">{t("quantity")}</span>
-              <div className="inline-flex items-center rounded-xl border bg-card">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Decrease product quantity"
-                  onClick={() => {
-                    feedback("tick")
-                    setQuantity((q) => Math.max(1, q - 1))
-                  }}
-                >
-                  <MinusIcon />
-                </Button>
-                <span className="min-w-10 text-center font-mono text-sm font-semibold">
-                  {quantity}
-                </span>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Increase product quantity"
-                  onClick={() => {
-                    feedback("tick")
-                    setQuantity((q) => Math.min(50, q + 1))
-                  }}
-                >
-                  <PlusIcon />
-                </Button>
+            {product.images.length > 1 && (
+              <div className="flex gap-3 overflow-x-auto pb-1">
+                {product.images.map((img, idx) => (
+                  <button
+                    key={img + idx}
+                    type="button"
+                    aria-label={`View image ${idx + 1} for ${title}`}
+                    onClick={() => {
+                      feedback("tick")
+                      setSelectedImage(idx)
+                    }}
+                    className={cn(
+                      "relative size-20 shrink-0 overflow-hidden rounded-xl bg-secondary transition-opacity",
+                      selectedImage === idx
+                        ? "ring-2 ring-foreground"
+                        : "opacity-65 hover:opacity-100"
+                    )}
+                  >
+                    <ProductImage
+                      src={img}
+                      alt={`${title} ${idx + 1}`}
+                      sizes="80px"
+                      className="size-full"
+                    />
+                  </button>
+                ))}
               </div>
-              <span className="ms-auto font-mono text-sm text-muted-foreground">
-                {formatPkr(product.pricePkr * quantity, locale)}
+            )}
+          </div>
+
+          <div className="flex flex-col gap-6 lg:col-span-6">
+            <div className="flex flex-col gap-2">
+              <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
+                {product.brand} · {product.capacityLabel}
+              </p>
+              <ViewTransition name={`product-title-${product.slug}`}>
+                <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                  {title}
+                </h1>
+              </ViewTransition>
+            </div>
+
+            <div className="flex flex-wrap items-baseline gap-3">
+              <span className="font-mono text-2xl font-semibold tabular-nums sm:text-3xl">
+                {formatPkr(product.pricePkr, locale)}
+              </span>
+              {product.compareAtPkr && (
+                <span className="font-mono text-base tabular-nums text-muted-foreground line-through">
+                  {formatPkr(product.compareAtPkr, locale)}
+                </span>
+              )}
+              <span className="text-xs font-medium text-muted-foreground">
+                {product.inStock ? tCommon("inStock") : tCommon("outOfStock")}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <Button size="lg" onClick={handleAddToCart}>
-                <ShoppingBagIcon data-icon="inline-start" />
-                {tCommon("addToCart")}
-              </Button>
-              <Button size="lg" variant="secondary" onClick={handleBuyNow}>
-                {tCommon("buyNow")}
-              </Button>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {description}
+            </p>
+
+            {topSpecs.length > 0 && (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {topSpecs.map((spec) => (
+                  <div
+                    key={spec.label.en}
+                    className="flex flex-col gap-1 rounded-2xl bg-muted/60 p-3.5"
+                  >
+                    <span className="text-xs text-muted-foreground">
+                      {getLocalized(spec.label, locale)}
+                    </span>
+                    <span className="text-sm font-medium text-foreground">
+                      {getLocalized(spec.value, locale)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <Separator />
+
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-4">
+                <span className="text-sm font-medium text-foreground">
+                  {t("quantity")}
+                </span>
+                <div className="inline-flex items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    aria-label="Decrease product quantity"
+                    onClick={() => {
+                      feedback("tick")
+                      setQuantity((q) => Math.max(1, q - 1))
+                    }}
+                  >
+                    <MinusIcon />
+                  </Button>
+                  <span className="min-w-8 text-center font-mono text-sm font-medium tabular-nums">
+                    {quantity}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    aria-label="Increase product quantity"
+                    onClick={() => {
+                      feedback("tick")
+                      setQuantity((q) => Math.min(50, q + 1))
+                    }}
+                  >
+                    <PlusIcon />
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2.5">
+                <Button
+                  size="lg"
+                  onClick={handleAddToCart}
+                  className="w-full"
+                >
+                  <ShoppingBagIcon data-icon="inline-start" />
+                  {tCommon("addToCart")} ·{" "}
+                  {formatPkr(product.pricePkr * quantity, locale)}
+                </Button>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <Button
+                    size="lg"
+                    variant="secondary"
+                    onClick={handleBuyNow}
+                    className="w-full"
+                  >
+                    {tCommon("buyNow")}
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="w-full"
+                    render={
+                      <a
+                        href={whatsAppHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      />
+                    }
+                  >
+                    <MessageCircleIcon data-icon="inline-start" />
+                    {tCommon("orderViaWhatsApp")}
+                  </Button>
+                </div>
+                <CalBookingButton
+                  label={tCommon("bookConsultation")}
+                  variant="ghost"
+                  size="sm"
+                  className="w-fit"
+                />
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <Button
-                size="lg"
-                variant="outline"
-                render={
-                  <a
-                    href={whatsAppHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                }
-              >
-                <MessageCircleIcon data-icon="inline-start" />
-                {tCommon("orderViaWhatsApp")}
-              </Button>
-              <CalBookingButton
-                label={tCommon("bookConsultation")}
-                variant="outline"
-                size="lg"
-              />
-            </div>
-          </div>
+            <Separator />
 
-          {/* Trust cards */}
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Card className="p-0">
-              <CardContent className="flex items-start gap-3 p-4">
-                <ShieldCheckIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div className="flex items-start gap-3">
+                <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-semibold">{t("warranty")}</span>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-xs font-medium text-foreground">
+                    {t("warranty")}
+                  </span>
+                  <span className="text-xs leading-relaxed text-muted-foreground">
                     {getLocalized(product.warranty, locale)}
                   </span>
                 </div>
-              </CardContent>
-            </Card>
-            <Card className="p-0">
-              <CardContent className="flex items-start gap-3 p-4">
-                <TruckIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+              </div>
+              <div className="flex items-start gap-3">
+                <TruckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-semibold">{t("delivery")}</span>
-                  <span className="text-xs text-muted-foreground">
+                  <span className="text-xs font-medium text-foreground">
+                    {t("delivery")}
+                  </span>
+                  <span className="text-xs leading-relaxed text-muted-foreground">
                     {t("deliveryNote")}
                   </span>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Specs & highlights tabs */}
+      <Separator />
+
       <Tabs defaultValue="specs" className="w-full">
         <TabsList>
           <TabsTrigger value="specs">{t("specifications")}</TabsTrigger>
           <TabsTrigger value="highlights">{t("highlights")}</TabsTrigger>
         </TabsList>
-        <TabsContent value="specs" className="mt-4">
-          <Card className="p-0">
-            <CardContent className="p-0">
+
+        <TabsContent value="specs" className="mt-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="min-w-0 rounded-3xl bg-muted/40 p-5 sm:p-8 lg:col-span-7">
+              <h2 className="mb-4 text-lg font-semibold tracking-tight text-foreground">
+                {title}
+              </h2>
               <Table>
                 <TableBody>
                   {product.specs.map((spec) => (
                     <TableRow key={spec.label.en}>
-                      <TableCell className="w-2/5 font-medium text-muted-foreground">
+                      <TableCell className="whitespace-normal text-muted-foreground">
                         {getLocalized(spec.label, locale)}
                       </TableCell>
-                      <TableCell className="font-medium">
+                      <TableCell className="whitespace-normal text-end font-medium text-foreground">
                         {getLocalized(spec.value, locale)}
                       </TableCell>
                     </TableRow>
                   ))}
+                  <TableRow>
+                    <TableCell className="whitespace-normal text-muted-foreground">
+                      {t("warranty")}
+                    </TableCell>
+                    <TableCell className="whitespace-normal text-end font-medium text-foreground">
+                      {getLocalized(product.warranty, locale)}
+                    </TableCell>
+                  </TableRow>
                 </TableBody>
               </Table>
-            </CardContent>
-          </Card>
+            </div>
+            <div className="relative aspect-square w-full min-w-0 overflow-hidden rounded-3xl bg-secondary lg:col-span-5">
+              <ProductImage
+                src={product.images[0]}
+                alt={title}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="size-full"
+              />
+            </div>
+          </div>
         </TabsContent>
-        <TabsContent value="highlights" className="mt-4">
-          <Card className="p-0">
-            <CardContent className="flex flex-col gap-3 p-5">
-              {product.highlights.map((item) => (
-                <div key={item.en} className="flex items-start gap-2.5 text-sm">
-                  <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                  <span>{getLocalized(item, locale)}</span>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+
+        <TabsContent value="highlights" className="mt-8">
+          <div className="flex max-w-2xl flex-col gap-4">
+            {product.highlights.map((item) => (
+              <div key={item.en} className="flex items-start gap-3 text-sm sm:text-base">
+                <CheckCircle2Icon className="mt-1 size-4 shrink-0 text-muted-foreground" />
+                <span className="leading-relaxed text-foreground">
+                  {getLocalized(item, locale)}
+                </span>
+              </div>
+            ))}
+          </div>
         </TabsContent>
       </Tabs>
 
-      {/* Related products */}
       {related.length > 0 && (
-        <section className="flex flex-col gap-5">
-          <h2 className="text-xl font-bold tracking-tight">
-            {t("relatedTitle")}
-          </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <ProductCard key={item.id} product={item} />
-            ))}
-          </div>
-        </section>
+        <>
+          <Separator />
+          <section className="flex flex-col gap-8">
+            <h2 className="text-2xl font-semibold tracking-tight">
+              {t("relatedTitle")}
+            </h2>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => (
+                <ProductCard key={item.id} product={item} />
+              ))}
+            </div>
+          </section>
+        </>
       )}
     </div>
   )

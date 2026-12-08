@@ -4,9 +4,8 @@ import { notFound } from "next/navigation"
 
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
 import { getLocalized } from "@/data/catalog"
 import { BLOG_POSTS, getBlogBySlug } from "@/data/content"
 import { Link } from "@/i18n/navigation"
@@ -56,7 +55,7 @@ export default async function BlogDetailPage({
   const jsonLd = buildArticleJsonLd(post, typedLocale)
 
   return (
-    <article className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
+    <article className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-10 sm:px-6 lg:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -73,27 +72,19 @@ export default async function BlogDetailPage({
       </Button>
 
       <header className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <Badge variant="secondary">
-            {getLocalized(post.category, typedLocale)}
-          </Badge>
-          <span>{post.publishedAt}</span>
-          <span>·</span>
-          <span>
-            {post.readTimeMin} {tCommon("minRead")}
-          </span>
-          <span>·</span>
-          <span>{post.author}</span>
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
+        <p className="text-xs text-muted-foreground">
+          {getLocalized(post.category, typedLocale)} · {post.publishedAt} ·{" "}
+          {post.readTimeMin} {tCommon("minRead")} · {post.author}
+        </p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {title}
         </h1>
-        <p className="text-base leading-relaxed text-muted-foreground">
+        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
           {getLocalized(post.excerpt, typedLocale)}
         </p>
       </header>
 
-      <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-secondary">
         <ProductImage
           src={post.image}
           alt={title}
@@ -121,28 +112,28 @@ export default async function BlogDetailPage({
         ))}
       </div>
 
-      <Card className="bg-muted/35">
-        <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
-          <div className="flex flex-col gap-1">
-            <h3 className="font-semibold">
-              {typedLocale === "ur"
-                ? "اپنے گھر کا درست حساب لگائیں"
-                : "Want exact PKR numbers for your roof?"}
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              {typedLocale === "ur"
-                ? "ہمارے کیلکولیٹر یا مفت انجینئرنگ کال سے فوری رہنمائی حاصل کریں۔"
-                : "Try our live Pakistan bill calculator or book a 20-minute engineering call."}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" render={<Link href="/calculator" />}>
-              {typedLocale === "ur" ? "کیلکولیٹر" : "Calculator"}
-            </Button>
-            <CalBookingButton label={tCommon("bookConsultation")} />
-          </div>
-        </CardContent>
-      </Card>
+      <Separator />
+
+      <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-1">
+          <h3 className="text-base font-semibold">
+            {typedLocale === "ur"
+              ? "اپنے گھر کا درست حساب لگائیں"
+              : "Want exact PKR numbers for your roof?"}
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            {typedLocale === "ur"
+              ? "ہمارے کیلکولیٹر یا مفت انجینئرنگ کال سے فوری رہنمائی حاصل کریں۔"
+              : "Try our sizing estimator or book a free 20-minute engineering call."}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2.5">
+          <Button variant="outline" render={<Link href="/calculator" />}>
+            {typedLocale === "ur" ? "کیلکولیٹر" : "Calculator"}
+          </Button>
+          <CalBookingButton label={tCommon("bookConsultation")} />
+        </div>
+      </div>
     </article>
   )
 }

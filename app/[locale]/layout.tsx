@@ -35,7 +35,7 @@ const notoUrdu = Noto_Sans_Arabic({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
+    default: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.tagline,
@@ -82,7 +82,7 @@ export default async function LocaleLayout({
         />
         <NextIntlClientProvider messages={messages}>
           <Providers>
-            <div className="flex min-h-dvh flex-col">
+            <div className="flex min-h-dvh flex-col overflow-x-clip">
               <SiteHeader />
               <main className="flex-1">{children}</main>
               <SiteFooter />

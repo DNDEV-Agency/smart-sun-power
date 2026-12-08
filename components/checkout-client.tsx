@@ -1,12 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import {
-  InfoIcon,
-  LockIcon,
-  ShoppingBagIcon,
-  TagIcon,
-} from "lucide-react"
+import { InfoIcon, LockIcon, ShoppingBagIcon, TagIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { Controller, useForm } from "react-hook-form"
@@ -60,8 +55,8 @@ import { formatPkr } from "@/lib/site-config"
 
 const PROVINCES = [
   { value: "Islamabad Capital Territory", label: "Islamabad (ICT)" },
-  { value: "Punjab", label: "Punjab" },
   { value: "Sindh", label: "Sindh" },
+  { value: "Punjab", label: "Punjab" },
   { value: "Khyber Pakhtunkhwa", label: "Khyber Pakhtunkhwa (KP)" },
   { value: "Balochistan", label: "Balochistan" },
   { value: "Azad Jammu & Kashmir", label: "AJK / Gilgit-Baltistan" },
@@ -69,11 +64,11 @@ const PROVINCES = [
 
 const checkoutSchema = z.object({
   fullName: z.string().min(2, "Please enter your full name"),
-  phone: z.string().min(10, "Enter a valid Pakistani phone/WhatsApp number"),
+  phone: z.string().min(10, "Enter a valid Pakistani phone or WhatsApp number"),
   email: z.string().email("Enter a valid email address"),
   province: z.string().min(2, "Select a province"),
   city: z.string().min(2, "Enter your city"),
-  address: z.string().min(8, "Enter complete street address & society"),
+  address: z.string().min(8, "Enter complete house, street, and society"),
   notes: z.string().optional(),
   paymentMethod: z.enum(["cod", "bank", "jazzcash", "easypaisa", "whatsapp"]),
 })
@@ -114,7 +109,8 @@ export function CheckoutClient() {
     },
   })
 
-  const discountPkr = appliedPromo === "SOLAR5" ? Math.round(subtotalPkr * 0.05) : 0
+  const discountPkr =
+    appliedPromo === "SOLAR5" ? Math.round(subtotalPkr * 0.05) : 0
   const shippingPkr = subtotalPkr >= 200000 || subtotalPkr === 0 ? 0 : 2500
   const totalPkr = Math.max(0, subtotalPkr - discountPkr + shippingPkr)
 
@@ -165,7 +161,7 @@ export function CheckoutClient() {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-        <Empty className="rounded-2xl border py-14">
+        <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <ShoppingBagIcon />
@@ -187,22 +183,28 @@ export function CheckoutClient() {
     { value: "cod", label: t("payCod"), desc: t("payCodDesc") },
     { value: "bank", label: t("payBank"), desc: t("payBankDesc") },
     { value: "jazzcash", label: t("payJazzCash"), desc: t("payJazzCashDesc") },
-    { value: "easypaisa", label: t("payEasyPaisa"), desc: t("payEasyPaisaDesc") },
+    {
+      value: "easypaisa",
+      label: t("payEasyPaisa"),
+      desc: t("payEasyPaisaDesc"),
+    },
     { value: "whatsapp", label: t("payWhatsApp"), desc: t("payWhatsAppDesc") },
   ] as const
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {t("title")}
         </h1>
-        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
+        <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
+          {t("subtitle")}
+        </p>
       </div>
 
       <Alert>
         <InfoIcon />
-        <AlertTitle>{locale === "ur" ? "پروٹوٹائپ موڈ" : "Prototype Mode"}</AlertTitle>
+        <AlertTitle>{locale === "ur" ? "نوٹ" : "Order Preview"}</AlertTitle>
         <AlertDescription>{t("prototypeNotice")}</AlertDescription>
       </Alert>
 
@@ -239,7 +241,7 @@ export function CheckoutClient() {
                       id="checkout-phone"
                       dir="ltr"
                       aria-invalid={!!form.formState.errors.phone}
-                      placeholder="+92 300 1234567"
+                      placeholder="+92 300 0300636"
                       {...form.register("phone")}
                     />
                     <FieldError errors={[form.formState.errors.phone]} />
@@ -298,7 +300,7 @@ export function CheckoutClient() {
                     <Input
                       id="checkout-city"
                       aria-invalid={!!form.formState.errors.city}
-                      placeholder="Islamabad / Lahore / Karachi"
+                      placeholder="Islamabad / Karachi / Lahore"
                       {...form.register("city")}
                     />
                     <FieldError errors={[form.formState.errors.city]} />
@@ -312,7 +314,7 @@ export function CheckoutClient() {
                   <Input
                     id="checkout-address"
                     aria-invalid={!!form.formState.errors.address}
-                    placeholder="House 14, Street 6, Sector C, PWD / DHA"
+                    placeholder="House 14, Street 6, Precinct 4 / PWD / DHA"
                     {...form.register("address")}
                   />
                   <FieldError errors={[form.formState.errors.address]} />
@@ -323,7 +325,7 @@ export function CheckoutClient() {
                   <Textarea
                     id="checkout-notes"
                     rows={3}
-                    placeholder="e.g. Need turnkey installation + IESCO net metering"
+                    placeholder="e.g. Need installation + net metering"
                     {...form.register("notes")}
                   />
                 </Field>
@@ -356,7 +358,7 @@ export function CheckoutClient() {
                         <label
                           key={opt.value}
                           htmlFor={`pay-${opt.value}`}
-                          className="flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors hover:bg-muted/50"
+                          className="flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors hover:bg-muted/40"
                         >
                           <RadioGroupItem
                             id={`pay-${opt.value}`}
@@ -364,10 +366,10 @@ export function CheckoutClient() {
                             className="mt-0.5"
                           />
                           <div className="flex flex-col gap-0.5">
-                            <span className="text-sm font-medium">
+                            <span className="text-sm font-medium text-foreground">
                               {opt.label}
                             </span>
-                            <span className="text-xs text-muted-foreground">
+                            <span className="text-xs leading-relaxed text-muted-foreground">
                               {opt.desc}
                             </span>
                           </div>
@@ -381,8 +383,7 @@ export function CheckoutClient() {
           </Card>
         </div>
 
-        {/* Sticky Order Summary */}
-        <Card className="lg:sticky lg:top-20 lg:col-span-5">
+        <Card className="lg:sticky lg:top-24 lg:col-span-5">
           <CardHeader>
             <CardTitle>{t("summaryTitle")}</CardTitle>
             <CardDescription>
@@ -390,7 +391,7 @@ export function CheckoutClient() {
               {locale === "ur" ? "آئٹمز" : "items"}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-col gap-4">
+          <CardContent className="flex flex-col gap-5">
             <div className="flex flex-col gap-3">
               {items.map((item) => {
                 const title = locale === "ur" ? item.nameUr : item.nameEn
@@ -400,15 +401,15 @@ export function CheckoutClient() {
                       src={item.image}
                       alt={title}
                       sizes="56px"
-                      className="size-14 shrink-0 rounded-lg"
+                      className="size-14 shrink-0 rounded-xl"
                     />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{title}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {item.quantity} × {formatPkr(item.pricePkr, locale)}
+                      <p className="font-mono text-xs tabular-nums text-muted-foreground">
+                        {item.quantity} x {formatPkr(item.pricePkr, locale)}
                       </p>
                     </div>
-                    <span className="shrink-0 font-mono text-sm font-semibold">
+                    <span className="shrink-0 font-mono text-sm font-semibold tabular-nums">
                       {formatPkr(item.pricePkr * item.quantity, locale)}
                     </span>
                   </div>
@@ -442,7 +443,7 @@ export function CheckoutClient() {
                 <span className="text-muted-foreground">
                   {tCart("subtotal")}
                 </span>
-                <span className="font-mono">
+                <span className="font-mono tabular-nums">
                   {formatPkr(subtotalPkr, locale)}
                 </span>
               </div>
@@ -451,23 +452,25 @@ export function CheckoutClient() {
                   <span className="text-muted-foreground">
                     {t("discount")} (SOLAR5)
                   </span>
-                  <span className="font-mono">
+                  <span className="font-mono tabular-nums">
                     -{formatPkr(discountPkr, locale)}
                   </span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span className="text-muted-foreground">{t("shipping")}</span>
-                <span className="font-mono">
+                <span className="font-mono tabular-nums">
                   {shippingPkr === 0
                     ? t("freeShipping")
                     : formatPkr(shippingPkr, locale)}
                 </span>
               </div>
               <Separator className="my-1" />
-              <div className="flex justify-between text-base font-bold">
+              <div className="flex justify-between text-base font-semibold">
                 <span>{t("total")}</span>
-                <span className="font-mono">{formatPkr(totalPkr, locale)}</span>
+                <span className="font-mono tabular-nums">
+                  {formatPkr(totalPkr, locale)}
+                </span>
               </div>
             </div>
 

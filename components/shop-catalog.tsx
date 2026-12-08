@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
 import { ProductCard } from "@/components/product-card"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -16,7 +15,11 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 import { Field, FieldLabel } from "@/components/ui/field"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import {
   Select,
   SelectContent,
@@ -25,6 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Separator } from "@/components/ui/separator"
 import { Slider } from "@/components/ui/slider"
 import {
   CATEGORIES,
@@ -105,7 +109,9 @@ export function ShopCatalog({
     if (sort === "rating") {
       return [...list].sort((a, b) => b.rating - a.rating)
     }
-    return [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+    return [...list].sort(
+      (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+    )
   }, [initialCategory, brand, query, maxPrice, sort])
 
   const resetFilters = () => {
@@ -116,13 +122,17 @@ export function ShopCatalog({
     setMaxPrice([MAX_CATALOG_PRICE])
   }
 
+  const hasFilters =
+    Boolean(query) ||
+    brand !== "all" ||
+    (maxPrice[0] ?? MAX_CATALOG_PRICE) < MAX_CATALOG_PRICE
+
   return (
-    <div className="flex flex-col gap-6">
-      {/* Category quick strip */}
+    <div className="flex flex-col gap-8">
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
         <Button
           size="sm"
-          variant={!initialCategory ? "default" : "outline"}
+          variant={!initialCategory ? "default" : "ghost"}
           render={<Link href="/shop" />}
           className="shrink-0"
         >
@@ -132,7 +142,7 @@ export function ShopCatalog({
           <Button
             key={cat.slug}
             size="sm"
-            variant={initialCategory === cat.slug ? "default" : "outline"}
+            variant={initialCategory === cat.slug ? "default" : "ghost"}
             render={<Link href={`/shop/${cat.slug}`} />}
             className="shrink-0"
           >
@@ -141,8 +151,7 @@ export function ShopCatalog({
         ))}
       </div>
 
-      {/* Filter toolbar */}
-      <div className="grid gap-4 rounded-2xl border bg-card p-4 md:grid-cols-12 md:items-end">
+      <div className="grid gap-4 md:grid-cols-12 md:items-end">
         <div className="md:col-span-4">
           <Field>
             <FieldLabel htmlFor="shop-search">{t("searchLabel")}</FieldLabel>
@@ -153,12 +162,12 @@ export function ShopCatalog({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={
                   locale === "ur"
-                    ? "مثلاً 10 کلو واٹ، لونگی، انوریکس…"
-                    : "e.g. 10kW, LONGi, Inverex, lithium…"
+                    ? "مثلاً 10 کلو واٹ، لونگی، گڈوی..."
+                    : "e.g. 10kW, LONGi, GoodWe, lithium..."
                 }
               />
               <InputGroupAddon>
-                <SearchIcon className="size-4 opacity-60" />
+                <SearchIcon />
               </InputGroupAddon>
             </InputGroup>
           </Field>
@@ -194,9 +203,9 @@ export function ShopCatalog({
 
         <div className="md:col-span-3">
           <Field>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <FieldLabel>{t("maxPrice")}</FieldLabel>
-              <span className="font-mono text-xs text-muted-foreground">
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">
                 {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
               </span>
             </div>
@@ -243,19 +252,27 @@ export function ShopCatalog({
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2">
-        <Badge variant="secondary">
-          {t("resultsCount", { count: filtered.length })}
-        </Badge>
-        {(query || brand !== "all" || (maxPrice[0] ?? MAX_CATALOG_PRICE) < MAX_CATALOG_PRICE) && (
-          <Button type="button" variant="ghost" size="sm" onClick={resetFilters}>
-            {tCommon("clearFilters")}
-          </Button>
-        )}
+      <div className="flex flex-col gap-4">
+        <Separator />
+        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+          <span className="font-mono tabular-nums">
+            {t("resultsCount", { count: filtered.length })}
+          </span>
+          {hasFilters && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              onClick={resetFilters}
+            >
+              {tCommon("clearFilters")}
+            </Button>
+          )}
+        </div>
       </div>
 
       {filtered.length === 0 ? (
-        <Empty className="rounded-2xl border py-14">
+        <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <SlidersHorizontalIcon />
@@ -270,7 +287,7 @@ export function ShopCatalog({
           </EmptyContent>
         </Empty>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((product, index) => (
             <ProductCard
               key={product.id}

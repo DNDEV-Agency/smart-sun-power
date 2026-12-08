@@ -1,7 +1,6 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { BadgeCheckIcon, StarIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
@@ -9,7 +8,6 @@ import { z } from "zod"
 
 import { ProductImage } from "@/components/product-image"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -18,8 +16,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
 import { getLocalized } from "@/data/catalog"
@@ -32,7 +36,9 @@ const reviewSchema = z.object({
   customerName: z.string().min(2, "Enter your name"),
   city: z.string().min(2, "Enter your city"),
   systemInstalled: z.string().min(2, "Enter system or product"),
-  quote: z.string().min(12, "Write at least a short sentence about your experience"),
+  quote: z
+    .string()
+    .min(12, "Write at least a short sentence about your experience"),
 })
 
 type ReviewFormValues = z.infer<typeof reviewSchema>
@@ -47,7 +53,6 @@ function createReviewMeta() {
 
 export function ReviewsClient() {
   const t = useTranslations("reviews")
-  const tCommon = useTranslations("common")
   const locale = useLocale() as AppLocale
   const feedback = useFeedback("pop")
 
@@ -70,15 +75,17 @@ export function ReviewsClient() {
       id,
       customerName: values.customerName,
       city: { en: values.city, ur: values.city },
-      systemInstalled: { en: values.systemInstalled, ur: values.systemInstalled },
+      systemInstalled: {
+        en: values.systemInstalled,
+        ur: values.systemInstalled,
+      },
       rating: 5,
       date,
       beforeBillPkr: 55000,
       afterBillPkr: 1500,
       quote: { en: values.quote, ur: values.quote },
       verified: true,
-      image:
-        "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=75",
+      image: "/images/hero-residential-solar.jpg",
     }
     setReviews((prev) => [created, ...prev])
     form.reset()
@@ -86,11 +93,11 @@ export function ReviewsClient() {
   }
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div className="flex flex-col gap-16">
+      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {reviews.map((rev) => (
-          <Card key={rev.id} className="flex flex-col overflow-hidden p-0">
-            <div className="relative aspect-[16/9] w-full overflow-hidden">
+          <article key={rev.id} className="flex flex-col gap-4">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-secondary">
               <ProductImage
                 src={rev.image}
                 alt={rev.customerName}
@@ -98,68 +105,63 @@ export function ReviewsClient() {
                 className="size-full"
               />
             </div>
-            <CardContent className="flex flex-1 flex-col gap-4 p-5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <Avatar className="size-9">
-                    <AvatarFallback>
-                      {rev.customerName
-                        .split(" ")
-                        .map((n) => n[0])
-                        .join("")
-                        .slice(0, 2)
-                        .toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="flex flex-col">
-                    <span className="flex items-center gap-1 text-sm font-semibold">
-                      {rev.customerName}
-                      {rev.verified && (
-                        <BadgeCheckIcon
-                          className="size-3.5 text-muted-foreground"
-                          aria-label={tCommon("verified")}
-                        />
-                      )}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {getLocalized(rev.city, locale)}
-                    </span>
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold">
-                  <StarIcon className="size-3.5 fill-foreground text-foreground" />
-                  {rev.rating.toFixed(1)}
-                </span>
-              </div>
 
-              <Badge variant="secondary" className="w-fit">
+            <div className="flex flex-1 flex-col gap-3">
+              <p className="text-xs font-medium text-muted-foreground">
                 {getLocalized(rev.systemInstalled, locale)}
-              </Badge>
+              </p>
 
-              <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="flex-1 text-sm leading-relaxed text-foreground">
                 “{getLocalized(rev.quote, locale)}”
               </p>
 
-              <div className="grid grid-cols-2 gap-2 rounded-xl bg-muted/60 p-3 text-xs">
-                <div>
-                  <span className="text-muted-foreground">{t("beforeBill")}</span>
-                  <p className="mt-0.5 font-mono font-semibold">
+              <div className="grid grid-cols-2 gap-3 border-y py-3 text-xs">
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-muted-foreground">
+                    {t("beforeBill")}
+                  </span>
+                  <span className="font-mono font-medium tabular-nums text-muted-foreground line-through">
                     {formatPkr(rev.beforeBillPkr, locale)}
-                  </p>
+                  </span>
                 </div>
-                <div>
-                  <span className="text-muted-foreground">{t("afterBill")}</span>
-                  <p className="mt-0.5 font-mono font-semibold">
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-muted-foreground">
+                    {t("afterBill")}
+                  </span>
+                  <span className="font-mono font-semibold tabular-nums text-foreground">
                     {rev.afterBillPkr < 0
                       ? `${formatPkr(Math.abs(rev.afterBillPkr), locale)} ${t("creditBalance")}`
                       : formatPkr(rev.afterBillPkr, locale)}
-                  </p>
+                  </span>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+
+              <div className="flex items-center gap-3">
+                <Avatar className="size-8">
+                  <AvatarFallback>
+                    {rev.customerName
+                      .split(" ")
+                      .map((n) => n[0])
+                      .join("")
+                      .slice(0, 2)
+                      .toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col">
+                  <span className="text-sm font-medium text-foreground">
+                    {rev.customerName}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {getLocalized(rev.city, locale)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
+
+      <Separator />
 
       <Card className="mx-auto w-full max-w-2xl">
         <CardHeader>
@@ -189,7 +191,7 @@ export function ReviewsClient() {
                   <Input
                     id="review-city"
                     aria-invalid={!!form.formState.errors.city}
-                    placeholder="DHA Islamabad"
+                    placeholder="Bahria Town Karachi / DHA Islamabad"
                     {...form.register("city")}
                   />
                   <FieldError errors={[form.formState.errors.city]} />
@@ -214,7 +216,7 @@ export function ReviewsClient() {
                   id="review-quote"
                   rows={3}
                   aria-invalid={!!form.formState.errors.quote}
-                  placeholder="Share how installation, generation, or support went…"
+                  placeholder="Share how installation, generation, or support went..."
                   {...form.register("quote")}
                 />
                 <FieldError errors={[form.formState.errors.quote]} />

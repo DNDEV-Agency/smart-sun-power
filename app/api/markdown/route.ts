@@ -73,7 +73,7 @@ export function GET(request: NextRequest) {
         ...service.steps.map((s, idx) => `${idx + 1}. **${s.title.en}**: ${s.detail.en}`),
         "",
         `## FAQs`,
-        ...service.faqs.map((f) => `- **${f.q.en}** — ${f.a.en}`),
+        ...service.faqs.map((f) => `- **${f.q.en}**: ${f.a.en}`),
       ].join("\n")
 
       return new Response(md, {
@@ -118,13 +118,13 @@ export function GET(request: NextRequest) {
     if (cat) {
       const items = PRODUCTS.filter((p) => p.category === cat.slug)
       const md = [
-        `# ${cat.name.en} — ${SITE_CONFIG.name}`,
+        `# ${cat.name.en} | ${SITE_CONFIG.name}`,
         "",
         cat.description.en,
         "",
         ...items.map(
           (p) =>
-            `- **${p.name.en}** — ${formatPkr(p.pricePkr)} (${p.capacityLabel}) — ${SITE_CONFIG.url}/products/${p.slug}`
+            `- **${p.name.en}** (${formatPkr(p.pricePkr)}, ${p.capacityLabel}): ${SITE_CONFIG.url}/products/${p.slug}`
         ),
       ].join("\n")
       return new Response(md, {

@@ -12,11 +12,11 @@ export async function generateMetadata({
   const { locale } = await params
   const typedLocale = locale as AppLocale
   return buildPageMetadata({
-    title: typedLocale === "ur" ? "سولر ویب شاپ" : "Solar Web Shop (PKR)",
+    title: typedLocale === "ur" ? "سولر آلات اور سسٹمز" : "Solar Equipment & Systems",
     description:
       typedLocale === "ur"
         ? "پاکستان میں سولر پینلز، انورٹرز، لیتھیم بیٹریاں اور مکمل پیکجز آن لائن خریدیں۔"
-        : "Browse verified Tier-1 solar panels, hybrid & on-grid inverters, lithium batteries, and turnkey 5kW–15kW solar packages with PKR pricing.",
+        : "Browse verified Tier-1 solar panels, hybrid and on-grid inverters, lithium batteries, and installed 5kW to 15kW solar packages with PKR pricing.",
     path: "/shop",
     locale: typedLocale,
   })
@@ -32,12 +32,12 @@ export default async function ShopPage({
   const t = await getTranslations("shop")
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="flex flex-col gap-2">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {t("title")}
         </h1>
-        <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {t("subtitle")}
         </p>
       </div>

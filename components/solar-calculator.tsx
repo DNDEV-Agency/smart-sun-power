@@ -1,11 +1,6 @@
 "use client"
 
-import {
-  ArrowRightIcon,
-  MessageCircleIcon,
-  SunIcon,
-  ZapIcon,
-} from "lucide-react"
+import { ArrowRightIcon, MessageCircleIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
@@ -17,6 +12,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -95,21 +91,18 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   )
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="grid gap-6 lg:grid-cols-12">
+    <div className="flex flex-col gap-10">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
         <Card className="lg:col-span-6">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <ZapIcon className="size-5 text-muted-foreground" />
-              {t("title")}
-            </CardTitle>
+            <CardTitle>{t("title")}</CardTitle>
             <CardDescription>{t("subtitle")}</CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-6">
             <Field>
               <div className="flex items-center justify-between gap-2">
                 <FieldLabel>{t("monthlyBill")}</FieldLabel>
-                <span className="font-mono text-base font-bold">
+                <span className="font-mono text-base font-semibold tabular-nums">
                   {formatPkr(billValue, locale)}
                 </span>
               </div>
@@ -124,7 +117,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                 }
                 className="py-2"
               />
-              <div className="flex justify-between text-xs text-muted-foreground">
+              <div className="flex justify-between font-mono text-xs tabular-nums text-muted-foreground">
                 <span>PKR 15,000</span>
                 <span>~{estMonthlyUnits} kWh / mo</span>
                 <span>PKR 200,000</span>
@@ -136,26 +129,19 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               <ToggleGroup
                 value={systemType}
                 deselectable={false}
+                spacing={2}
                 onValueChange={(val) => {
                   if (val.length > 0) {
                     feedback("toggle")
                     setSystemType(val)
                   }
                 }}
-                className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2"
+                className="flex flex-wrap"
               >
-                <ToggleGroupItem
-                  value="hybrid"
-                  variant="outline"
-                  className="h-auto justify-start px-3 py-2.5 text-start text-xs sm:text-sm"
-                >
+                <ToggleGroupItem value="hybrid" variant="outline">
                   {t("typeHybrid")}
                 </ToggleGroupItem>
-                <ToggleGroupItem
-                  value="ongrid"
-                  variant="outline"
-                  className="h-auto justify-start px-3 py-2.5 text-start text-xs sm:text-sm"
-                >
+                <ToggleGroupItem value="ongrid" variant="outline">
                   {t("typeOngrid")}
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -166,20 +152,21 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               <ToggleGroup
                 value={acCount}
                 deselectable={false}
+                spacing={2}
                 onValueChange={(val) => {
                   if (val.length > 0) {
                     feedback("tick")
                     setAcCount(val)
                   }
                 }}
-                className="flex flex-wrap gap-2"
+                className="flex flex-wrap"
               >
                 {["1", "2", "3", "4", "5"].map((count) => (
                   <ToggleGroupItem
                     key={count}
                     value={count}
                     variant="outline"
-                    className="min-w-12"
+                    className="min-w-11"
                   >
                     {count === "5" ? "5+" : count}
                   </ToggleGroupItem>
@@ -189,56 +176,55 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
           </CardContent>
         </Card>
 
-        <Card className="flex flex-col justify-between bg-muted/30 lg:col-span-6">
+        <Card className="lg:col-span-6">
           <CardHeader>
             <div className="flex items-center justify-between gap-2">
-              <Badge variant="default">
-                <SunIcon className="me-1 size-3.5" />
-                {t("recommendedSize")}
-              </Badge>
+              <Badge variant="secondary">{t("recommendedSize")}</Badge>
               <Badge variant="outline">
                 {isHybrid ? "Hybrid" : "On-Grid"}
               </Badge>
             </div>
-            <CardTitle className="mt-2 font-mono text-4xl font-bold tracking-tight">
+            <CardTitle className="mt-2 font-mono text-4xl font-semibold tracking-tight tabular-nums">
               {recommendedKw} kW
             </CardTitle>
             <CardDescription>
-              {panelsNeeded} × 590W N-Type Bifacial · ~{estGeneration} kWh/mo
+              {panelsNeeded} x 590W N-Type Bifacial · ~{estGeneration} kWh/mo
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="flex flex-col gap-5">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border bg-card p-3.5">
-                <p className="text-xs text-muted-foreground">
+          <CardContent className="flex flex-col gap-6">
+            <div className="grid grid-cols-2 gap-4">
+              <div className="flex flex-col gap-1 border-t pt-3">
+                <span className="text-xs text-muted-foreground">
                   {t("estMonthlySavings")}
-                </p>
-                <p className="mt-1 font-mono text-base font-bold sm:text-lg">
+                </span>
+                <span className="font-mono text-base font-semibold tabular-nums sm:text-lg">
                   {formatPkr(estMonthlySavings, locale)}
-                </p>
+                </span>
               </div>
-              <div className="rounded-xl border bg-card p-3.5">
-                <p className="text-xs text-muted-foreground">
+              <div className="flex flex-col gap-1 border-t pt-3">
+                <span className="text-xs text-muted-foreground">
                   {t("estAnnualSavings")}
-                </p>
-                <p className="mt-1 font-mono text-base font-bold sm:text-lg">
+                </span>
+                <span className="font-mono text-base font-semibold tabular-nums sm:text-lg">
                   {formatPkr(estAnnualSavings, locale)}
-                </p>
+                </span>
               </div>
-              <div className="rounded-xl border bg-card p-3.5">
-                <p className="text-xs text-muted-foreground">{t("estCost")}</p>
-                <p className="mt-1 font-mono text-base font-bold sm:text-lg">
+              <div className="flex flex-col gap-1 border-t pt-3">
+                <span className="text-xs text-muted-foreground">
+                  {t("estCost")}
+                </span>
+                <span className="font-mono text-base font-semibold tabular-nums sm:text-lg">
                   {formatPkr(estCost, locale)}
-                </p>
+                </span>
               </div>
-              <div className="rounded-xl border bg-card p-3.5">
-                <p className="text-xs text-muted-foreground">
+              <div className="flex flex-col gap-1 border-t pt-3">
+                <span className="text-xs text-muted-foreground">
                   {t("estPayback")}
-                </p>
-                <p className="mt-1 font-mono text-base font-bold sm:text-lg">
+                </span>
+                <span className="font-mono text-base font-semibold tabular-nums sm:text-lg">
                   ~{paybackYears} {locale === "ur" ? "سال" : "Years"}
-                </p>
+                </span>
               </div>
             </div>
 
@@ -246,6 +232,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
 
             <div className="grid gap-2.5 sm:grid-cols-2">
               <Button
+                className="w-full"
                 render={
                   <a
                     href={whatsAppHref}
@@ -260,10 +247,13 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               <CalBookingButton
                 label={tCommon("bookConsultation")}
                 variant="outline"
+                className="w-full"
               />
             </div>
+          </CardContent>
 
-            {compact && (
+          {compact && (
+            <CardFooter>
               <Button
                 variant="ghost"
                 size="sm"
@@ -276,17 +266,18 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                   className="rtl:rotate-180"
                 />
               </Button>
-            )}
-          </CardContent>
+            </CardFooter>
+          )}
         </Card>
       </div>
 
       {!compact && matchingPackage && (
-        <section className="flex flex-col gap-4">
-          <h2 className="text-xl font-bold tracking-tight">
+        <section className="flex flex-col gap-6">
+          <Separator />
+          <h2 className="text-2xl font-semibold tracking-tight">
             {t("matchingPackage")}
           </h2>
-          <div className="max-w-md">
+          <div className="max-w-sm">
             <ProductCard product={matchingPackage} />
           </div>
         </section>

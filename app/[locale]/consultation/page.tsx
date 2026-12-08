@@ -6,13 +6,7 @@ import {
   CalInlineEmbed,
 } from "@/components/cal-booking-trigger"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata } from "@/lib/seo"
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config"
@@ -25,11 +19,14 @@ export async function generateMetadata({
   const { locale } = await params
   const typedLocale = locale as AppLocale
   return buildPageMetadata({
-    title: typedLocale === "ur" ? "مفت سولر مشاورت بک کریں" : "Book Free Solar Consultation",
+    title:
+      typedLocale === "ur"
+        ? "مفت سولر کال بک کریں"
+        : "Book a Free Solar Consultation",
     description:
       typedLocale === "ur"
-        ? "Cal.com پر اسمارٹ سن پاور کے انجینئر سے مفت سولر مشاورت شیڈول کریں۔"
-        : "Schedule a free 20-minute solar engineering consultation on Cal.com for kW sizing, net metering, or an on-site roof survey in Pakistan.",
+        ? "اسمارٹ سن پاور کے انجینئر سے مفت 20 منٹ کی سولر کال یا سائٹ سروے شیڈول کریں۔"
+        : "Book a free 20-minute call with a SmartSunPower engineer for kW sizing, net metering advice, or an on-site roof survey in Pakistan.",
     path: "/consultation",
     locale: typedLocale,
   })
@@ -49,17 +46,17 @@ export default async function ConsultationPage({
   const whatsAppHref = buildWhatsAppUrl(
     typedLocale === "ur"
       ? "السلام علیکم، میں اپنے بجلی بل کی بنیاد پر سولر مشاورت لینا چاہتا ہوں۔"
-      : "Assalam-o-Alaikum SmartSunPower, I'd like a free solar consultation based on my electricity bill."
+      : "Assalam-o-Alaikum SmartSunPower, I would like a free solar consultation based on my electricity bill."
   )
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div className="flex flex-col gap-2">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             {t("title")}
           </h1>
-          <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             {t("subtitle")}
           </p>
         </div>
@@ -68,12 +65,18 @@ export default async function ConsultationPage({
 
       <CalInlineEmbed />
 
-      <Card className="bg-muted/30">
-        <CardHeader>
-          <CardTitle>{t("fallbackTitle")}</CardTitle>
-          <CardDescription>{t("fallbackDesc")}</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-3">
+      <Separator />
+
+      <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div className="flex max-w-xl flex-col gap-1.5">
+          <h2 className="text-lg font-semibold tracking-tight">
+            {t("fallbackTitle")}
+          </h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {t("fallbackDesc")}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
           <Button
             render={
               <a
@@ -95,8 +98,8 @@ export default async function ConsultationPage({
             <PhoneIcon data-icon="inline-start" />
             <span dir="ltr">{SITE_CONFIG.phoneSales}</span>
           </Button>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   )
 }

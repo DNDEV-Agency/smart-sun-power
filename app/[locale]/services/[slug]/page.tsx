@@ -1,8 +1,4 @@
-import {
-  CheckCircle2Icon,
-  ClockIcon,
-  MessageCircleIcon,
-} from "lucide-react"
+import { CheckCircle2Icon, MessageCircleIcon } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
@@ -14,7 +10,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { Badge } from "@/components/ui/badge"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -24,7 +19,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
 import { getLocalized } from "@/data/catalog"
 import { getServiceBySlug, SERVICES } from "@/data/services"
 import { Link } from "@/i18n/navigation"
@@ -82,7 +77,7 @@ export default async function ServiceDetailPage({
   )
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-8 sm:px-6 sm:py-10">
+    <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -108,26 +103,21 @@ export default async function ServiceDetailPage({
         </BreadcrumbList>
       </Breadcrumb>
 
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-        <div className="flex flex-col gap-4 lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">
-              {service.startingPricePkr === 0
-                ? tCommon("free")
-                : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
-            </Badge>
-            <Badge variant="outline" className="gap-1">
-              <ClockIcon className="size-3" />
-              {getLocalized(service.turnaround, typedLocale)}
-            </Badge>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="flex flex-col gap-5 lg:col-span-6">
+          <p className="font-mono text-xs text-muted-foreground">
+            {service.startingPricePkr === 0
+              ? tCommon("free")
+              : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}{" "}
+            · {getLocalized(service.turnaround, typedLocale)}
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             {title}
           </h1>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
             {getLocalized(service.description, typedLocale)}
           </p>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-3 pt-1">
             <CalBookingButton label={t("bookThis")} size="lg" />
             <Button
               size="lg"
@@ -146,7 +136,7 @@ export default async function ServiceDetailPage({
           </div>
         </div>
 
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border lg:col-span-6">
+        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-3xl bg-secondary lg:col-span-6">
           <ProductImage
             src={service.image}
             alt={title}
@@ -157,65 +147,70 @@ export default async function ServiceDetailPage({
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("deliverables")}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
+      <Separator />
+
+      <div className="grid gap-12 lg:grid-cols-2">
+        <section className="flex flex-col gap-5">
+          <h2 className="text-xl font-semibold tracking-tight">
+            {t("deliverables")}
+          </h2>
+          <div className="flex flex-col gap-3.5">
             {service.deliverables.map((item) => (
-              <div key={item.en} className="flex items-start gap-2.5 text-sm">
+              <div key={item.en} className="flex items-start gap-3 text-sm">
                 <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                <span>{getLocalized(item, typedLocale)}</span>
+                <span className="leading-relaxed text-foreground">
+                  {getLocalized(item, typedLocale)}
+                </span>
               </div>
             ))}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("process")}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
+        <section className="flex flex-col gap-5">
+          <h2 className="text-xl font-semibold tracking-tight">
+            {t("process")}
+          </h2>
+          <ol className="flex flex-col gap-5">
             {service.steps.map((step, idx) => (
-              <div key={step.title.en} className="flex items-start gap-3">
-                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border bg-muted font-mono text-xs font-semibold">
-                  {idx + 1}
+              <li key={step.title.en} className="flex items-start gap-4">
+                <span className="font-mono text-xs font-medium text-muted-foreground">
+                  0{idx + 1}
                 </span>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-semibold">
+                <div className="flex flex-col gap-1">
+                  <span className="text-sm font-medium text-foreground">
                     {getLocalized(step.title, typedLocale)}
                   </span>
-                  <span className="text-xs leading-relaxed text-muted-foreground">
+                  <span className="text-sm leading-relaxed text-muted-foreground">
                     {getLocalized(step.detail, typedLocale)}
                   </span>
                 </div>
-              </div>
+              </li>
             ))}
-          </CardContent>
-        </Card>
+          </ol>
+        </section>
       </div>
 
       {service.faqs.length > 0 && (
-        <section className="flex flex-col gap-4">
-          <h2 className="text-xl font-bold tracking-tight">{t("faqs")}</h2>
-          <Accordion
-            aria-label={t("faqs")}
-            defaultValue={["0"]}
-            className="rounded-2xl border bg-card px-5"
-          >
-            {service.faqs.map((faq, idx) => (
-              <AccordionItem key={faq.q.en} value={String(idx)}>
-                <AccordionTrigger>
-                  {getLocalized(faq.q, typedLocale)}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  {getLocalized(faq.a, typedLocale)}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </section>
+        <>
+          <Separator />
+          <section className="flex max-w-3xl flex-col gap-4">
+            <h2 className="text-xl font-semibold tracking-tight">
+              {t("faqs")}
+            </h2>
+            <Accordion aria-label={t("faqs")} defaultValue={["0"]}>
+              {service.faqs.map((faq, idx) => (
+                <AccordionItem key={faq.q.en} value={String(idx)}>
+                  <AccordionTrigger>
+                    {getLocalized(faq.q, typedLocale)}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {getLocalized(faq.a, typedLocale)}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </section>
+        </>
       )}
     </div>
   )

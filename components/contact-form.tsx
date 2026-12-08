@@ -9,7 +9,12 @@ import { z } from "zod"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -26,7 +31,7 @@ import { useFeedback } from "@/hooks/use-feedback"
 
 const TOPICS = [
   { value: "installation", label: "New Solar Installation / Net Metering" },
-  { value: "shop", label: "Bulk Panels / Inverter / Battery Quote" },
+  { value: "shop", label: "Panels, Inverter, or Battery Quote" },
   { value: "maintenance", label: "Maintenance / Fault Check" },
   { value: "upgrading", label: "System Upgrade / Lithium Retrofit" },
   { value: "dismantling", label: "Dismantling / Relocation" },
@@ -105,7 +110,7 @@ export function ContactForm() {
                 <Input
                   id="contact-city"
                   aria-invalid={!!form.formState.errors.city}
-                  placeholder="Islamabad / Rawalpindi / Lahore"
+                  placeholder="Islamabad / Karachi / Lahore"
                   {...form.register("city")}
                 />
                 <FieldError errors={[form.formState.errors.city]} />
@@ -120,7 +125,9 @@ export function ContactForm() {
                     <Select
                       items={TOPICS}
                       value={field.value}
-                      onValueChange={(val) => field.onChange(val ?? "installation")}
+                      onValueChange={(val) =>
+                        field.onChange(val ?? "installation")
+                      }
                       placeholder={t("topic")}
                     >
                       <SelectTrigger aria-label={t("topic")}>
@@ -148,7 +155,7 @@ export function ContactForm() {
                 id="contact-message"
                 rows={4}
                 aria-invalid={!!form.formState.errors.message}
-                placeholder="Monthly bill ~PKR 60,000, 10 Marla house in Bahria Town…"
+                placeholder="Monthly bill around PKR 60,000, 10 Marla house in Bahria Town..."
                 {...form.register("message")}
               />
               <FieldError errors={[form.formState.errors.message]} />

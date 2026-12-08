@@ -5,13 +5,13 @@ import { formatPkr, SITE_CONFIG } from "@/lib/site-config"
 
 export function GET() {
   const parts: string[] = [
-    `# ${SITE_CONFIG.name} — Complete Store & Engineering Knowledge Base`,
+    `# ${SITE_CONFIG.name} Complete Store & Engineering Catalog`,
     "",
     `Website: ${SITE_CONFIG.url}`,
     `Languages: English (/), Urdu RTL (/ur)`,
     `Currency: Pakistani Rupee (PKR)`,
-    `Sales & WhatsApp: ${SITE_CONFIG.phoneSales}`,
-    `Support: ${SITE_CONFIG.phoneSupport}`,
+    `Islamabad / WhatsApp: ${SITE_CONFIG.phoneSales}`,
+    `Karachi Office: ${SITE_CONFIG.phoneKarachi}`,
     `Email: ${SITE_CONFIG.email}`,
     "",
     `## Offices`,
@@ -49,10 +49,10 @@ export function GET() {
     )
   }
 
-  parts.push("", `## Verified Pakistani Customer Reviews (${REVIEWS.length})`)
+  parts.push("", `## Customer Reviews (${REVIEWS.length})`)
   for (const r of REVIEWS) {
     parts.push(
-      `- **${r.customerName}** (${r.city.en}) — ${r.systemInstalled.en}: Before ${formatPkr(r.beforeBillPkr)}/mo → After ${r.afterBillPkr < 0 ? `${formatPkr(Math.abs(r.afterBillPkr))} credit` : `${formatPkr(r.afterBillPkr)}/mo`}. "${r.quote.en}"`
+      `- **${r.customerName}** (${r.city.en}), ${r.systemInstalled.en}: Before ${formatPkr(r.beforeBillPkr)}/mo, After ${r.afterBillPkr < 0 ? `${formatPkr(Math.abs(r.afterBillPkr))} credit` : `${formatPkr(r.afterBillPkr)}/mo`}. "${r.quote.en}"`
     )
   }
 
