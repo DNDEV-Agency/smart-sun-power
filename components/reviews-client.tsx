@@ -10,13 +10,6 @@ import { ReviewCard } from "@/components/review-card"
 import { SimplePagination } from "@/components/simple-pagination"
 import { Button } from "@/components/ui/button"
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
   Field,
   FieldError,
   FieldGroup,
@@ -71,10 +64,11 @@ export function ReviewsClient() {
 
   const totalPages = Math.max(1, Math.ceil(reviews.length / PAGE_SIZE))
   const safePage = Math.min(page, totalPages)
-  const visibleReviews = React.useMemo(() => {
-    const start = (safePage - 1) * PAGE_SIZE
-    return reviews.slice(start, start + PAGE_SIZE)
-  }, [reviews, safePage])
+  const startIdx = (safePage - 1) * PAGE_SIZE
+  const visibleReviews = React.useMemo(
+    () => reviews.slice(startIdx, startIdx + PAGE_SIZE),
+    [reviews, startIdx]
+  )
 
   const onSubmit = (values: ReviewFormValues) => {
     feedback("pop")
@@ -105,95 +99,106 @@ export function ReviewsClient() {
 
   return (
     <div className="flex flex-col gap-12">
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
         {visibleReviews.map((rev) => (
-          <ReviewCard
-            key={rev.id}
-            review={rev}
-            locale={locale}
-            beforeLabel={t("beforeBill")}
-            afterLabel={t("afterBill")}
-            creditLabel={t("creditBalance")}
-          />
+          <div key={rev.id} className="border-t border-border pt-6">
+            <ReviewCard
+              review={rev}
+              locale={locale}
+              beforeLabel={t("beforeBill")}
+              afterLabel={t("afterBill")}
+              creditLabel={t("creditBalance")}
+            />
+          </div>
         ))}
       </div>
 
-      <SimplePagination
-        page={safePage}
-        totalPages={totalPages}
-        onPageChange={(next) => {
-          setPage(next)
-          window.scrollTo({ top: 0, behavior: "smooth" })
-        }}
-      />
+      <div className="flex flex-col items-center gap-3">
+        <SimplePagination
+          page={safePage}
+          totalPages={totalPages}
+          onPageChange={(next) => {
+            setPage(next)
+            window.scrollTo({ top: 0, behavior: "smooth" })
+          }}
+        />
+        <p className="text-xs tabular-nums text-muted-foreground">
+          {locale === "ur"
+            ? `${reviews.length} میں سے ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, reviews.length)} ریویوز`
+            : `Showing ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, reviews.length)} of ${reviews.length} reviews`}
+        </p>
+      </div>
 
       <Separator />
 
-      <Card className="mx-auto w-full max-w-2xl">
-        <CardHeader>
-          <CardTitle>{t("writeReviewTitle")}</CardTitle>
-          <CardDescription>{t("writeReviewSubtitle")}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <FieldGroup>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field data-invalid={!!form.formState.errors.customerName}>
-                  <FieldLabel htmlFor="review-name">
-                    {locale === "ur" ? "آپ کا نام" : "Your Name"}
-                  </FieldLabel>
-                  <Input
-                    id="review-name"
-                    aria-invalid={!!form.formState.errors.customerName}
-                    placeholder="Hamza Khan"
-                    {...form.register("customerName")}
-                  />
-                  <FieldError errors={[form.formState.errors.customerName]} />
-                </Field>
-                <Field data-invalid={!!form.formState.errors.city}>
-                  <FieldLabel htmlFor="review-city">
-                    {locale === "ur" ? "شہر / سوسائٹی" : "City / Society"}
-                  </FieldLabel>
-                  <Input
-                    id="review-city"
-                    aria-invalid={!!form.formState.errors.city}
-                    placeholder="Bahria Town Karachi / DHA Islamabad"
-                    {...form.register("city")}
-                  />
-                  <FieldError errors={[form.formState.errors.city]} />
-                </Field>
-              </div>
-              <Field data-invalid={!!form.formState.errors.systemInstalled}>
-                <FieldLabel htmlFor="review-system">
-                  {locale === "ur" ? "سسٹم / پروڈکٹ" : "System or Product"}
+      <section className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-xl font-semibold tracking-tight">
+            {t("writeReviewTitle")}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {t("writeReviewSubtitle")}
+          </p>
+        </div>
+
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <FieldGroup>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field data-invalid={!!form.formState.errors.customerName}>
+                <FieldLabel htmlFor="review-name">
+                  {locale === "ur" ? "آپ کا نام" : "Your Name"}
                 </FieldLabel>
                 <Input
-                  id="review-system"
-                  aria-invalid={!!form.formState.errors.systemInstalled}
-                  {...form.register("systemInstalled")}
+                  id="review-name"
+                  aria-invalid={!!form.formState.errors.customerName}
+                  placeholder="Hamza Khan"
+                  {...form.register("customerName")}
                 />
-                <FieldError errors={[form.formState.errors.systemInstalled]} />
+                <FieldError errors={[form.formState.errors.customerName]} />
               </Field>
-              <Field data-invalid={!!form.formState.errors.quote}>
-                <FieldLabel htmlFor="review-quote">
-                  {locale === "ur" ? "آپ کا تجربہ" : "Your Review"}
+              <Field data-invalid={!!form.formState.errors.city}>
+                <FieldLabel htmlFor="review-city">
+                  {locale === "ur" ? "شہر / سوسائٹی" : "City / Society"}
                 </FieldLabel>
-                <Textarea
-                  id="review-quote"
-                  rows={3}
-                  aria-invalid={!!form.formState.errors.quote}
-                  placeholder="Share how installation, generation, or support went…"
-                  {...form.register("quote")}
+                <Input
+                  id="review-city"
+                  aria-invalid={!!form.formState.errors.city}
+                  placeholder="Bahria Town Karachi / DHA Islamabad"
+                  {...form.register("city")}
                 />
-                <FieldError errors={[form.formState.errors.quote]} />
+                <FieldError errors={[form.formState.errors.city]} />
               </Field>
-              <Button type="submit" size="lg" className="w-fit">
-                {t("submitReview")}
-              </Button>
-            </FieldGroup>
-          </form>
-        </CardContent>
-      </Card>
+            </div>
+            <Field data-invalid={!!form.formState.errors.systemInstalled}>
+              <FieldLabel htmlFor="review-system">
+                {locale === "ur" ? "سسٹم / پروڈکٹ" : "System or Product"}
+              </FieldLabel>
+              <Input
+                id="review-system"
+                aria-invalid={!!form.formState.errors.systemInstalled}
+                {...form.register("systemInstalled")}
+              />
+              <FieldError errors={[form.formState.errors.systemInstalled]} />
+            </Field>
+            <Field data-invalid={!!form.formState.errors.quote}>
+              <FieldLabel htmlFor="review-quote">
+                {locale === "ur" ? "آپ کا تجربہ" : "Your Review"}
+              </FieldLabel>
+              <Textarea
+                id="review-quote"
+                rows={3}
+                aria-invalid={!!form.formState.errors.quote}
+                placeholder="Share how installation, generation, or support went…"
+                {...form.register("quote")}
+              />
+              <FieldError errors={[form.formState.errors.quote]} />
+            </Field>
+            <Button type="submit" size="lg" className="w-fit">
+              {t("submitReview")}
+            </Button>
+          </FieldGroup>
+        </form>
+      </section>
     </div>
   )
 }

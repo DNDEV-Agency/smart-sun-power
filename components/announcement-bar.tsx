@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRightIcon, TagIcon, XIcon } from "lucide-react"
+import { ArrowRightIcon, XIcon } from "lucide-react"
 import { useLocale } from "next-intl"
 import * as React from "react"
 
@@ -58,20 +58,16 @@ export function AnnouncementBar() {
       aria-label={locale === "ur" ? "خصوصی آفر" : "Current offer"}
       className="w-full border-b bg-primary text-primary-foreground"
     >
-      <div className="mx-auto flex min-h-10 max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-xs sm:px-6 lg:px-8">
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center sm:justify-start sm:text-start">
-          <TagIcon
-            className="hidden size-3.5 shrink-0 sm:inline"
-            aria-hidden="true"
-          />
-          <span className="font-medium">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2 text-xs leading-snug sm:px-6 lg:px-8">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center sm:justify-start sm:text-start">
+          <p className="text-pretty font-normal">
             {locale === "ur"
-              ? "موسمی آفر: کوڈ SOLAR5 استعمال کریں اور مکمل سولر پیکجز پر 5% رعایت پائیں · 2 لاکھ سے زائد آرڈر پر مفت ڈیلیوری"
-              : "Seasonal Offer: Use code SOLAR5 for 5% off solar packages · Free insured delivery over PKR 200,000"}
-          </span>
+              ? "کوڈ SOLAR5 سے مکمل سولر پیکجز پر 5% رعایت · 2 لاکھ سے زائد پر مفت ڈیلیوری"
+              : "Use code SOLAR5 for 5% off solar packages · Free insured delivery over PKR 200,000"}
+          </p>
           <Link
             href="/shop/packages"
-            className="inline-flex items-center gap-1 font-semibold underline underline-offset-4 hover:opacity-85"
+            className="inline-flex shrink-0 items-center gap-1 font-medium underline underline-offset-4 transition-opacity hover:opacity-80"
           >
             <span>{locale === "ur" ? "پیکجز دیکھیں" : "Shop Packages"}</span>
             <ArrowRightIcon
@@ -87,7 +83,7 @@ export function AnnouncementBar() {
           size="icon-xs"
           aria-label={locale === "ur" ? "آفر بار بند کریں" : "Dismiss offer bar"}
           onClick={handleDismiss}
-          className="shrink-0 text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground"
+          className="shrink-0 text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
         >
           <XIcon aria-hidden="true" />
         </Button>

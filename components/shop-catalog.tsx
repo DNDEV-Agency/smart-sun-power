@@ -140,10 +140,11 @@ export function ShopCatalog({
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const safePage = Math.min(page, totalPages)
-  const paginated = React.useMemo(() => {
-    const start = (safePage - 1) * PAGE_SIZE
-    return filtered.slice(start, start + PAGE_SIZE)
-  }, [filtered, safePage])
+  const startIdx = (safePage - 1) * PAGE_SIZE
+  const paginated = React.useMemo(
+    () => filtered.slice(startIdx, startIdx + PAGE_SIZE),
+    [filtered, startIdx]
+  )
 
   const handlePageChange = (next: number) => {
     setPage(next)
@@ -170,8 +171,8 @@ export function ShopCatalog({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center gap-2.5 border-b border-border py-4">
-        <div className="min-w-[180px] flex-1 sm:max-w-xs">
+      <div className="flex flex-col gap-3 border-b border-border py-4 lg:flex-row lg:items-center">
+        <div className="w-full lg:max-w-xs">
           <InputGroup>
             <InputGroupInput
               aria-label={t("searchLabel")}
@@ -192,141 +193,38 @@ export function ShopCatalog({
           </InputGroup>
         </div>
 
-        <Select
-          items={categoryItems}
-          value={initialCategory ?? "all"}
-          onValueChange={(val) => {
-            feedback("tick")
-            setPage(1)
-            if (!val || val === "all") {
-              router.push("/shop")
-            } else {
-              router.push(`/shop/${val}`)
-            }
-          }}
-          placeholder={t("allCategories")}
-        >
-          <SelectTrigger aria-label={t("allCategories")}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              {categoryItems.map((item) => (
-                <SelectItem key={item.value} value={item.value}>
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-
-        <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
-          <SheetTrigger
-            render={<Button type="button" variant="outline" size="default" />}
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center lg:flex-1">
+          <Select
+            items={categoryItems}
+            value={initialCategory ?? "all"}
+            onValueChange={(val) => {
+              feedback("tick")
+              setPage(1)
+              if (!val || val === "all") {
+                router.push("/shop")
+              } else {
+                router.push(`/shop/${val}`)
+              }
+            }}
+            placeholder={t("allCategories")}
           >
-            <SlidersHorizontalIcon
-              data-icon="inline-start"
-              aria-hidden="true"
-            />
-            {locale === "ur" ? "فلٹرز" : "Filters"}
-            {activeFilterCount > 0 && (
-              <span className="tabular-nums">({activeFilterCount})</span>
-            )}
-          </SheetTrigger>
-          <SheetContent side={isRtl ? "left" : "right"}>
-            <SheetHeader>
-              <SheetTitle>{locale === "ur" ? "فلٹرز" : "Filters"}</SheetTitle>
-            </SheetHeader>
-            <div className="flex flex-1 flex-col gap-6 px-6">
-              <Field>
-                <FieldLabel>{t("brandLabel")}</FieldLabel>
-                <Select
-                  items={brands}
-                  value={brand}
-                  onValueChange={(val) => {
-                    feedback("tick")
-                    setBrand(val ?? "all")
-                    setPage(1)
-                  }}
-                  placeholder={t("allBrands")}
-                >
-                  <SelectTrigger
-                    aria-label={t("brandLabel")}
-                    className="w-full"
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {brands.map((item) => (
-                        <SelectItem key={item.value} value={item.value}>
-                          {item.label}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              </Field>
+            <SelectTrigger
+              aria-label={t("allCategories")}
+              className="w-full sm:w-fit"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="start">
+              <SelectGroup>
+                {categoryItems.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
 
-              <Field>
-                <div className="flex items-center justify-between gap-2">
-                  <FieldLabel>{t("maxPrice")}</FieldLabel>
-                  <span className="text-sm font-medium tabular-nums text-foreground">
-                    {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
-                  </span>
-                </div>
-                <Slider
-                  aria-label={t("maxPrice")}
-                  min={25000}
-                  max={MAX_CATALOG_PRICE}
-                  step={25000}
-                  value={maxPrice}
-                  onValueChange={(val) => {
-                    setMaxPrice(Array.isArray(val) ? val : [val])
-                    setPage(1)
-                  }}
-                  className="py-2"
-                />
-              </Field>
-            </div>
-            <SheetFooter>
-              <Button
-                type="button"
-                onClick={() => setFiltersOpen(false)}
-                className="w-full"
-              >
-                {t("resultsCount", { count: filtered.length })}
-              </Button>
-              {hasFilters && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={resetFilters}
-                  className="w-full"
-                >
-                  {tCommon("clearFilters")}
-                </Button>
-              )}
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
-
-        {hasFilters && (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={resetFilters}
-          >
-            <XIcon data-icon="inline-start" aria-hidden="true" />
-            {tCommon("clearFilters")}
-          </Button>
-        )}
-
-        <div className="ms-auto flex items-center gap-4">
-          <span className="hidden text-sm tabular-nums text-muted-foreground sm:inline">
-            {t("resultsCount", { count: filtered.length })}
-          </span>
           <Select
             items={sortOptions}
             value={sort}
@@ -337,10 +235,13 @@ export function ShopCatalog({
             }}
             placeholder={t("sortFeatured")}
           >
-            <SelectTrigger aria-label={t("sortLabel")}>
+            <SelectTrigger
+              aria-label={t("sortLabel")}
+              className="w-full sm:w-fit"
+            >
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent align="end">
               <SelectGroup>
                 {sortOptions.map((item) => (
                   <SelectItem key={item.value} value={item.value}>
@@ -350,6 +251,121 @@ export function ShopCatalog({
               </SelectGroup>
             </SelectContent>
           </Select>
+
+          <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+            <SheetTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="default"
+                  className="col-span-2 sm:col-span-1"
+                />
+              }
+            >
+              <SlidersHorizontalIcon
+                data-icon="inline-start"
+                aria-hidden="true"
+              />
+              {locale === "ur" ? "فلٹرز" : "Filters"}
+              {activeFilterCount > 0 && (
+                <span className="tabular-nums">({activeFilterCount})</span>
+              )}
+            </SheetTrigger>
+            <SheetContent side={isRtl ? "left" : "right"}>
+              <SheetHeader>
+                <SheetTitle>{locale === "ur" ? "فلٹرز" : "Filters"}</SheetTitle>
+              </SheetHeader>
+              <div className="flex flex-1 flex-col gap-6 px-6">
+                <Field>
+                  <FieldLabel>{t("brandLabel")}</FieldLabel>
+                  <Select
+                    items={brands}
+                    value={brand}
+                    onValueChange={(val) => {
+                      feedback("tick")
+                      setBrand(val ?? "all")
+                      setPage(1)
+                    }}
+                    placeholder={t("allBrands")}
+                  >
+                    <SelectTrigger
+                      aria-label={t("brandLabel")}
+                      className="w-full"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {brands.map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </Field>
+
+                <Field>
+                  <div className="flex items-center justify-between gap-2">
+                    <FieldLabel>{t("maxPrice")}</FieldLabel>
+                    <span className="text-sm font-medium tabular-nums text-foreground">
+                      {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
+                    </span>
+                  </div>
+                  <Slider
+                    aria-label={t("maxPrice")}
+                    min={25000}
+                    max={MAX_CATALOG_PRICE}
+                    step={25000}
+                    value={maxPrice}
+                    onValueChange={(val) => {
+                      setMaxPrice(Array.isArray(val) ? val : [val])
+                      setPage(1)
+                    }}
+                    className="py-2"
+                  />
+                </Field>
+              </div>
+              <SheetFooter>
+                <Button
+                  type="button"
+                  onClick={() => setFiltersOpen(false)}
+                  className="w-full"
+                >
+                  {t("resultsCount", { count: filtered.length })}
+                </Button>
+                {hasFilters && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={resetFilters}
+                    className="w-full"
+                  >
+                    {tCommon("clearFilters")}
+                  </Button>
+                )}
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+
+          {hasFilters && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={resetFilters}
+              className="col-span-2 sm:col-span-1"
+            >
+              <XIcon data-icon="inline-start" aria-hidden="true" />
+              {tCommon("clearFilters")}
+            </Button>
+          )}
+
+          <span className="ms-auto hidden text-sm tabular-nums text-muted-foreground lg:inline">
+            {t("resultsCount", { count: filtered.length })}
+          </span>
         </div>
       </div>
 
@@ -376,11 +392,18 @@ export function ShopCatalog({
             ))}
           </div>
 
-          <SimplePagination
-            page={safePage}
-            totalPages={totalPages}
-            onPageChange={handlePageChange}
-          />
+          <div className="flex flex-col items-center gap-3 border-t border-border pt-6">
+            <SimplePagination
+              page={safePage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
+            <p className="text-xs tabular-nums text-muted-foreground">
+              {locale === "ur"
+                ? `${filtered.length} میں سے ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} پروڈکٹس`
+                : `Showing ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} of ${filtered.length} products`}
+            </p>
+          </div>
         </div>
       )}
     </div>

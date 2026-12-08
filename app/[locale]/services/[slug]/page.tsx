@@ -8,7 +8,6 @@ import {
   CalInlineEmbed,
 } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
-import { ServiceIcon } from "@/components/solar-icons"
 import {
   Accordion,
   AccordionContent,
@@ -25,13 +24,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import {
   Table,
@@ -151,15 +143,14 @@ export default async function ServiceDetailPage({
         </BreadcrumbList>
       </Breadcrumb>
 
-      {/* Top Engineering Overview */}
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-        <div className="relative aspect-[16/11] w-full overflow-hidden bg-muted lg:col-span-6">
+      {/* Top Split — mirrors Product Detail Page language */}
+      <div className="grid gap-8 md:grid-cols-12 md:items-start lg:gap-12">
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted md:col-span-6">
           <ProductImage alt={title} kind="service" className="size-full" />
         </div>
 
-        <div className="flex flex-col gap-5 lg:col-span-6">
+        <div className="flex flex-col gap-5 md:col-span-6">
           <div className="flex flex-wrap items-center gap-2">
-            <ServiceIcon slug={service.slug} className="size-4 text-foreground" />
             <Badge variant="secondary" className="tabular-nums">
               {service.startingPricePkr === 0
                 ? tCommon("free")
@@ -196,22 +187,22 @@ export default async function ServiceDetailPage({
             </Button>
           </div>
 
-          <Separator />
-
-          <Table>
-            <TableBody>
-              {summaryRows.map((row) => (
-                <TableRow key={row.label}>
-                  <TableCell className="w-2/5 font-medium text-muted-foreground">
-                    {row.label}
-                  </TableCell>
-                  <TableCell className="font-medium tabular-nums text-foreground">
-                    {row.value}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          <div className="border-y border-border">
+            <Table>
+              <TableBody>
+                {summaryRows.map((row) => (
+                  <TableRow key={row.label}>
+                    <TableCell className="w-2/5 whitespace-normal text-muted-foreground">
+                      {row.label}
+                    </TableCell>
+                    <TableCell className="whitespace-normal text-end font-medium tabular-nums text-foreground">
+                      {row.value}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </div>
       </div>
 
@@ -222,9 +213,11 @@ export default async function ServiceDetailPage({
         </>
       )}
 
-      {/* Tabbed Scope, Execution Steps & FAQs */}
+      <Separator />
+
+      {/* Line Tabs matching PDP */}
       <Tabs defaultValue="scope" className="w-full">
-        <TabsList>
+        <TabsList variant="line">
           <TabsTrigger value="scope">{t("deliverables")}</TabsTrigger>
           <TabsTrigger value="steps">{t("process")}</TabsTrigger>
           {service.faqs.length > 0 && (
@@ -232,75 +225,68 @@ export default async function ServiceDetailPage({
           )}
         </TabsList>
 
-        <TabsContent value="scope" className="pt-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("deliverables")}</CardTitle>
-              <CardDescription>{getLocalized(service.summary, typedLocale)}</CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-3 sm:grid-cols-2">
-              {service.deliverables.map((item) => (
-                <div
-                  key={item.en}
-                  className="flex items-start gap-2.5 rounded-lg border p-3.5 text-sm"
-                >
-                  <CheckIcon
-                    className="mt-0.5 size-4 shrink-0 text-foreground"
-                    aria-hidden="true"
-                  />
-                  <span className="leading-relaxed text-foreground">
-                    {getLocalized(item, typedLocale)}
-                  </span>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+        <TabsContent value="scope" className="mt-6">
+          <div className="grid max-w-4xl gap-x-10 divide-y divide-border border-y border-border sm:grid-cols-2">
+            {service.deliverables.map((item) => (
+              <div
+                key={item.en}
+                className="flex items-start gap-3 py-4 text-sm"
+              >
+                <CheckIcon
+                  className="mt-0.5 size-4 shrink-0 text-foreground"
+                  aria-hidden="true"
+                />
+                <span className="leading-relaxed text-foreground">
+                  {getLocalized(item, typedLocale)}
+                </span>
+              </div>
+            ))}
+          </div>
         </TabsContent>
 
-        <TabsContent value="steps" className="pt-4">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <TabsContent value="steps" className="mt-6">
+          <div className="grid divide-y divide-border border-y border-border sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
             {service.steps.map((step, idx) => (
-              <Card key={step.title.en}>
-                <CardHeader>
-                  <Badge variant="outline" className="w-fit tabular-nums">
-                    {typedLocale === "ur" ? `مرحلہ ${idx + 1}` : `Step ${idx + 1}`}
-                  </Badge>
-                  <CardTitle className="pt-1 text-base">
-                    {getLocalized(step.title, typedLocale)}
-                  </CardTitle>
-                  <CardDescription className="leading-relaxed">
-                    {getLocalized(step.detail, typedLocale)}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
+              <div
+                key={step.title.en}
+                className="flex flex-col gap-2 py-5 lg:px-5 lg:first:ps-0 lg:last:pe-0"
+              >
+                <span className="text-xs font-medium tabular-nums text-muted-foreground">
+                  {typedLocale === "ur" ? `مرحلہ ${idx + 1}` : `Step ${idx + 1}`}
+                </span>
+                <h3 className="text-sm font-semibold text-foreground">
+                  {getLocalized(step.title, typedLocale)}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {getLocalized(step.detail, typedLocale)}
+                </p>
+              </div>
             ))}
           </div>
         </TabsContent>
 
         {service.faqs.length > 0 && (
-          <TabsContent value="faqs" className="pt-4">
-            <Card>
-              <CardContent>
-                <Accordion aria-label={t("faqs")} defaultValue={["0"]}>
-                  {service.faqs.map((faq, idx) => (
-                    <AccordionItem key={faq.q.en} value={String(idx)}>
-                      <AccordionTrigger>
-                        {getLocalized(faq.q, typedLocale)}
-                      </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
-                        {getLocalized(faq.a, typedLocale)}
-                      </AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
-              </CardContent>
-            </Card>
+          <TabsContent value="faqs" className="mt-6">
+            <div className="max-w-3xl">
+              <Accordion aria-label={t("faqs")} defaultValue={["0"]}>
+                {service.faqs.map((faq, idx) => (
+                  <AccordionItem key={faq.q.en} value={String(idx)}>
+                    <AccordionTrigger>
+                      {getLocalized(faq.q, typedLocale)}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">
+                      {getLocalized(faq.a, typedLocale)}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
           </TabsContent>
         )}
       </Tabs>
 
-      {/* Related Services */}
-      <section className="flex flex-col gap-4 border-t pt-8">
+      {/* Other Services */}
+      <section className="flex flex-col gap-4 border-t border-border pt-8">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-lg font-semibold tracking-tight">
             {typedLocale === "ur" ? "دیگر سروسز" : "Other Engineering Services"}

@@ -4,17 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
-import { ServiceIcon } from "@/components/solar-icons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { getLocalized } from "@/data/catalog"
 import { SERVICES } from "@/data/services"
@@ -92,76 +83,63 @@ export default async function ServicesPage({
 
       <Separator />
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {SERVICES.map((service) => (
-          <Card
+      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((service, idx) => (
+          <article
             key={service.slug}
-            className="group flex flex-col overflow-hidden"
+            className="group relative flex flex-col gap-4"
           >
-            <Link
-              href={`/services/${service.slug}`}
-              className="relative block aspect-[16/10] w-full overflow-hidden bg-muted"
-            >
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
               <ProductImage
                 alt={getLocalized(service.title, typedLocale)}
                 kind="service"
+                toneIndex={idx % 3}
                 className="size-full group-hover:bg-accent"
               />
-            </Link>
+            </div>
 
-            <CardHeader>
-              <div className="flex items-center justify-between gap-2">
-                <ServiceIcon
-                  slug={service.slug}
-                  className="size-4 text-foreground"
-                />
+            <div className="flex flex-1 flex-col gap-2">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-medium tabular-nums text-foreground">
+                  {service.startingPricePkr === 0
+                    ? tCommon("free")
+                    : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
+                </span>
                 <Badge variant="secondary">
                   {getLocalized(service.turnaround, typedLocale)}
                 </Badge>
               </div>
-              <CardTitle className="pt-1.5 leading-snug">
+
+              <h2 className="text-lg font-semibold leading-snug tracking-tight text-foreground">
                 <Link
                   href={`/services/${service.slug}`}
-                  className="underline-offset-4 hover:underline"
+                  className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
                 >
                   {getLocalized(service.title, typedLocale)}
                 </Link>
-              </CardTitle>
-              <CardDescription className="leading-relaxed">
+              </h2>
+
+              <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
                 {getLocalized(service.summary, typedLocale)}
-              </CardDescription>
-            </CardHeader>
+              </p>
 
-            <CardContent className="flex-1">
-              <ul className="flex flex-col gap-1.5 text-xs text-muted-foreground">
-                {service.deliverables.slice(0, 2).map((item) => (
-                  <li key={item.en} className="truncate">
-                    • {getLocalized(item, typedLocale)}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-
-            <CardFooter className="justify-between gap-3">
-              <span className="text-sm font-semibold tabular-nums text-foreground">
-                {service.startingPricePkr === 0
-                  ? tCommon("free")
-                  : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
-              </span>
-              <Button
-                variant="outline"
-                size="sm"
-                render={<Link href={`/services/${service.slug}`} />}
-              >
-                {tCommon("viewDetails")}
-                <ArrowRightIcon
-                  data-icon="inline-end"
-                  className="rtl:rotate-180"
-                  aria-hidden="true"
-                />
-              </Button>
-            </CardFooter>
-          </Card>
+              <div className="pt-1">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  render={<Link href={`/services/${service.slug}`} />}
+                  className="relative z-10"
+                >
+                  {tCommon("viewDetails")}
+                  <ArrowRightIcon
+                    data-icon="inline-end"
+                    className="rtl:rotate-180"
+                    aria-hidden="true"
+                  />
+                </Button>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
     </div>

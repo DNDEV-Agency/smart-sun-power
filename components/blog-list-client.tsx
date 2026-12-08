@@ -8,14 +8,6 @@ import { ProductImage } from "@/components/product-image"
 import { SimplePagination } from "@/components/simple-pagination"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { getLocalized } from "@/data/catalog"
 import { BLOG_POSTS } from "@/data/content"
 import { Link } from "@/i18n/navigation"
@@ -30,27 +22,29 @@ export function BlogListClient() {
 
   const totalPages = Math.max(1, Math.ceil(BLOG_POSTS.length / PAGE_SIZE))
   const safePage = Math.min(page, totalPages)
-  const visiblePosts = React.useMemo(() => {
-    const start = (safePage - 1) * PAGE_SIZE
-    return BLOG_POSTS.slice(start, start + PAGE_SIZE)
-  }, [safePage])
+  const startIdx = (safePage - 1) * PAGE_SIZE
+  const visiblePosts = React.useMemo(
+    () => BLOG_POSTS.slice(startIdx, startIdx + PAGE_SIZE),
+    [startIdx]
+  )
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="grid gap-6 md:grid-cols-2">
+    <div className="flex flex-col gap-12">
+      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
         {visiblePosts.map((post) => (
-          <Card key={post.slug} className="group flex flex-col overflow-hidden">
-            <Link
-              href={`/blog/${post.slug}`}
-              className="relative block aspect-[16/9] w-full overflow-hidden bg-muted"
-            >
+          <article
+            key={post.slug}
+            className="group relative flex flex-col gap-4"
+          >
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
               <ProductImage
                 alt={getLocalized(post.title, locale)}
                 kind="guide"
                 className="size-full group-hover:bg-accent"
               />
-            </Link>
-            <CardHeader>
+            </div>
+
+            <div className="flex flex-1 flex-col gap-2">
               <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                 <Badge variant="secondary">
                   {getLocalized(post.category, locale)}
@@ -59,45 +53,55 @@ export function BlogListClient() {
                   {post.publishedAt} · {post.readTimeMin} {tCommon("minRead")}
                 </span>
               </div>
-              <CardTitle className="pt-1 leading-snug">
+
+              <h2 className="text-lg font-semibold leading-snug tracking-tight text-foreground">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="underline-offset-4 hover:underline"
+                  className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
                 >
                   {getLocalized(post.title, locale)}
                 </Link>
-              </CardTitle>
-              <CardDescription className="leading-relaxed">
+              </h2>
+
+              <p className="line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {getLocalized(post.excerpt, locale)}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex-1" />
-            <CardFooter>
-              <Button
-                variant="outline"
-                size="sm"
-                render={<Link href={`/blog/${post.slug}`} />}
-              >
-                {tCommon("readMore")}
-                <ArrowRightIcon
-                  data-icon="inline-end"
-                  className="rtl:rotate-180"
-                  aria-hidden="true"
-                />
-              </Button>
-            </CardFooter>
-          </Card>
+              </p>
+
+              <div className="pt-1">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  render={<Link href={`/blog/${post.slug}`} />}
+                  className="relative z-10"
+                >
+                  {tCommon("readMore")}
+                  <ArrowRightIcon
+                    data-icon="inline-end"
+                    className="rtl:rotate-180"
+                    aria-hidden="true"
+                  />
+                </Button>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
 
-      <SimplePagination
-        page={safePage}
-        totalPages={totalPages}
-        onPageChange={(next) => {
-          setPage(next)
-          window.scrollTo({ top: 0, behavior: "smooth" })
-        }}
-      />
+      <div className="flex flex-col items-center gap-3">
+        <SimplePagination
+          page={safePage}
+          totalPages={totalPages}
+          onPageChange={(next) => {
+            setPage(next)
+            window.scrollTo({ top: 0, behavior: "smooth" })
+          }}
+        />
+        <p className="text-xs tabular-nums text-muted-foreground">
+          {locale === "ur"
+            ? `${BLOG_POSTS.length} میں سے ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, BLOG_POSTS.length)} گائیڈز`
+            : `Showing ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, BLOG_POSTS.length)} of ${BLOG_POSTS.length} guides`}
+        </p>
+      </div>
     </div>
   )
 }

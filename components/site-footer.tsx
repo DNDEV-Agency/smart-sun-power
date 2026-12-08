@@ -9,7 +9,6 @@ import {
   XTwitterIcon,
   YouTubeIcon,
 } from "@/components/brand-icons"
-import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { CATEGORIES, getLocalized } from "@/data/catalog"
 import { SERVICES } from "@/data/services"
@@ -37,11 +36,11 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="border-t bg-background pb-20 md:pb-0">
+    <footer className="border-t bg-background pb-20 md:pb-12">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="flex flex-col justify-between gap-6 md:col-span-4">
-            <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-5 md:col-span-4">
+            <div className="flex flex-col gap-1.5">
               <Link
                 href="/"
                 className="w-fit text-base font-semibold tracking-tight text-foreground"
@@ -57,23 +56,18 @@ export function SiteFooter() {
                 {SITE_CONFIG.email}
               </a>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex items-center gap-3.5">
               {socials.map(({ href, label, Icon }) => (
-                <Button
+                <a
                   key={label}
-                  variant="outline"
-                  size="icon-sm"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
-                  render={
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  }
+                  className="text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  <Icon />
-                </Button>
+                  <Icon className="size-4" />
+                </a>
               ))}
             </div>
           </div>

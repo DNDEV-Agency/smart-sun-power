@@ -1,7 +1,10 @@
 "use client"
 
+import { RollingNumber } from "@kitlangton/rolling-number/react"
 import {
   CheckCircle2Icon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   MinusIcon,
   PlusIcon,
   ShieldCheckIcon,
@@ -45,6 +48,16 @@ import { useFeedback } from "@/hooks/use-feedback"
 import { Link, useRouter } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl, formatPkr } from "@/lib/site-config"
+import { cn } from "@/lib/utils"
+
+const PKR_FORMAT: Intl.NumberFormatOptions = { maximumFractionDigits: 0 }
+
+const GALLERY_VIEWS = [
+  { en: "Front View", ur: "سامنے کا منظر" },
+  { en: "Side & Profile", ur: "سائیڈ ویو" },
+  { en: "Ports & Spec Label", ur: "پورٹس اور تفصیل" },
+  { en: "Installed Setup", ur: "انسٹالیشن ویو" },
+] as const
 
 export function ProductDetailClient({
   product,
@@ -61,12 +74,41 @@ export function ProductDetailClient({
   const { addItem, setDrawerOpen } = useCart()
   const feedback = useFeedback("pop")
 
+  const [selectedImage, setSelectedImage] = React.useState(0)
   const [quantity, setQuantity] = React.useState(1)
 
   const title = getLocalized(product.name, locale)
   const description = getLocalized(product.description, locale)
   const category = getCategoryBySlug(product.category)
   const topSpecs = product.specs.slice(0, 3)
+  const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
+  const totalPkr = product.pricePkr * quantity
+
+  const gallerySlides = React.useMemo(
+    () =>
+      GALLERY_VIEWS.map((view, idx) => ({
+        src: product.images[idx] ?? product.images[0],
+        label: locale === "ur" ? view.ur : view.en,
+        toneIndex: idx,
+      })),
+    [product.images, locale]
+  )
+
+  const activeSlide = gallerySlides[selectedImage] ?? gallerySlides[0]
+
+  const prevSlide = () => {
+    feedback("tick")
+    setSelectedImage((idx) =>
+      idx === 0 ? gallerySlides.length - 1 : idx - 1
+    )
+  }
+
+  const nextSlide = () => {
+    feedback("tick")
+    setSelectedImage((idx) =>
+      idx === gallerySlides.length - 1 ? 0 : idx + 1
+    )
+  }
 
   const addPayload = {
     productId: product.id,
@@ -98,9 +140,17 @@ export function ProductDetailClient({
 
   const whatsAppHref = buildWhatsAppUrl(
     locale === "ur"
-      ? `السلام علیکم اسمارٹ سن پاور، مجھے یہ پروڈکٹ آرڈر کرنی ہے: ${title} (تعداد: ${quantity})، قیمت: ${formatPkr(product.pricePkr * quantity, "ur")}`
-      : `Assalam-o-Alaikum Smart Sun Power, I would like to order: ${title} (Qty: ${quantity}), Est. Total: ${formatPkr(product.pricePkr * quantity, "en")}`
+      ? `السلام علیکم اسمارٹ سن پاور، مجھے یہ پروڈکٹ آرڈر کرنی ہے: ${title} (تعداد: ${quantity})، قیمت: ${formatPkr(totalPkr, "ur")}`
+      : `Assalam-o-Alaikum Smart Sun Power, I would like to order: ${title} (Qty: ${quantity}), Est. Total: ${formatPkr(totalPkr, "en")}`
   )
+
+  const discountPct =
+    product.compareAtPkr && product.compareAtPkr > product.pricePkr
+      ? Math.round(
+          ((product.compareAtPkr - product.pricePkr) / product.compareAtPkr) *
+            100
+        )
+      : 0
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
@@ -137,21 +187,80 @@ export function ProductDetailClient({
           </BreadcrumbList>
         </Breadcrumb>
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          <div className="lg:sticky lg:top-20 lg:col-span-7">
-            <div className="relative aspect-square w-full overflow-hidden bg-muted">
+        <div className="grid gap-8 md:grid-cols-12 md:items-start lg:gap-12">
+          {/* Interactive multi-image gallery */}
+          <div className="flex flex-col gap-3 md:sticky md:top-20 md:col-span-6 lg:col-span-7">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted lg:aspect-square lg:max-h-[540px]">
               <ViewTransition name={`product-image-${product.slug}`}>
                 <ProductImage
-                  src={product.images[0]}
-                  alt={title}
+                  src={activeSlide.src}
+                  alt={`${title} — ${activeSlide.label}`}
                   kind={product.category}
+                  toneIndex={activeSlide.toneIndex}
+                  caption={`${selectedImage + 1} / ${gallerySlides.length} · ${activeSlide.label}`}
                   className="size-full"
                 />
               </ViewTransition>
+
+              <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 items-center justify-between">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label="Previous product image"
+                  onClick={prevSlide}
+                  className="bg-background/85 backdrop-blur-xs"
+                >
+                  <ChevronLeftIcon className="rtl:rotate-180" aria-hidden="true" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label="Next product image"
+                  onClick={nextSlide}
+                  className="bg-background/85 backdrop-blur-xs"
+                >
+                  <ChevronRightIcon className="rtl:rotate-180" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2.5">
+              {gallerySlides.map((slide, idx) => {
+                const isSelected = idx === selectedImage
+                return (
+                  <button
+                    key={slide.label}
+                    type="button"
+                    aria-label={`${title} ${slide.label}`}
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      feedback("tick")
+                      setSelectedImage(idx)
+                    }}
+                    className={cn(
+                      "relative aspect-square w-full overflow-hidden border transition-all",
+                      isSelected
+                        ? "border-foreground ring-1 ring-foreground"
+                        : "border-border opacity-75 hover:opacity-100"
+                    )}
+                  >
+                    <ProductImage
+                      src={slide.src}
+                      alt={slide.label}
+                      kind={product.category}
+                      toneIndex={slide.toneIndex}
+                      caption={slide.label}
+                      className="size-full"
+                    />
+                  </button>
+                )
+              })}
             </div>
           </div>
 
-          <div className="flex flex-col gap-6 lg:col-span-5">
+          <div className="flex flex-col gap-6 md:col-span-6 lg:col-span-5">
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <span translate="no">{product.brand}</span>
@@ -165,7 +274,7 @@ export function ProductDetailClient({
               </ViewTransition>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span className="text-2xl font-semibold tabular-nums text-foreground">
                 {formatPkr(product.pricePkr, locale)}
               </span>
@@ -173,6 +282,11 @@ export function ProductDetailClient({
                 <span className="text-base tabular-nums text-muted-foreground line-through">
                   {formatPkr(product.compareAtPkr, locale)}
                 </span>
+              )}
+              {discountPct > 0 && (
+                <Badge variant="default" className="tabular-nums">
+                  -{discountPct}%
+                </Badge>
               )}
               <Badge variant={product.inStock ? "secondary" : "outline"}>
                 {product.inStock ? tCommon("inStock") : tCommon("outOfStock")}
@@ -222,7 +336,7 @@ export function ProductDetailClient({
                     <MinusIcon aria-hidden="true" />
                   </Button>
                   <span className="min-w-8 text-center text-sm font-medium tabular-nums">
-                    {quantity}
+                    <RollingNumber value={quantity} duration={220} />
                   </span>
                   <Button
                     type="button"
@@ -246,9 +360,17 @@ export function ProductDetailClient({
                   className="w-full"
                 >
                   <ShoppingBagIcon data-icon="inline-start" aria-hidden="true" />
-                  <span className="tabular-nums">
-                    {tCommon("addToCart")} ·{" "}
-                    {formatPkr(product.pricePkr * quantity, locale)}
+                  <span className="inline-flex items-baseline gap-1.5 tabular-nums">
+                    <span>{tCommon("addToCart")} ·</span>
+                    <span dir="ltr" className="inline-flex items-baseline gap-1">
+                      <span>{currencyPrefix}</span>
+                      <RollingNumber
+                        value={totalPkr}
+                        locales="en-PK"
+                        format={PKR_FORMAT}
+                        duration={280}
+                      />
+                    </span>
                   </span>
                 </Button>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -272,17 +394,15 @@ export function ProductDetailClient({
                       />
                     }
                   >
-                    <WhatsAppIcon
-                      data-icon="inline-start"
-                    />
+                    <WhatsAppIcon data-icon="inline-start" />
                     {tCommon("orderViaWhatsApp")}
                   </Button>
                 </div>
                 <CalBookingButton
                   label={tCommon("bookConsultation")}
-                  variant="ghost"
-                  size="sm"
-                  className="w-fit"
+                  variant="outline"
+                  size="default"
+                  className="w-full"
                 />
               </div>
             </div>

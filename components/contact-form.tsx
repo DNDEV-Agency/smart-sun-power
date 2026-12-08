@@ -8,7 +8,6 @@ import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   Field,
   FieldError,
@@ -73,107 +72,103 @@ export function ContactForm() {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t("formTitle")}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <FieldGroup>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field data-invalid={!!form.formState.errors.name}>
-                <FieldLabel htmlFor="contact-name">{t("name")}</FieldLabel>
-                <Input
-                  id="contact-name"
-                  aria-invalid={!!form.formState.errors.name}
-                  placeholder="Ahmed Siddiqui"
-                  {...form.register("name")}
-                />
-                <FieldError errors={[form.formState.errors.name]} />
-              </Field>
-              <Field data-invalid={!!form.formState.errors.phone}>
-                <FieldLabel htmlFor="contact-phone">{t("phone")}</FieldLabel>
-                <Input
-                  id="contact-phone"
-                  type="tel"
-                  autoComplete="tel"
-                  dir="ltr"
-                  aria-invalid={!!form.formState.errors.phone}
-                  placeholder="+92 331 1118325"
-                  {...form.register("phone")}
-                />
-                <FieldError errors={[form.formState.errors.phone]} />
-              </Field>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field data-invalid={!!form.formState.errors.city}>
-                <FieldLabel htmlFor="contact-city">{t("city")}</FieldLabel>
-                <Input
-                  id="contact-city"
-                  aria-invalid={!!form.formState.errors.city}
-                  placeholder="Islamabad / Karachi / Lahore"
-                  {...form.register("city")}
-                />
-                <FieldError errors={[form.formState.errors.city]} />
-              </Field>
-
-              <Controller
-                control={form.control}
-                name="topic"
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={!!fieldState.error}>
-                    <FieldLabel>{t("topic")}</FieldLabel>
-                    <Select
-                      items={TOPICS}
-                      value={field.value}
-                      onValueChange={(val) =>
-                        field.onChange(val ?? "installation")
-                      }
-                      placeholder={t("topic")}
-                    >
-                      <SelectTrigger aria-label={t("topic")}>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {TOPICS.map((item) => (
-                            <SelectItem key={item.value} value={item.value}>
-                              {item.label}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
+    <section className="flex flex-col gap-5">
+      <h2 className="text-lg font-semibold tracking-tight">{t("formTitle")}</h2>
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <FieldGroup>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field data-invalid={!!form.formState.errors.name}>
+              <FieldLabel htmlFor="contact-name">{t("name")}</FieldLabel>
+              <Input
+                id="contact-name"
+                aria-invalid={!!form.formState.errors.name}
+                placeholder="Ahmed Siddiqui"
+                {...form.register("name")}
               />
-            </div>
-
-            <Field data-invalid={!!form.formState.errors.message}>
-              <FieldLabel htmlFor="contact-message">{t("message")}</FieldLabel>
-              <Textarea
-                id="contact-message"
-                rows={4}
-                aria-invalid={!!form.formState.errors.message}
-                placeholder="Monthly bill around PKR 60,000, 10 Marla house in Bahria Town…"
-                {...form.register("message")}
+              <FieldError errors={[form.formState.errors.name]} />
+            </Field>
+            <Field data-invalid={!!form.formState.errors.phone}>
+              <FieldLabel htmlFor="contact-phone">{t("phone")}</FieldLabel>
+              <Input
+                id="contact-phone"
+                type="tel"
+                autoComplete="tel"
+                dir="ltr"
+                aria-invalid={!!form.formState.errors.phone}
+                placeholder="+92 331 1118325"
+                {...form.register("phone")}
               />
-              <FieldError errors={[form.formState.errors.message]} />
+              <FieldError errors={[form.formState.errors.phone]} />
+            </Field>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field data-invalid={!!form.formState.errors.city}>
+              <FieldLabel htmlFor="contact-city">{t("city")}</FieldLabel>
+              <Input
+                id="contact-city"
+                aria-invalid={!!form.formState.errors.city}
+                placeholder="Islamabad / Karachi / Lahore"
+                {...form.register("city")}
+              />
+              <FieldError errors={[form.formState.errors.city]} />
             </Field>
 
-            <Button type="submit" size="lg" disabled={sending} className="w-fit">
-              {sending ? (
-                <Spinner data-icon="inline-start" />
-              ) : (
-                <SendIcon data-icon="inline-start" />
+            <Controller
+              control={form.control}
+              name="topic"
+              render={({ field, fieldState }) => (
+                <Field data-invalid={!!fieldState.error}>
+                  <FieldLabel>{t("topic")}</FieldLabel>
+                  <Select
+                    items={TOPICS}
+                    value={field.value}
+                    onValueChange={(val) =>
+                      field.onChange(val ?? "installation")
+                    }
+                    placeholder={t("topic")}
+                  >
+                    <SelectTrigger aria-label={t("topic")} className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {TOPICS.map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                  <FieldError errors={[fieldState.error]} />
+                </Field>
               )}
-              {t("send")}
-            </Button>
-          </FieldGroup>
-        </form>
-      </CardContent>
-    </Card>
+            />
+          </div>
+
+          <Field data-invalid={!!form.formState.errors.message}>
+            <FieldLabel htmlFor="contact-message">{t("message")}</FieldLabel>
+            <Textarea
+              id="contact-message"
+              rows={4}
+              aria-invalid={!!form.formState.errors.message}
+              placeholder="Monthly bill around PKR 60,000, 10 Marla house in Bahria Town…"
+              {...form.register("message")}
+            />
+            <FieldError errors={[form.formState.errors.message]} />
+          </Field>
+
+          <Button type="submit" size="lg" disabled={sending} className="w-fit">
+            {sending ? (
+              <Spinner data-icon="inline-start" />
+            ) : (
+              <SendIcon data-icon="inline-start" />
+            )}
+            {t("send")}
+          </Button>
+        </FieldGroup>
+      </form>
+    </section>
   )
 }

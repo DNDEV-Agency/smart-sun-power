@@ -13,13 +13,6 @@ import { ProductImage } from "@/components/product-image"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
   Empty,
   EmptyContent,
   EmptyDescription,
@@ -195,9 +188,11 @@ export function CheckoutClient() {
     { value: "whatsapp", label: t("payWhatsApp"), desc: t("payWhatsAppDesc") },
   ] as const
 
+  const totalItems = items.reduce((sum, i) => sum + i.quantity, 0)
+
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-      <div className="flex flex-col gap-1.5 border-b pb-6">
+    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <div className="flex flex-col gap-1.5 border-b border-border pb-6">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           {t("title")}
         </h1>
@@ -214,9 +209,9 @@ export function CheckoutClient() {
 
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="grid gap-10 lg:grid-cols-12 lg:items-start"
+        className="grid gap-12 lg:grid-cols-12 lg:items-start"
       >
-        {/* Left: compact single-column checkout sections */}
+        {/* Left: delivery + payment */}
         <div className="flex flex-col gap-8 lg:col-span-7">
           <section className="flex flex-col gap-4">
             <h2 className="text-base font-semibold tracking-tight">
@@ -279,6 +274,7 @@ export function CheckoutClient() {
                         <SelectTrigger
                           aria-label={t("province")}
                           aria-invalid={!!fieldState.error}
+                          className="w-full"
                         >
                           <SelectValue />
                         </SelectTrigger>
@@ -354,13 +350,13 @@ export function CheckoutClient() {
                       feedback("tick")
                       field.onChange(val)
                     }}
-                    className="flex flex-col divide-y overflow-hidden rounded-xl border"
+                    className="flex flex-col divide-y divide-border border-y border-border"
                   >
                     {paymentOptions.map((opt) => (
                       <label
                         key={opt.value}
                         htmlFor={`pay-${opt.value}`}
-                        className="flex cursor-pointer items-start gap-3 px-4 py-3.5 transition-colors hover:bg-muted/40"
+                        className="flex cursor-pointer items-start gap-3 py-3.5 transition-colors hover:bg-muted/40"
                       >
                         <RadioGroupItem
                           id={`pay-${opt.value}`}
@@ -384,129 +380,144 @@ export function CheckoutClient() {
           </section>
         </div>
 
-        {/* Right: sticky compact order summary */}
-        <Card className="lg:sticky lg:top-20 lg:col-span-5">
-          <CardHeader>
-            <CardTitle>{t("summaryTitle")}</CardTitle>
-            <CardDescription>
-              {items.reduce((sum, i) => sum + i.quantity, 0)}{" "}
-              {locale === "ur" ? "آئٹمز" : "items"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <div className="flex flex-col gap-3">
-              {items.map((item) => {
-                const title = locale === "ur" ? item.nameUr : item.nameEn
-                return (
-                  <div key={item.productId} className="flex items-center gap-3">
-                    <div className="size-12 shrink-0 overflow-hidden bg-muted">
-                      <ProductImage
-                        src={item.image}
-                        alt={title}
-                        className="size-12"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{title}</p>
-                      <p className="text-xs tabular-nums text-muted-foreground">
-                        {item.quantity} × {formatPkr(item.pricePkr, locale)}
-                      </p>
-                    </div>
-                    <span className="shrink-0 text-sm font-semibold tabular-nums">
-                      {formatPkr(item.pricePkr * item.quantity, locale)}
-                    </span>
+        {/* Right: clean hairline sticky order summary (no rounded-3xl box) */}
+        <aside className="flex flex-col gap-5 border-t border-border pt-8 lg:sticky lg:top-20 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-10 lg:pt-0">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-base font-semibold tracking-tight">
+              {t("summaryTitle")}
+            </h2>
+            <span className="text-xs tabular-nums text-muted-foreground">
+              {totalItems} {locale === "ur" ? "آئٹمز" : "items"}
+            </span>
+          </div>
+
+          <div className="flex flex-col divide-y divide-border border-y border-border">
+            {items.map((item) => {
+              const title = locale === "ur" ? item.nameUr : item.nameEn
+              return (
+                <div
+                  key={item.productId}
+                  className="flex items-center gap-3 py-3"
+                >
+                  <div className="size-12 shrink-0 overflow-hidden bg-muted">
+                    <ProductImage
+                      src={item.image}
+                      alt={title}
+                      className="size-12"
+                    />
                   </div>
-                )
-              })}
-            </div>
-
-            <Separator />
-
-            <div className="flex gap-2">
-              <Input
-                aria-label={t("promoLabel")}
-                value={promoInput}
-                onChange={(e) => setPromoInput(e.target.value)}
-                placeholder={t("promoLabel")}
-              />
-              <Button
-                type="button"
-                variant="outline"
-                onClick={handleApplyPromo}
-              >
-                <TagIcon data-icon="inline-start" />
-                {t("applyPromo")}
-              </Button>
-            </div>
-
-            <Separator />
-
-            <div className="flex flex-col gap-2 text-sm">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">
-                  {tCart("subtotal")}
-                </span>
-                <span className="tabular-nums">
-                  {formatPkr(subtotalPkr, locale)}
-                </span>
-              </div>
-              {discountPkr > 0 && (
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">
-                    {t("discount")} (SOLAR5)
-                  </span>
-                  <span className="tabular-nums">
-                    -{formatPkr(discountPkr, locale)}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">{title}</p>
+                    <p className="text-xs tabular-nums text-muted-foreground">
+                      {item.quantity} × {formatPkr(item.pricePkr, locale)}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-sm font-semibold tabular-nums">
+                    {formatPkr(item.pricePkr * item.quantity, locale)}
                   </span>
                 </div>
-              )}
+              )
+            })}
+          </div>
+
+          <div className="flex gap-2">
+            <Input
+              aria-label={t("promoLabel")}
+              value={promoInput}
+              onChange={(e) => setPromoInput(e.target.value)}
+              placeholder={t("promoLabel")}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleApplyPromo}
+            >
+              <TagIcon data-icon="inline-start" />
+              {t("applyPromo")}
+            </Button>
+          </div>
+
+          <div className="flex flex-col gap-2.5 border-t border-border pt-4 text-sm">
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">{tCart("subtotal")}</span>
+              <span
+                dir="ltr"
+                className="inline-flex items-baseline gap-1 tabular-nums"
+              >
+                <span>{currencyPrefix}</span>
+                <RollingNumber
+                  value={subtotalPkr}
+                  locales="en-PK"
+                  format={PKR_FORMAT}
+                  duration={260}
+                />
+              </span>
+            </div>
+            {discountPkr > 0 && (
               <div className="flex justify-between">
-                <span className="text-muted-foreground">{t("shipping")}</span>
-                <span className="tabular-nums">
-                  {shippingPkr === 0
-                    ? t("freeShipping")
-                    : formatPkr(shippingPkr, locale)}
+                <span className="text-muted-foreground">
+                  {t("discount")} (SOLAR5)
                 </span>
-              </div>
-              <Separator className="my-1" />
-              <div className="flex items-baseline justify-between text-base font-semibold">
-                <span>{t("total")}</span>
                 <span
                   dir="ltr"
                   className="inline-flex items-baseline gap-1 tabular-nums"
                 >
-                  <span>{currencyPrefix}</span>
+                  <span>-{currencyPrefix}</span>
                   <RollingNumber
-                    value={totalPkr}
+                    value={discountPkr}
                     locales="en-PK"
                     format={PKR_FORMAT}
-                    duration={300}
+                    duration={260}
                   />
                 </span>
               </div>
+            )}
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">{t("shipping")}</span>
+              <span className="tabular-nums">
+                {shippingPkr === 0
+                  ? t("freeShipping")
+                  : formatPkr(shippingPkr, locale)}
+              </span>
             </div>
+            <Separator className="my-1" />
+            <div className="flex items-baseline justify-between text-base font-semibold">
+              <span>{t("total")}</span>
+              <span
+                dir="ltr"
+                className="inline-flex items-baseline gap-1 tabular-nums"
+              >
+                <span>{currencyPrefix}</span>
+                <RollingNumber
+                  value={totalPkr}
+                  locales="en-PK"
+                  format={PKR_FORMAT}
+                  duration={300}
+                />
+              </span>
+            </div>
+          </div>
 
-            <Button
-              type="submit"
-              size="lg"
-              disabled={submitting}
-              data-agent-confirm="Submit this SmartSunPower checkout order"
-              className="w-full"
-            >
-              {submitting ? (
-                <>
-                  <Spinner data-icon="inline-start" />
-                  {t("placingOrder")}
-                </>
-              ) : (
-                <>
-                  <LockIcon data-icon="inline-start" />
-                  {t("placeOrder")} · {formatPkr(totalPkr, locale)}
-                </>
-              )}
-            </Button>
-          </CardContent>
-        </Card>
+          <Button
+            type="submit"
+            size="lg"
+            disabled={submitting}
+            data-agent-confirm="Submit this SmartSunPower checkout order"
+            className="w-full"
+          >
+            {submitting ? (
+              <>
+                <Spinner data-icon="inline-start" />
+                {t("placingOrder")}
+              </>
+            ) : (
+              <>
+                <LockIcon data-icon="inline-start" />
+                {t("placeOrder")} · {formatPkr(totalPkr, locale)}
+              </>
+            )}
+          </Button>
+        </aside>
       </form>
     </div>
   )

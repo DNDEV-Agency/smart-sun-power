@@ -171,7 +171,7 @@ export function CartDrawer() {
 
                             <Button
                               type="button"
-                              variant="ghost"
+                              variant="outline"
                               size="icon-xs"
                               aria-label={`${t("remove")} ${title}`}
                               onClick={() => {
