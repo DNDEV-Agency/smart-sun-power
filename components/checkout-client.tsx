@@ -1,0 +1,498 @@
+"use client"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import {
+  InfoIcon,
+  LockIcon,
+  ShoppingBagIcon,
+  TagIcon,
+} from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
+import * as React from "react"
+import { Controller, useForm } from "react-hook-form"
+import { z } from "zod"
+
+import { useCart, type SavedOrder } from "@/components/cart-provider"
+import { ProductImage } from "@/components/product-image"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty"
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Separator } from "@/components/ui/separator"
+import { Spinner } from "@/components/ui/spinner"
+import { Textarea } from "@/components/ui/textarea"
+import { toast } from "@/components/ui/toast"
+import { useFeedback } from "@/hooks/use-feedback"
+import { Link, useRouter } from "@/i18n/navigation"
+import type { AppLocale } from "@/i18n/routing"
+import { formatPkr } from "@/lib/site-config"
+
+const PROVINCES = [
+  { value: "Islamabad Capital Territory", label: "Islamabad (ICT)" },
+  { value: "Punjab", label: "Punjab" },
+  { value: "Sindh", label: "Sindh" },
+  { value: "Khyber Pakhtunkhwa", label: "Khyber Pakhtunkhwa (KP)" },
+  { value: "Balochistan", label: "Balochistan" },
+  { value: "Azad Jammu & Kashmir", label: "AJK / Gilgit-Baltistan" },
+]
+
+const checkoutSchema = z.object({
+  fullName: z.string().min(2, "Please enter your full name"),
+  phone: z.string().min(10, "Enter a valid Pakistani phone/WhatsApp number"),
+  email: z.string().email("Enter a valid email address"),
+  province: z.string().min(2, "Select a province"),
+  city: z.string().min(2, "Enter your city"),
+  address: z.string().min(8, "Enter complete street address & society"),
+  notes: z.string().optional(),
+  paymentMethod: z.enum(["cod", "bank", "jazzcash", "easypaisa", "whatsapp"]),
+})
+
+type CheckoutValues = z.infer<typeof checkoutSchema>
+
+function generateOrderMeta() {
+  const rand = Math.floor(1000 + Math.random() * 9000)
+  return {
+    id: `SSP-2026-${rand}`,
+    createdAt: new Date().toISOString(),
+  }
+}
+
+export function CheckoutClient() {
+  const t = useTranslations("checkout")
+  const tCart = useTranslations("cart")
+  const locale = useLocale() as AppLocale
+  const router = useRouter()
+  const feedback = useFeedback("pop")
+  const { items, subtotalPkr, saveOrder, clearCart } = useCart()
+
+  const [promoInput, setPromoInput] = React.useState("")
+  const [appliedPromo, setAppliedPromo] = React.useState<string | null>(null)
+  const [submitting, setSubmitting] = React.useState(false)
+
+  const form = useForm<CheckoutValues>({
+    resolver: zodResolver(checkoutSchema),
+    defaultValues: {
+      fullName: "",
+      phone: "+92 3",
+      email: "",
+      province: "Islamabad Capital Territory",
+      city: "Islamabad",
+      address: "",
+      notes: "",
+      paymentMethod: "cod",
+    },
+  })
+
+  const discountPkr = appliedPromo === "SOLAR5" ? Math.round(subtotalPkr * 0.05) : 0
+  const shippingPkr = subtotalPkr >= 200000 || subtotalPkr === 0 ? 0 : 2500
+  const totalPkr = Math.max(0, subtotalPkr - discountPkr + shippingPkr)
+
+  const handleApplyPromo = () => {
+    if (promoInput.trim().toUpperCase() === "SOLAR5") {
+      feedback("pop")
+      setAppliedPromo("SOLAR5")
+      toast.success(t("promoApplied"))
+    } else {
+      feedback("toggle")
+      toast.error(t("promoInvalid"))
+    }
+  }
+
+  const onSubmit = async (values: CheckoutValues) => {
+    setSubmitting(true)
+    feedback("pop")
+    await new Promise((resolve) => setTimeout(resolve, 650))
+
+    const { id: orderId, createdAt } = generateOrderMeta()
+    const order: SavedOrder = {
+      id: orderId,
+      createdAt,
+      items,
+      subtotalPkr,
+      discountPkr,
+      shippingPkr,
+      totalPkr,
+      promoCode: appliedPromo ?? undefined,
+      customer: {
+        fullName: values.fullName,
+        phone: values.phone,
+        email: values.email,
+        province: values.province,
+        city: values.city,
+        address: values.address,
+        notes: values.notes,
+      },
+      paymentMethod: values.paymentMethod,
+    }
+
+    saveOrder(order)
+    clearCart()
+    setSubmitting(false)
+    router.push(`/order-confirmed?id=${orderId}`)
+  }
+
+  if (items.length === 0) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
+        <Empty className="rounded-2xl border py-14">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <ShoppingBagIcon />
+            </EmptyMedia>
+            <EmptyTitle>{tCart("emptyTitle")}</EmptyTitle>
+            <EmptyDescription>{tCart("emptyDescription")}</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button render={<Link href="/shop" />}>
+              {tCart("browseShop")}
+            </Button>
+          </EmptyContent>
+        </Empty>
+      </div>
+    )
+  }
+
+  const paymentOptions = [
+    { value: "cod", label: t("payCod"), desc: t("payCodDesc") },
+    { value: "bank", label: t("payBank"), desc: t("payBankDesc") },
+    { value: "jazzcash", label: t("payJazzCash"), desc: t("payJazzCashDesc") },
+    { value: "easypaisa", label: t("payEasyPaisa"), desc: t("payEasyPaisaDesc") },
+    { value: "whatsapp", label: t("payWhatsApp"), desc: t("payWhatsAppDesc") },
+  ] as const
+
+  return (
+    <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
+      <div className="flex flex-col gap-2">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          {t("title")}
+        </h1>
+        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
+      </div>
+
+      <Alert>
+        <InfoIcon />
+        <AlertTitle>{locale === "ur" ? "پروٹوٹائپ موڈ" : "Prototype Mode"}</AlertTitle>
+        <AlertDescription>{t("prototypeNotice")}</AlertDescription>
+      </Alert>
+
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="grid gap-8 lg:grid-cols-12 lg:items-start"
+      >
+        <div className="flex flex-col gap-6 lg:col-span-7">
+          <Card>
+            <CardHeader>
+              <CardTitle>{t("contactHeading")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <FieldGroup>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field data-invalid={!!form.formState.errors.fullName}>
+                    <FieldLabel htmlFor="checkout-name">
+                      {t("fullName")}
+                    </FieldLabel>
+                    <Input
+                      id="checkout-name"
+                      aria-invalid={!!form.formState.errors.fullName}
+                      placeholder="Ali Raza"
+                      {...form.register("fullName")}
+                    />
+                    <FieldError errors={[form.formState.errors.fullName]} />
+                  </Field>
+
+                  <Field data-invalid={!!form.formState.errors.phone}>
+                    <FieldLabel htmlFor="checkout-phone">
+                      {t("phone")}
+                    </FieldLabel>
+                    <Input
+                      id="checkout-phone"
+                      dir="ltr"
+                      aria-invalid={!!form.formState.errors.phone}
+                      placeholder="+92 300 1234567"
+                      {...form.register("phone")}
+                    />
+                    <FieldError errors={[form.formState.errors.phone]} />
+                  </Field>
+                </div>
+
+                <Field data-invalid={!!form.formState.errors.email}>
+                  <FieldLabel htmlFor="checkout-email">{t("email")}</FieldLabel>
+                  <Input
+                    id="checkout-email"
+                    type="email"
+                    dir="ltr"
+                    aria-invalid={!!form.formState.errors.email}
+                    placeholder="ali@example.pk"
+                    {...form.register("email")}
+                  />
+                  <FieldError errors={[form.formState.errors.email]} />
+                </Field>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Controller
+                    control={form.control}
+                    name="province"
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={!!fieldState.error}>
+                        <FieldLabel>{t("province")}</FieldLabel>
+                        <Select
+                          items={PROVINCES}
+                          value={field.value}
+                          onValueChange={(val) => field.onChange(val ?? "")}
+                          placeholder={t("province")}
+                        >
+                          <SelectTrigger
+                            aria-label={t("province")}
+                            aria-invalid={!!fieldState.error}
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {PROVINCES.map((prov) => (
+                                <SelectItem key={prov.value} value={prov.value}>
+                                  {prov.label}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                        <FieldError errors={[fieldState.error]} />
+                      </Field>
+                    )}
+                  />
+
+                  <Field data-invalid={!!form.formState.errors.city}>
+                    <FieldLabel htmlFor="checkout-city">{t("city")}</FieldLabel>
+                    <Input
+                      id="checkout-city"
+                      aria-invalid={!!form.formState.errors.city}
+                      placeholder="Islamabad / Lahore / Karachi"
+                      {...form.register("city")}
+                    />
+                    <FieldError errors={[form.formState.errors.city]} />
+                  </Field>
+                </div>
+
+                <Field data-invalid={!!form.formState.errors.address}>
+                  <FieldLabel htmlFor="checkout-address">
+                    {t("address")}
+                  </FieldLabel>
+                  <Input
+                    id="checkout-address"
+                    aria-invalid={!!form.formState.errors.address}
+                    placeholder="House 14, Street 6, Sector C, PWD / DHA"
+                    {...form.register("address")}
+                  />
+                  <FieldError errors={[form.formState.errors.address]} />
+                </Field>
+
+                <Field>
+                  <FieldLabel htmlFor="checkout-notes">{t("notes")}</FieldLabel>
+                  <Textarea
+                    id="checkout-notes"
+                    rows={3}
+                    placeholder="e.g. Need turnkey installation + IESCO net metering"
+                    {...form.register("notes")}
+                  />
+                </Field>
+              </FieldGroup>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>{t("paymentHeading")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Controller
+                control={form.control}
+                name="paymentMethod"
+                render={({ field }) => (
+                  <FieldSet>
+                    <FieldLegend className="sr-only">
+                      {t("paymentHeading")}
+                    </FieldLegend>
+                    <RadioGroup
+                      value={field.value}
+                      onValueChange={(val) => {
+                        feedback("tick")
+                        field.onChange(val)
+                      }}
+                      className="flex flex-col gap-3"
+                    >
+                      {paymentOptions.map((opt) => (
+                        <label
+                          key={opt.value}
+                          htmlFor={`pay-${opt.value}`}
+                          className="flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors hover:bg-muted/50"
+                        >
+                          <RadioGroupItem
+                            id={`pay-${opt.value}`}
+                            value={opt.value}
+                            className="mt-0.5"
+                          />
+                          <div className="flex flex-col gap-0.5">
+                            <span className="text-sm font-medium">
+                              {opt.label}
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {opt.desc}
+                            </span>
+                          </div>
+                        </label>
+                      ))}
+                    </RadioGroup>
+                  </FieldSet>
+                )}
+              />
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Sticky Order Summary */}
+        <Card className="lg:sticky lg:top-20 lg:col-span-5">
+          <CardHeader>
+            <CardTitle>{t("summaryTitle")}</CardTitle>
+            <CardDescription>
+              {items.reduce((sum, i) => sum + i.quantity, 0)}{" "}
+              {locale === "ur" ? "آئٹمز" : "items"}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
+              {items.map((item) => {
+                const title = locale === "ur" ? item.nameUr : item.nameEn
+                return (
+                  <div key={item.productId} className="flex items-center gap-3">
+                    <ProductImage
+                      src={item.image}
+                      alt={title}
+                      sizes="56px"
+                      className="size-14 shrink-0 rounded-lg"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium">{title}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {item.quantity} × {formatPkr(item.pricePkr, locale)}
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-mono text-sm font-semibold">
+                      {formatPkr(item.pricePkr * item.quantity, locale)}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+
+            <Separator />
+
+            <div className="flex gap-2">
+              <Input
+                aria-label={t("promoLabel")}
+                value={promoInput}
+                onChange={(e) => setPromoInput(e.target.value)}
+                placeholder={t("promoLabel")}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleApplyPromo}
+              >
+                <TagIcon data-icon="inline-start" />
+                {t("applyPromo")}
+              </Button>
+            </div>
+
+            <Separator />
+
+            <div className="flex flex-col gap-2 text-sm">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">
+                  {tCart("subtotal")}
+                </span>
+                <span className="font-mono">
+                  {formatPkr(subtotalPkr, locale)}
+                </span>
+              </div>
+              {discountPkr > 0 && (
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">
+                    {t("discount")} (SOLAR5)
+                  </span>
+                  <span className="font-mono">
+                    -{formatPkr(discountPkr, locale)}
+                  </span>
+                </div>
+              )}
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">{t("shipping")}</span>
+                <span className="font-mono">
+                  {shippingPkr === 0
+                    ? t("freeShipping")
+                    : formatPkr(shippingPkr, locale)}
+                </span>
+              </div>
+              <Separator className="my-1" />
+              <div className="flex justify-between text-base font-bold">
+                <span>{t("total")}</span>
+                <span className="font-mono">{formatPkr(totalPkr, locale)}</span>
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              size="lg"
+              disabled={submitting}
+              data-agent-confirm="Submit this SmartSunPower checkout order"
+              className="w-full"
+            >
+              {submitting ? (
+                <>
+                  <Spinner data-icon="inline-start" />
+                  {t("placingOrder")}
+                </>
+              ) : (
+                <>
+                  <LockIcon data-icon="inline-start" />
+                  {t("placeOrder")} · {formatPkr(totalPkr, locale)}
+                </>
+              )}
+            </Button>
+          </CardContent>
+        </Card>
+      </form>
+    </div>
+  )
+}
