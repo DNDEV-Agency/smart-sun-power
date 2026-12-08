@@ -14,6 +14,7 @@
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
     "@hookform/resolvers": "^7.0.12",
+    "@kitlangton/rolling-number": "^0.4.1",
     "@ui-sdk/core": "0.1.0-beta.24",
     "@ui-sdk/react": "0.1.0-beta.24",
     "class-variance-authority": "^0.7.1",

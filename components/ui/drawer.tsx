@@ -126,7 +126,7 @@ function DrawerContent({
         data-swipe-direction={swipeDirection}
         data-snap-points={hasSnapPoints ? "" : undefined}
         className={cn(
-          "group/drawer-popup flex max-h-(--drawer-content-max-height,none) min-h-0 flex-col rounded-4xl border border-popover bg-popover text-sm text-popover-foreground shadow-xl outline-none [--drawer-bleed-background:transparent] [--drawer-inset:--spacing(2)] [--drawer-stacked-shadow:0_-20px_25px_-5px_rgb(0_0_0/0.1),0_-8px_10px_-6px_rgb(0_0_0/0.1)] data-nested-open:overflow-hidden data-nested-open:brightness-95 data-[swipe-axis=x]:h-full data-[swipe-axis=x]:w-3/4 data-[swipe-axis=x]:flex-row data-[swipe-axis=y]:w-full data-[swipe-axis=y]:[--drawer-content-max-height:calc(100dvh-6rem)] data-[swipe-direction=down]:data-nested-drawer-open:shadow-(--drawer-stacked-shadow) data-[swipe-axis=x]:sm:max-w-sm dark:border-border",
+          "group/drawer-popup flex max-h-(--drawer-content-max-height,none) min-h-0 flex-col rounded-3xl border border-border bg-popover text-sm text-popover-foreground outline-none [--drawer-bleed-background:transparent] [--drawer-inset:--spacing(2)] data-nested-open:overflow-hidden data-nested-open:brightness-95 data-[swipe-axis=x]:h-full data-[swipe-axis=x]:w-3/4 data-[swipe-axis=x]:flex-row data-[swipe-axis=y]:w-full data-[swipe-axis=y]:[--drawer-content-max-height:calc(100dvh-6rem)] data-[swipe-axis=x]:sm:max-w-sm",
           className
         )}
         {...props}

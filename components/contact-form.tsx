@@ -95,6 +95,8 @@ export function ContactForm() {
                 <FieldLabel htmlFor="contact-phone">{t("phone")}</FieldLabel>
                 <Input
                   id="contact-phone"
+                  type="tel"
+                  autoComplete="tel"
                   dir="ltr"
                   aria-invalid={!!form.formState.errors.phone}
                   placeholder="+92 331 1118325"
@@ -155,7 +157,7 @@ export function ContactForm() {
                 id="contact-message"
                 rows={4}
                 aria-invalid={!!form.formState.errors.message}
-                placeholder="Monthly bill around PKR 60,000, 10 Marla house in Bahria Town..."
+                placeholder="Monthly bill around PKR 60,000, 10 Marla house in Bahria Town…"
                 {...form.register("message")}
               />
               <FieldError errors={[form.formState.errors.message]} />

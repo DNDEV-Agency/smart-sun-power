@@ -1,10 +1,11 @@
 "use client"
 
-import { SearchIcon, SlidersHorizontalIcon } from "lucide-react"
+import { SearchIcon, SlidersHorizontalIcon, XIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
 import { ProductCard } from "@/components/product-card"
+import { SimplePagination } from "@/components/simple-pagination"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -28,7 +29,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
+import {
+  Sheet,
+  SheetContent,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { Slider } from "@/components/ui/slider"
 import {
   CATEGORIES,
@@ -37,11 +45,12 @@ import {
   type ProductCategorySlug,
 } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
-import { Link } from "@/i18n/navigation"
-import type { AppLocale } from "@/i18n/routing"
+import { useRouter } from "@/i18n/navigation"
+import { isRtlLocale, type AppLocale } from "@/i18n/routing"
 import { formatPkr } from "@/lib/site-config"
 
 const MAX_CATALOG_PRICE = 2500000
+const PAGE_SIZE = 8
 
 export function ShopCatalog({
   initialCategory,
@@ -51,12 +60,27 @@ export function ShopCatalog({
   const t = useTranslations("shop")
   const tCommon = useTranslations("common")
   const locale = useLocale() as AppLocale
+  const isRtl = isRtlLocale(locale)
+  const router = useRouter()
   const feedback = useFeedback("tick")
 
   const [query, setQuery] = React.useState("")
   const [brand, setBrand] = React.useState("all")
   const [sort, setSort] = React.useState("featured")
   const [maxPrice, setMaxPrice] = React.useState<number[]>([MAX_CATALOG_PRICE])
+  const [filtersOpen, setFiltersOpen] = React.useState(false)
+  const [page, setPage] = React.useState(1)
+
+  const categoryItems = React.useMemo(
+    () => [
+      { value: "all", label: t("allCategories") },
+      ...CATEGORIES.map((cat) => ({
+        value: cat.slug,
+        label: getLocalized(cat.name, locale),
+      })),
+    ],
+    [t, locale]
+  )
 
   const brands = React.useMemo(() => {
     const list = Array.from(new Set(PRODUCTS.map((p) => p.brand)))
@@ -114,187 +138,249 @@ export function ShopCatalog({
     )
   }, [initialCategory, brand, query, maxPrice, sort])
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const safePage = Math.min(page, totalPages)
+  const paginated = React.useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE
+    return filtered.slice(start, start + PAGE_SIZE)
+  }, [filtered, safePage])
+
+  const handlePageChange = (next: number) => {
+    setPage(next)
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }
+
   const resetFilters = () => {
     feedback("toggle")
     setQuery("")
     setBrand("all")
     setSort("featured")
     setMaxPrice([MAX_CATALOG_PRICE])
+    setPage(1)
+    if (initialCategory) {
+      router.push("/shop")
+    }
   }
 
+  const activeFilterCount =
+    (brand !== "all" ? 1 : 0) +
+    ((maxPrice[0] ?? MAX_CATALOG_PRICE) < MAX_CATALOG_PRICE ? 1 : 0)
   const hasFilters =
-    Boolean(query) ||
-    brand !== "all" ||
-    (maxPrice[0] ?? MAX_CATALOG_PRICE) < MAX_CATALOG_PRICE
+    Boolean(query) || activeFilterCount > 0 || Boolean(initialCategory)
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        <Button
-          size="sm"
-          variant={!initialCategory ? "default" : "ghost"}
-          render={<Link href="/shop" />}
-          className="shrink-0"
-        >
-          {t("allCategories")}
-        </Button>
-        {CATEGORIES.map((cat) => (
-          <Button
-            key={cat.slug}
-            size="sm"
-            variant={initialCategory === cat.slug ? "default" : "ghost"}
-            render={<Link href={`/shop/${cat.slug}`} />}
-            className="shrink-0"
-          >
-            {getLocalized(cat.name, locale)}
-          </Button>
-        ))}
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-4">
-          <Field>
-            <FieldLabel htmlFor="shop-search">{t("searchLabel")}</FieldLabel>
-            <InputGroup>
-              <InputGroupInput
-                id="shop-search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={
-                  locale === "ur"
-                    ? "مثلاً 10 کلو واٹ، لونگی، گڈوی..."
-                    : "e.g. 10kW, LONGi, GoodWe, lithium..."
-                }
-              />
-              <InputGroupAddon>
-                <SearchIcon />
-              </InputGroupAddon>
-            </InputGroup>
-          </Field>
-        </div>
-
-        <div className="md:col-span-2">
-          <Field>
-            <FieldLabel>{t("brandLabel")}</FieldLabel>
-            <Select
-              items={brands}
-              value={brand}
-              onValueChange={(val) => {
-                feedback("tick")
-                setBrand(val ?? "all")
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center gap-2.5 border-b border-border py-4">
+        <div className="min-w-[180px] flex-1 sm:max-w-xs">
+          <InputGroup>
+            <InputGroupInput
+              aria-label={t("searchLabel")}
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value)
+                setPage(1)
               }}
-              placeholder={t("allBrands")}
-            >
-              <SelectTrigger aria-label={t("brandLabel")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {brands.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </Field>
-        </div>
-
-        <div className="md:col-span-3">
-          <Field>
-            <div className="flex items-center justify-between gap-2">
-              <FieldLabel>{t("maxPrice")}</FieldLabel>
-              <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
-              </span>
-            </div>
-            <Slider
-              aria-label={t("maxPrice")}
-              min={25000}
-              max={MAX_CATALOG_PRICE}
-              step={25000}
-              value={maxPrice}
-              onValueChange={(val) =>
-                setMaxPrice(Array.isArray(val) ? val : [val])
+              placeholder={
+                locale === "ur"
+                  ? "پینل، انورٹر، 10kW تلاش کریں…"
+                  : "Search equipment…"
               }
-              className="py-2"
             />
-          </Field>
+            <InputGroupAddon>
+              <SearchIcon aria-hidden="true" />
+            </InputGroupAddon>
+          </InputGroup>
         </div>
 
-        <div className="md:col-span-3">
-          <Field>
-            <FieldLabel>{t("sortLabel")}</FieldLabel>
-            <Select
-              items={sortOptions}
-              value={sort}
-              onValueChange={(val) => {
-                feedback("tick")
-                setSort(val ?? "featured")
-              }}
-              placeholder={t("sortFeatured")}
-            >
-              <SelectTrigger aria-label={t("sortLabel")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {sortOptions.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-          </Field>
-        </div>
-      </div>
+        <Select
+          items={categoryItems}
+          value={initialCategory ?? "all"}
+          onValueChange={(val) => {
+            feedback("tick")
+            setPage(1)
+            if (!val || val === "all") {
+              router.push("/shop")
+            } else {
+              router.push(`/shop/${val}`)
+            }
+          }}
+          placeholder={t("allCategories")}
+        >
+          <SelectTrigger aria-label={t("allCategories")}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              {categoryItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
 
-      <div className="flex flex-col gap-4">
-        <Separator />
-        <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span className="font-mono tabular-nums">
+        <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+          <SheetTrigger
+            render={<Button type="button" variant="outline" size="default" />}
+          >
+            <SlidersHorizontalIcon
+              data-icon="inline-start"
+              aria-hidden="true"
+            />
+            {locale === "ur" ? "فلٹرز" : "Filters"}
+            {activeFilterCount > 0 && (
+              <span className="tabular-nums">({activeFilterCount})</span>
+            )}
+          </SheetTrigger>
+          <SheetContent side={isRtl ? "left" : "right"}>
+            <SheetHeader>
+              <SheetTitle>{locale === "ur" ? "فلٹرز" : "Filters"}</SheetTitle>
+            </SheetHeader>
+            <div className="flex flex-1 flex-col gap-6 px-6">
+              <Field>
+                <FieldLabel>{t("brandLabel")}</FieldLabel>
+                <Select
+                  items={brands}
+                  value={brand}
+                  onValueChange={(val) => {
+                    feedback("tick")
+                    setBrand(val ?? "all")
+                    setPage(1)
+                  }}
+                  placeholder={t("allBrands")}
+                >
+                  <SelectTrigger
+                    aria-label={t("brandLabel")}
+                    className="w-full"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {brands.map((item) => (
+                        <SelectItem key={item.value} value={item.value}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
+
+              <Field>
+                <div className="flex items-center justify-between gap-2">
+                  <FieldLabel>{t("maxPrice")}</FieldLabel>
+                  <span className="text-sm font-medium tabular-nums text-foreground">
+                    {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
+                  </span>
+                </div>
+                <Slider
+                  aria-label={t("maxPrice")}
+                  min={25000}
+                  max={MAX_CATALOG_PRICE}
+                  step={25000}
+                  value={maxPrice}
+                  onValueChange={(val) => {
+                    setMaxPrice(Array.isArray(val) ? val : [val])
+                    setPage(1)
+                  }}
+                  className="py-2"
+                />
+              </Field>
+            </div>
+            <SheetFooter>
+              <Button
+                type="button"
+                onClick={() => setFiltersOpen(false)}
+                className="w-full"
+              >
+                {t("resultsCount", { count: filtered.length })}
+              </Button>
+              {hasFilters && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={resetFilters}
+                  className="w-full"
+                >
+                  {tCommon("clearFilters")}
+                </Button>
+              )}
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
+
+        {hasFilters && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={resetFilters}
+          >
+            <XIcon data-icon="inline-start" aria-hidden="true" />
+            {tCommon("clearFilters")}
+          </Button>
+        )}
+
+        <div className="ms-auto flex items-center gap-4">
+          <span className="hidden text-sm tabular-nums text-muted-foreground sm:inline">
             {t("resultsCount", { count: filtered.length })}
           </span>
-          {hasFilters && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="xs"
-              onClick={resetFilters}
-            >
-              {tCommon("clearFilters")}
-            </Button>
-          )}
+          <Select
+            items={sortOptions}
+            value={sort}
+            onValueChange={(val) => {
+              feedback("tick")
+              setSort(val ?? "featured")
+              setPage(1)
+            }}
+            placeholder={t("sortFeatured")}
+          >
+            <SelectTrigger aria-label={t("sortLabel")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {sortOptions.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
       </div>
 
-      {filtered.length === 0 ? (
+      {paginated.length === 0 ? (
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <SlidersHorizontalIcon />
+              <SlidersHorizontalIcon aria-hidden="true" />
             </EmptyMedia>
             <EmptyTitle>{t("emptyTitle")}</EmptyTitle>
             <EmptyDescription>{t("emptyDescription")}</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Button type="button" onClick={resetFilters}>
+            <Button type="button" variant="outline" onClick={resetFilters}>
               {tCommon("clearFilters")}
             </Button>
           </EmptyContent>
         </Empty>
       ) : (
-        <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((product, index) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              priority={index < 3}
-            />
-          ))}
+        <div className="flex flex-col gap-10">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+            {paginated.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+
+          <SimplePagination
+            page={safePage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
         </div>
       )}
     </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import { RollingNumber } from "@kitlangton/rolling-number/react"
 import {
   ArrowRightIcon,
   MinusIcon,
@@ -63,8 +64,13 @@ export function CartDrawer() {
     <Sheet open={isDrawerOpen} onOpenChange={setDrawerOpen}>
       <SheetContent side={isRtl ? "left" : "right"}>
         <SheetHeader>
-          <SheetTitle>
-            {t("title")} {itemCount > 0 ? `(${itemCount})` : ""}
+          <SheetTitle className="flex items-center gap-1.5">
+            <span>{t("title")}</span>
+            {itemCount > 0 && (
+              <span className="inline-flex items-center tabular-nums">
+                (<RollingNumber value={itemCount} duration={260} />)
+              </span>
+            )}
           </SheetTitle>
           <SheetDescription>{t("shippingNote")}</SheetDescription>
         </SheetHeader>
@@ -102,24 +108,67 @@ export function CartDrawer() {
                         <Link
                           href={`/products/${item.slug}`}
                           onClick={() => setDrawerOpen(false)}
-                          className="size-20 shrink-0 overflow-hidden rounded-xl bg-secondary"
+                          className="size-20 shrink-0 overflow-hidden bg-muted"
                         >
                           <ProductImage
                             src={item.image}
                             alt={title}
-                            sizes="80px"
                             className="size-20"
                           />
                         </Link>
                         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                          <div className="flex items-start justify-between gap-2">
-                            <Link
-                              href={`/products/${item.slug}`}
-                              onClick={() => setDrawerOpen(false)}
-                              className="line-clamp-2 text-sm font-medium leading-snug hover:underline"
-                            >
-                              {title}
-                            </Link>
+                          <Link
+                            href={`/products/${item.slug}`}
+                            onClick={() => setDrawerOpen(false)}
+                            className="line-clamp-2 text-sm font-medium leading-snug hover:underline"
+                          >
+                            {title}
+                          </Link>
+
+                          <p className="text-sm font-semibold tabular-nums">
+                            {formatPkr(item.pricePkr * item.quantity, locale)}
+                          </p>
+
+                          <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+                            <div className="flex items-center gap-1.5">
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="icon-xs"
+                                aria-label={`Decrease quantity for ${title}`}
+                                onClick={() => {
+                                  feedback("tick")
+                                  updateQuantity(
+                                    item.productId,
+                                    item.quantity - 1
+                                  )
+                                }}
+                              >
+                                <MinusIcon />
+                              </Button>
+                              <span className="min-w-6 text-center text-sm font-medium tabular-nums">
+                                <RollingNumber
+                                  value={item.quantity}
+                                  duration={220}
+                                />
+                              </span>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="icon-xs"
+                                aria-label={`Increase quantity for ${title}`}
+                                onClick={() => {
+                                  feedback("tick")
+                                  updateQuantity(
+                                    item.productId,
+                                    item.quantity + 1
+                                  )
+                                }}
+                              >
+                                <PlusIcon />
+                              </Button>
+                            </div>
+
                             <Button
                               type="button"
                               variant="ghost"
@@ -131,46 +180,6 @@ export function CartDrawer() {
                               }}
                             >
                               <Trash2Icon />
-                            </Button>
-                          </div>
-
-                          <p className="font-mono text-sm font-semibold tabular-nums">
-                            {formatPkr(item.pricePkr * item.quantity, locale)}
-                          </p>
-
-                          <div className="mt-auto flex items-center gap-1.5">
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="icon-xs"
-                              aria-label={`Decrease quantity for ${title}`}
-                              onClick={() => {
-                                feedback("tick")
-                                updateQuantity(
-                                  item.productId,
-                                  item.quantity - 1
-                                )
-                              }}
-                            >
-                              <MinusIcon />
-                            </Button>
-                            <span className="min-w-6 text-center font-mono text-xs font-medium tabular-nums">
-                              {item.quantity}
-                            </span>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="icon-xs"
-                              aria-label={`Increase quantity for ${title}`}
-                              onClick={() => {
-                                feedback("tick")
-                                updateQuantity(
-                                  item.productId,
-                                  item.quantity + 1
-                                )
-                              }}
-                            >
-                              <PlusIcon />
                             </Button>
                           </div>
                         </div>
@@ -186,8 +195,17 @@ export function CartDrawer() {
                 <Separator />
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">{t("subtotal")}</span>
-                  <span className="font-mono text-base font-semibold tabular-nums">
-                    {formatPkr(subtotalPkr, locale)}
+                  <span
+                    dir="ltr"
+                    className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums"
+                  >
+                    <span>{locale === "ur" ? "روپے" : "PKR"}</span>
+                    <RollingNumber
+                      value={subtotalPkr}
+                      locales="en-PK"
+                      format={{ maximumFractionDigits: 0 }}
+                      duration={300}
+                    />
                   </span>
                 </div>
                 <Button
@@ -207,7 +225,7 @@ export function CartDrawer() {
                 </Button>
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
                   className="w-full"
                   onClick={() => {

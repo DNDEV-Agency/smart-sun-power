@@ -1,6 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { RollingNumber } from "@kitlangton/rolling-number/react"
 import { InfoIcon, LockIcon, ShoppingBagIcon, TagIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
@@ -62,6 +63,8 @@ const PROVINCES = [
   { value: "Azad Jammu & Kashmir", label: "AJK / Gilgit-Baltistan" },
 ]
 
+const PKR_FORMAT: Intl.NumberFormatOptions = { maximumFractionDigits: 0 }
+
 const checkoutSchema = z.object({
   fullName: z.string().min(2, "Please enter your full name"),
   phone: z.string().min(10, "Enter a valid Pakistani phone or WhatsApp number"),
@@ -113,6 +116,7 @@ export function CheckoutClient() {
     appliedPromo === "SOLAR5" ? Math.round(subtotalPkr * 0.05) : 0
   const shippingPkr = subtotalPkr >= 200000 || subtotalPkr === 0 ? 0 : 2500
   const totalPkr = Math.max(0, subtotalPkr - discountPkr + shippingPkr)
+  const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
 
   const handleApplyPromo = () => {
     if (promoInput.trim().toUpperCase() === "SOLAR5") {
@@ -192,12 +196,12 @@ export function CheckoutClient() {
   ] as const
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+    <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <div className="flex flex-col gap-1.5 border-b pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           {t("title")}
         </h1>
-        <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
+        <p className="max-w-2xl text-sm text-muted-foreground">
           {t("subtitle")}
         </p>
       </div>
@@ -210,180 +214,178 @@ export function CheckoutClient() {
 
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="grid gap-8 lg:grid-cols-12 lg:items-start"
+        className="grid gap-10 lg:grid-cols-12 lg:items-start"
       >
-        <div className="flex flex-col gap-6 lg:col-span-7">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("contactHeading")}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <FieldGroup>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field data-invalid={!!form.formState.errors.fullName}>
-                    <FieldLabel htmlFor="checkout-name">
-                      {t("fullName")}
-                    </FieldLabel>
-                    <Input
-                      id="checkout-name"
-                      aria-invalid={!!form.formState.errors.fullName}
-                      placeholder="Ali Raza"
-                      {...form.register("fullName")}
-                    />
-                    <FieldError errors={[form.formState.errors.fullName]} />
-                  </Field>
-
-                  <Field data-invalid={!!form.formState.errors.phone}>
-                    <FieldLabel htmlFor="checkout-phone">
-                      {t("phone")}
-                    </FieldLabel>
-                    <Input
-                      id="checkout-phone"
-                      dir="ltr"
-                      aria-invalid={!!form.formState.errors.phone}
-                      placeholder="+92 300 0300636"
-                      {...form.register("phone")}
-                    />
-                    <FieldError errors={[form.formState.errors.phone]} />
-                  </Field>
-                </div>
-
-                <Field data-invalid={!!form.formState.errors.email}>
-                  <FieldLabel htmlFor="checkout-email">{t("email")}</FieldLabel>
-                  <Input
-                    id="checkout-email"
-                    type="email"
-                    dir="ltr"
-                    aria-invalid={!!form.formState.errors.email}
-                    placeholder="ali@example.pk"
-                    {...form.register("email")}
-                  />
-                  <FieldError errors={[form.formState.errors.email]} />
-                </Field>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Controller
-                    control={form.control}
-                    name="province"
-                    render={({ field, fieldState }) => (
-                      <Field data-invalid={!!fieldState.error}>
-                        <FieldLabel>{t("province")}</FieldLabel>
-                        <Select
-                          items={PROVINCES}
-                          value={field.value}
-                          onValueChange={(val) => field.onChange(val ?? "")}
-                          placeholder={t("province")}
-                        >
-                          <SelectTrigger
-                            aria-label={t("province")}
-                            aria-invalid={!!fieldState.error}
-                          >
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectGroup>
-                              {PROVINCES.map((prov) => (
-                                <SelectItem key={prov.value} value={prov.value}>
-                                  {prov.label}
-                                </SelectItem>
-                              ))}
-                            </SelectGroup>
-                          </SelectContent>
-                        </Select>
-                        <FieldError errors={[fieldState.error]} />
-                      </Field>
-                    )}
-                  />
-
-                  <Field data-invalid={!!form.formState.errors.city}>
-                    <FieldLabel htmlFor="checkout-city">{t("city")}</FieldLabel>
-                    <Input
-                      id="checkout-city"
-                      aria-invalid={!!form.formState.errors.city}
-                      placeholder="Islamabad / Karachi / Lahore"
-                      {...form.register("city")}
-                    />
-                    <FieldError errors={[form.formState.errors.city]} />
-                  </Field>
-                </div>
-
-                <Field data-invalid={!!form.formState.errors.address}>
-                  <FieldLabel htmlFor="checkout-address">
-                    {t("address")}
+        {/* Left: compact single-column checkout sections */}
+        <div className="flex flex-col gap-8 lg:col-span-7">
+          <section className="flex flex-col gap-4">
+            <h2 className="text-base font-semibold tracking-tight">
+              {t("contactHeading")}
+            </h2>
+            <FieldGroup>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field data-invalid={!!form.formState.errors.fullName}>
+                  <FieldLabel htmlFor="checkout-name">
+                    {t("fullName")}
                   </FieldLabel>
                   <Input
-                    id="checkout-address"
-                    aria-invalid={!!form.formState.errors.address}
-                    placeholder="House 14, Street 6, Precinct 4 / PWD / DHA"
-                    {...form.register("address")}
+                    id="checkout-name"
+                    aria-invalid={!!form.formState.errors.fullName}
+                    placeholder="Ali Raza"
+                    {...form.register("fullName")}
                   />
-                  <FieldError errors={[form.formState.errors.address]} />
+                  <FieldError errors={[form.formState.errors.fullName]} />
                 </Field>
 
-                <Field>
-                  <FieldLabel htmlFor="checkout-notes">{t("notes")}</FieldLabel>
-                  <Textarea
-                    id="checkout-notes"
-                    rows={3}
-                    placeholder="e.g. Need installation + net metering"
-                    {...form.register("notes")}
+                <Field data-invalid={!!form.formState.errors.phone}>
+                  <FieldLabel htmlFor="checkout-phone">{t("phone")}</FieldLabel>
+                  <Input
+                    id="checkout-phone"
+                    dir="ltr"
+                    aria-invalid={!!form.formState.errors.phone}
+                    placeholder="+92 300 0300636"
+                    {...form.register("phone")}
                   />
+                  <FieldError errors={[form.formState.errors.phone]} />
                 </Field>
-              </FieldGroup>
-            </CardContent>
-          </Card>
+              </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("paymentHeading")}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Controller
-                control={form.control}
-                name="paymentMethod"
-                render={({ field }) => (
-                  <FieldSet>
-                    <FieldLegend className="sr-only">
-                      {t("paymentHeading")}
-                    </FieldLegend>
-                    <RadioGroup
-                      value={field.value}
-                      onValueChange={(val) => {
-                        feedback("tick")
-                        field.onChange(val)
-                      }}
-                      className="flex flex-col gap-3"
-                    >
-                      {paymentOptions.map((opt) => (
-                        <label
-                          key={opt.value}
-                          htmlFor={`pay-${opt.value}`}
-                          className="flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors hover:bg-muted/40"
+              <Field data-invalid={!!form.formState.errors.email}>
+                <FieldLabel htmlFor="checkout-email">{t("email")}</FieldLabel>
+                <Input
+                  id="checkout-email"
+                  type="email"
+                  dir="ltr"
+                  aria-invalid={!!form.formState.errors.email}
+                  placeholder="ali@example.pk"
+                  {...form.register("email")}
+                />
+                <FieldError errors={[form.formState.errors.email]} />
+              </Field>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Controller
+                  control={form.control}
+                  name="province"
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={!!fieldState.error}>
+                      <FieldLabel>{t("province")}</FieldLabel>
+                      <Select
+                        items={PROVINCES}
+                        value={field.value}
+                        onValueChange={(val) => field.onChange(val ?? "")}
+                        placeholder={t("province")}
+                      >
+                        <SelectTrigger
+                          aria-label={t("province")}
+                          aria-invalid={!!fieldState.error}
                         >
-                          <RadioGroupItem
-                            id={`pay-${opt.value}`}
-                            value={opt.value}
-                            className="mt-0.5"
-                          />
-                          <div className="flex flex-col gap-0.5">
-                            <span className="text-sm font-medium text-foreground">
-                              {opt.label}
-                            </span>
-                            <span className="text-xs leading-relaxed text-muted-foreground">
-                              {opt.desc}
-                            </span>
-                          </div>
-                        </label>
-                      ))}
-                    </RadioGroup>
-                  </FieldSet>
-                )}
-              />
-            </CardContent>
-          </Card>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectGroup>
+                            {PROVINCES.map((prov) => (
+                              <SelectItem key={prov.value} value={prov.value}>
+                                {prov.label}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                      <FieldError errors={[fieldState.error]} />
+                    </Field>
+                  )}
+                />
+
+                <Field data-invalid={!!form.formState.errors.city}>
+                  <FieldLabel htmlFor="checkout-city">{t("city")}</FieldLabel>
+                  <Input
+                    id="checkout-city"
+                    aria-invalid={!!form.formState.errors.city}
+                    placeholder="Islamabad / Karachi / Lahore"
+                    {...form.register("city")}
+                  />
+                  <FieldError errors={[form.formState.errors.city]} />
+                </Field>
+              </div>
+
+              <Field data-invalid={!!form.formState.errors.address}>
+                <FieldLabel htmlFor="checkout-address">
+                  {t("address")}
+                </FieldLabel>
+                <Input
+                  id="checkout-address"
+                  aria-invalid={!!form.formState.errors.address}
+                  placeholder="House 14, Street 6, Precinct 4 / PWD / DHA"
+                  {...form.register("address")}
+                />
+                <FieldError errors={[form.formState.errors.address]} />
+              </Field>
+
+              <Field>
+                <FieldLabel htmlFor="checkout-notes">{t("notes")}</FieldLabel>
+                <Textarea
+                  id="checkout-notes"
+                  rows={2}
+                  placeholder="e.g. Need installation + net metering"
+                  {...form.register("notes")}
+                />
+              </Field>
+            </FieldGroup>
+          </section>
+
+          <Separator />
+
+          <section className="flex flex-col gap-4">
+            <h2 className="text-base font-semibold tracking-tight">
+              {t("paymentHeading")}
+            </h2>
+            <Controller
+              control={form.control}
+              name="paymentMethod"
+              render={({ field }) => (
+                <FieldSet>
+                  <FieldLegend className="sr-only">
+                    {t("paymentHeading")}
+                  </FieldLegend>
+                  <RadioGroup
+                    value={field.value}
+                    onValueChange={(val) => {
+                      feedback("tick")
+                      field.onChange(val)
+                    }}
+                    className="flex flex-col divide-y overflow-hidden rounded-xl border"
+                  >
+                    {paymentOptions.map((opt) => (
+                      <label
+                        key={opt.value}
+                        htmlFor={`pay-${opt.value}`}
+                        className="flex cursor-pointer items-start gap-3 px-4 py-3.5 transition-colors hover:bg-muted/40"
+                      >
+                        <RadioGroupItem
+                          id={`pay-${opt.value}`}
+                          value={opt.value}
+                          className="mt-0.5"
+                        />
+                        <div className="flex flex-col gap-0.5">
+                          <span className="text-sm font-medium text-foreground">
+                            {opt.label}
+                          </span>
+                          <span className="text-xs leading-relaxed text-muted-foreground">
+                            {opt.desc}
+                          </span>
+                        </div>
+                      </label>
+                    ))}
+                  </RadioGroup>
+                </FieldSet>
+              )}
+            />
+          </section>
         </div>
 
-        <Card className="lg:sticky lg:top-24 lg:col-span-5">
+        {/* Right: sticky compact order summary */}
+        <Card className="lg:sticky lg:top-20 lg:col-span-5">
           <CardHeader>
             <CardTitle>{t("summaryTitle")}</CardTitle>
             <CardDescription>
@@ -391,25 +393,26 @@ export function CheckoutClient() {
               {locale === "ur" ? "آئٹمز" : "items"}
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-col gap-5">
+          <CardContent className="flex flex-col gap-4">
             <div className="flex flex-col gap-3">
               {items.map((item) => {
                 const title = locale === "ur" ? item.nameUr : item.nameEn
                 return (
                   <div key={item.productId} className="flex items-center gap-3">
-                    <ProductImage
-                      src={item.image}
-                      alt={title}
-                      sizes="56px"
-                      className="size-14 shrink-0 rounded-xl"
-                    />
+                    <div className="size-12 shrink-0 overflow-hidden bg-muted">
+                      <ProductImage
+                        src={item.image}
+                        alt={title}
+                        className="size-12"
+                      />
+                    </div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{title}</p>
-                      <p className="font-mono text-xs tabular-nums text-muted-foreground">
-                        {item.quantity} x {formatPkr(item.pricePkr, locale)}
+                      <p className="text-xs tabular-nums text-muted-foreground">
+                        {item.quantity} × {formatPkr(item.pricePkr, locale)}
                       </p>
                     </div>
-                    <span className="shrink-0 font-mono text-sm font-semibold tabular-nums">
+                    <span className="shrink-0 text-sm font-semibold tabular-nums">
                       {formatPkr(item.pricePkr * item.quantity, locale)}
                     </span>
                   </div>
@@ -443,7 +446,7 @@ export function CheckoutClient() {
                 <span className="text-muted-foreground">
                   {tCart("subtotal")}
                 </span>
-                <span className="font-mono tabular-nums">
+                <span className="tabular-nums">
                   {formatPkr(subtotalPkr, locale)}
                 </span>
               </div>
@@ -452,24 +455,33 @@ export function CheckoutClient() {
                   <span className="text-muted-foreground">
                     {t("discount")} (SOLAR5)
                   </span>
-                  <span className="font-mono tabular-nums">
+                  <span className="tabular-nums">
                     -{formatPkr(discountPkr, locale)}
                   </span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span className="text-muted-foreground">{t("shipping")}</span>
-                <span className="font-mono tabular-nums">
+                <span className="tabular-nums">
                   {shippingPkr === 0
                     ? t("freeShipping")
                     : formatPkr(shippingPkr, locale)}
                 </span>
               </div>
               <Separator className="my-1" />
-              <div className="flex justify-between text-base font-semibold">
+              <div className="flex items-baseline justify-between text-base font-semibold">
                 <span>{t("total")}</span>
-                <span className="font-mono tabular-nums">
-                  {formatPkr(totalPkr, locale)}
+                <span
+                  dir="ltr"
+                  className="inline-flex items-baseline gap-1 tabular-nums"
+                >
+                  <span>{currencyPrefix}</span>
+                  <RollingNumber
+                    value={totalPkr}
+                    locales="en-PK"
+                    format={PKR_FORMAT}
+                    duration={300}
+                  />
                 </span>
               </div>
             </div>

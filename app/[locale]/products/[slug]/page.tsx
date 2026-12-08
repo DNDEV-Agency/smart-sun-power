@@ -46,7 +46,7 @@ export default async function ProductPage({
 
   const related = PRODUCTS.filter(
     (p) => p.id !== product.id && (p.category === product.category || p.featured)
-  ).slice(0, 3)
+  ).slice(0, 4)
 
   const jsonLd = buildProductJsonLd(product, typedLocale)
 

@@ -2,11 +2,12 @@
 
 import {
   CheckCircle2Icon,
-  MessageCircleIcon,
   ShoppingBagIcon,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
+
+import { WhatsAppIcon } from "@/components/brand-icons"
 
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { useCart } from "@/components/cart-provider"
@@ -104,7 +105,7 @@ export function OrderConfirmedClient() {
                 {order.customer.address}, {order.customer.city},{" "}
                 {order.customer.province}
               </span>
-              <span dir="ltr" className="w-fit font-mono text-xs text-muted-foreground">
+              <span dir="ltr" className="w-fit text-sm tabular-nums text-muted-foreground">
                 {order.customer.phone}
               </span>
             </div>
@@ -128,10 +129,10 @@ export function OrderConfirmedClient() {
                 className="flex items-center justify-between gap-2"
               >
                 <span>
-                  {item.quantity} x{" "}
+                  {item.quantity} ×{" "}
                   {locale === "ur" ? item.nameUr : item.nameEn}
                 </span>
-                <span className="font-mono font-medium tabular-nums">
+                <span className="font-medium tabular-nums">
                   {formatPkr(item.pricePkr * item.quantity, locale)}
                 </span>
               </div>
@@ -142,7 +143,7 @@ export function OrderConfirmedClient() {
 
           <div className="flex items-center justify-between text-base font-semibold">
             <span>{locale === "ur" ? "کل رقم" : "Total"}</span>
-            <span className="font-mono tabular-nums">
+            <span className="tabular-nums">
               {formatPkr(order.totalPkr, locale)}
             </span>
           </div>
@@ -158,7 +159,7 @@ export function OrderConfirmedClient() {
                 />
               }
             >
-              <MessageCircleIcon data-icon="inline-start" />
+              <WhatsAppIcon data-icon="inline-start" />
               {t("sendWhatsAppReceipt")}
             </Button>
             <CalBookingButton

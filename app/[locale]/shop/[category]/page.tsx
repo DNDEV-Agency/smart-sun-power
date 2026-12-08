@@ -31,7 +31,6 @@ export async function generateMetadata({
     description: getLocalized(cat.description, typedLocale),
     path: `/shop/${cat.slug}`,
     locale: typedLocale,
-    image: cat.image,
   })
 }
 
@@ -49,15 +48,8 @@ export default async function CategoryShopPage({
   }
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          {getLocalized(cat.name, typedLocale)}
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {getLocalized(cat.description, typedLocale)}
-        </p>
-      </div>
+    <div className="mx-auto flex max-w-7xl flex-col px-4 pb-16 sm:px-6 lg:px-8">
+      <h1 className="sr-only">{getLocalized(cat.name, typedLocale)}</h1>
       <ShopCatalog initialCategory={cat.slug as ProductCategorySlug} />
     </div>
   )

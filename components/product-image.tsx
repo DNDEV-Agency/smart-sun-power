@@ -1,14 +1,20 @@
-"use client"
-
-import Image from "next/image"
-import * as React from "react"
-import { SkeletonBox } from "skullet/react"
-
 import { cn } from "@/lib/utils"
 
+export type MediaKind =
+  | "hero"
+  | "packages"
+  | "panels"
+  | "inverters"
+  | "batteries"
+  | "accessories"
+  | "service"
+  | "guide"
+  | "review"
+
 interface ProductImageProps {
-  src: string
+  src?: string
   alt: string
+  kind?: MediaKind
   sizes?: string
   priority?: boolean
   fit?: "cover" | "contain"
@@ -16,37 +22,15 @@ interface ProductImageProps {
   imageClassName?: string
 }
 
-export function ProductImage({
-  src,
-  alt,
-  sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
-  priority = false,
-  fit = "cover",
-  className,
-  imageClassName,
-}: ProductImageProps) {
-  const [loaded, setLoaded] = React.useState(priority)
-
+export function ProductImage({ alt, className }: ProductImageProps) {
   return (
-    <div className={cn("relative overflow-hidden bg-secondary", className)}>
-      {!loaded && (
-        <SkeletonBox className="pointer-events-none absolute inset-0 size-full rounded-none" />
+    <div
+      role="img"
+      aria-label={alt}
+      className={cn(
+        "size-full bg-muted transition-colors duration-200",
+        className
       )}
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        loading={priority ? "eager" : "lazy"}
-        onLoad={() => setLoaded(true)}
-        className={cn(
-          fit === "contain" ? "object-contain" : "object-cover",
-          !priority && "transition-opacity duration-300",
-          loaded ? "opacity-100" : "opacity-0",
-          imageClassName
-        )}
-      />
-    </div>
+    />
   )
 }

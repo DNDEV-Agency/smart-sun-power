@@ -100,7 +100,7 @@ export const PRODUCTS: Product[] = [
     id: "pkg-5kw-hybrid",
     slug: "5kw-hybrid-home-solar-package",
     category: "packages",
-    brand: "SmartSunPower",
+    brand: "LONGi · GoodWe",
     name: {
       en: "5kW Hybrid Home Solar Package",
       ur: "5 کلو واٹ ہائبرڈ ہوم سولر پیکج",
@@ -173,7 +173,7 @@ export const PRODUCTS: Product[] = [
     id: "pkg-10kw-ongrid",
     slug: "10kw-ongrid-net-metering-package",
     category: "packages",
-    brand: "SmartSunPower",
+    brand: "JinkoSolar · Solis",
     name: {
       en: "10kW On-Grid Net Metering Package",
       ur: "10 کلو واٹ آن گرڈ نیٹ میٹرنگ پیکج",
@@ -242,7 +242,7 @@ export const PRODUCTS: Product[] = [
     id: "pkg-10kw-hybrid-lithium",
     slug: "10kw-hybrid-lithium-package",
     category: "packages",
-    brand: "SmartSunPower",
+    brand: "Canadian Solar · Inverex",
     name: {
       en: "10kW Hybrid + 10kWh Lithium System",
       ur: "10 کلو واٹ ہائبرڈ + 10 کلو واٹ آور لیتھیم سسٹم",
@@ -303,7 +303,7 @@ export const PRODUCTS: Product[] = [
     id: "pkg-15kw-commercial",
     slug: "15kw-commercial-hybrid-package",
     category: "packages",
-    brand: "SmartSunPower",
+    brand: "LONGi · GoodWe",
     name: {
       en: "15kW Three-Phase Hybrid Package",
       ur: "15 کلو واٹ تھری فیز ہائبرڈ پیکج",
@@ -807,7 +807,7 @@ export const PRODUCTS: Product[] = [
     id: "acc-l2-structure",
     slug: "l2-galvanized-elevated-structure",
     category: "accessories",
-    brand: "SmartSunPower",
+    brand: "Galvanized 14G",
     name: {
       en: "L2 Hot-Dip Galvanized 14-Gauge Structure Kit",
       ur: "L2 ہاٹ ڈپ گیلوانائزڈ 14 گیج اسٹرکچر کٹ",
@@ -859,7 +859,7 @@ export const PRODUCTS: Product[] = [
     id: "acc-protection-db",
     slug: "smart-ac-dc-solar-protection-db",
     category: "accessories",
-    brand: "SmartSunPower",
+    brand: "CHINT · Schneider",
     name: {
       en: "Pre-Wired AC/DC Solar Protection DB Box",
       ur: "پری وائرڈ اے سی/ڈی سی سولر پروٹیکشن ڈی بی باکس",

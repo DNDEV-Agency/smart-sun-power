@@ -82,9 +82,17 @@ export default async function LocaleLayout({
         />
         <NextIntlClientProvider messages={messages}>
           <Providers>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-lg focus:border focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"
+            >
+              {typedLocale === "ur" ? "مواد پر جائیں" : "Skip to content"}
+            </a>
             <div className="flex min-h-dvh flex-col overflow-x-clip">
               <SiteHeader />
-              <main className="flex-1">{children}</main>
+              <main id="main-content" className="flex-1">
+                {children}
+              </main>
               <SiteFooter />
             </div>
           </Providers>

@@ -73,10 +73,7 @@ export default async function AboutPage({
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-14 px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <div className="flex flex-col gap-4">
-        <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
-          Islamabad · Bahria Town Karachi · Lahore
-        </p>
+      <div className="flex flex-col gap-3">
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {t("title")}
         </h1>
@@ -85,14 +82,8 @@ export default async function AboutPage({
         </p>
       </div>
 
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl bg-secondary">
-        <ProductImage
-          src="/images/scene-solar-engineer.jpg"
-          alt={t("title")}
-          priority
-          sizes="(max-width: 1024px) 100vw, 960px"
-          className="size-full"
-        />
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
+        <ProductImage alt={t("title")} kind="service" className="size-full" />
       </div>
 
       <section className="grid gap-8 md:grid-cols-12">
@@ -127,7 +118,10 @@ export default async function AboutPage({
           <h2 className="text-xl font-semibold tracking-tight">
             {t("brandsTitle")}
           </h2>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm font-medium text-foreground">
+          <div
+            className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm font-medium text-foreground"
+            translate="no"
+          >
             {PARTNER_BRANDS.map((brand) => (
               <div key={brand} className="border-b py-2.5">
                 {brand}

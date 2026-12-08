@@ -3,6 +3,7 @@ import type { LocalizedText } from "@/data/catalog"
 export interface CustomerReview {
   id: string
   customerName: string
+  avatar: string
   city: LocalizedText
   systemInstalled: LocalizedText
   rating: number
@@ -34,6 +35,8 @@ export const REVIEWS: CustomerReview[] = [
   {
     id: "rev-1",
     customerName: "Tariq Mehmood",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80",
     city: { en: "DHA Phase 2, Islamabad", ur: "ڈی ایچ اے فیز 2، اسلام آباد" },
     systemInstalled: {
       en: "10kW Hybrid + 10kWh Lithium",
@@ -53,6 +56,8 @@ export const REVIEWS: CustomerReview[] = [
   {
     id: "rev-2",
     customerName: "Ayesha Siddiqui",
+    avatar:
+      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80",
     city: {
       en: "Precinct 6, Bahria Town Karachi",
       ur: "پریسنکٹ 6، بحریہ ٹاؤن کراچی",
@@ -66,7 +71,7 @@ export const REVIEWS: CustomerReview[] = [
     beforeBillPkr: 42000,
     afterBillPkr: 3800,
     quote: {
-      en: "I booked a free consultation call first because other vendors kept pushing a 10kW system. SmartSunPower checked our actual bills, sized a clean 5kW hybrid, and finished installation in two days.",
+      en: "I booked a free consultation call first because other vendors kept pushing a 10kW system. Smart Sun Power checked our actual bills, sized a clean 5kW hybrid, and finished installation in two days.",
       ur: "میں نے پہلے مفت مشاورتی کال بک کی کیونکہ دیگر کمپنیاں زبردستی 10 کلو واٹ تجویز کر رہی تھیں۔ اسمارٹ سن پاور نے ہمارے بل دیکھ کر درست 5 کلو واٹ سسٹم دو دن میں لگا دیا۔",
     },
     verified: true,
@@ -75,6 +80,8 @@ export const REVIEWS: CustomerReview[] = [
   {
     id: "rev-3",
     customerName: "Dr. Kamran Qureshi",
+    avatar:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80",
     city: { en: "Sector F-10, Islamabad", ur: "سیکٹر ایف-10، اسلام آباد" },
     systemInstalled: {
       en: "15kW Three-Phase Hybrid",
@@ -85,7 +92,7 @@ export const REVIEWS: CustomerReview[] = [
     beforeBillPkr: 135000,
     afterBillPkr: 4200,
     quote: {
-      en: "We run four inverter ACs across our clinic and home. SmartSunPower built the elevated roof frame, handled both earthing bores, and completed IESCO net metering without constant follow-ups.",
+      en: "We run four inverter ACs across our clinic and home. Smart Sun Power built the elevated roof frame, handled both earthing bores, and completed IESCO net metering without constant follow-ups.",
       ur: "ہمارے کلینک اور گھر میں چار انورٹر اے سی چلتے ہیں۔ اسمارٹ سن پاور نے ایلیویٹڈ فریم، ڈبل ارتھنگ اور آئیسکو نیٹ میٹرنگ کا کام مکمل ذمہ داری سے نبھایا۔",
     },
     verified: true,
@@ -94,6 +101,8 @@ export const REVIEWS: CustomerReview[] = [
   {
     id: "rev-4",
     customerName: "Bilal Arshad",
+    avatar:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80",
     city: { en: "DHA Phase 5, Lahore", ur: "ڈی ایچ اے فیز 5، لاہور" },
     systemInstalled: {
       en: "10kW On-Grid Net Metering",
@@ -113,6 +122,8 @@ export const REVIEWS: CustomerReview[] = [
   {
     id: "rev-5",
     customerName: "Usman Farooq",
+    avatar:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=160&q=80",
     city: { en: "PWD Housing Society, Islamabad", ur: "پی ڈبلیو ڈی، اسلام آباد" },
     systemInstalled: {
       en: "Lithium Retrofit & Maintenance",
@@ -132,6 +143,8 @@ export const REVIEWS: CustomerReview[] = [
   {
     id: "rev-6",
     customerName: "Hina Nawaz",
+    avatar:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80",
     city: {
       en: "Chaklala Scheme 3, Rawalpindi",
       ur: "چکلالہ اسکیم 3، راولپنڈی",
@@ -140,7 +153,7 @@ export const REVIEWS: CustomerReview[] = [
       en: "Dismantling & Home Relocation",
       ur: "ڈس مینٹلنگ اور نئی جگہ تنصیب",
     },
-    rating: 4.9,
+    rating: 5,
     date: "2026-11-18",
     beforeBillPkr: 54000,
     afterBillPkr: 2100,
@@ -150,6 +163,54 @@ export const REVIEWS: CustomerReview[] = [
     },
     verified: true,
     image: "/images/prod-pkg-10kw-hybrid-lithium.png",
+  },
+  {
+    id: "rev-7",
+    customerName: "Saad Ahmed",
+    avatar:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=160&q=80",
+    city: {
+      en: "Precinct 12, Bahria Town Karachi",
+      ur: "پریسنکٹ 12، بحریہ ٹاؤن کراچی",
+    },
+    systemInstalled: {
+      en: "10kW On-Grid Net Metering",
+      ur: "10 کلو واٹ آن گرڈ نیٹ میٹرنگ",
+    },
+    rating: 5,
+    date: "2026-11-26",
+    beforeBillPkr: 64000,
+    afterBillPkr: -3200,
+    quote: {
+      en: "Smart Sun Power delivered exactly what they promised in the quote. Clean steel framing, proper DC conduits, and K-Electric green meter completed right on schedule.",
+      ur: "اسمارٹ سن پاور نے جو وعدہ کیا وہی پورا کیا۔ مضبوط فریم، معیاری کیبلنگ اور کے الیکٹرک گرین میٹر وقت پر مکمل ہوا۔",
+    },
+    verified: true,
+    image: "/images/prod-pkg-10kw-ongrid.png",
+  },
+  {
+    id: "rev-8",
+    customerName: "Amjad Rahim",
+    avatar:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=160&q=80",
+    city: {
+      en: "Bahria Town Phase 4, Rawalpindi",
+      ur: "بحریہ ٹاؤن فیز 4، راولپنڈی",
+    },
+    systemInstalled: {
+      en: "6kW Hybrid Solar System",
+      ur: "6 کلو واٹ ہائبرڈ سولر سسٹم",
+    },
+    rating: 5,
+    date: "2026-12-01",
+    beforeBillPkr: 48000,
+    afterBillPkr: 900,
+    quote: {
+      en: "Installed our hybrid system cleanly in two days. Even during peak June heat, our inverter stays cool and our monthly electricity bill is practically zero.",
+      ur: "دو دن میں نہایت صفائی سے ہائبرڈ سسٹم نصب کر دیا۔ جون کی شدید گرمی میں بھی بہترین کارکردگی اور بجلی کا بل تقریباً صفر ہے۔",
+    },
+    verified: true,
+    image: "/images/hero-residential-solar.jpg",
   },
 ]
 
@@ -167,7 +228,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-11-15",
     readTimeMin: 6,
-    author: "Engr. Salman Tariq · SmartSunPower",
+    author: "Engr. Salman Tariq · Smart Sun Power",
     image: "/images/hero-residential-solar.jpg",
     sections: [
       {
@@ -223,7 +284,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-10-28",
     readTimeMin: 5,
-    author: "SmartSunPower Engineering Team",
+    author: "Smart Sun Power Engineering Team",
     image: "/images/scene-solar-engineer.jpg",
     sections: [
       {
@@ -233,7 +294,7 @@ export const BLOG_POSTS: BlogArticle[] = [
         },
         paragraphs: [
           {
-            en: "To apply for a bidirectional green meter under NEPRA distributed generation rules, your property needs an active three-phase connection (or eligible sanctioned load) and an AEDB-certified installer such as SmartSunPower.",
+            en: "To apply for a bidirectional green meter under NEPRA distributed generation rules, your property needs an active three-phase connection (or eligible sanctioned load) and an AEDB-certified installer such as Smart Sun Power.",
             ur: "نیپرا قوانین کے تحت گرین میٹر کے لیے تھری فیز کنکشن اور مستند انسٹالر کے ذریعے درخواست دینا ضروری ہے۔",
           },
         ],
@@ -267,7 +328,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-10-05",
     readTimeMin: 5,
-    author: "Engr. Hamza Gillani · SmartSunPower",
+    author: "Engr. Hamza Gillani · Smart Sun Power",
     image: "/images/prod-pkg-10kw-hybrid-lithium.png",
     sections: [
       {
@@ -309,7 +370,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-09-12",
     readTimeMin: 4,
-    author: "SmartSunPower Engineering Team",
+    author: "Smart Sun Power Engineering Team",
     image: "/images/scene-rooftop-install.jpg",
     sections: [
       {
@@ -321,6 +382,66 @@ export const BLOG_POSTS: BlogArticle[] = [
           {
             en: "In June and July, concrete roofs across Pakistan easily pass 60°C. Older P-Type modules lose around 0.35% per °C above 25°C, while modern N-Type TOPCon modules hold a tighter -0.28%/°C rating and collect extra reflected light off light-colored roofs through their rear glass.",
             ur: "جون جولائی میں چھت کا درجہ حرارت 60 ڈگری سے بڑھ جاتا ہے۔ پرانے پی-ٹائپ پینلز کے مقابلے میں جدید این-ٹائپ بائی فیشل پینلز شدید گرمی میں کم نقصان کرتے ہیں اور نچلی سطح سے منعکس روشنی سے بھی اضافی بجلی بناتے ہیں۔",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "lithium-vs-tubular-batteries-pakistan",
+    category: { en: "Energy Storage", ur: "بیٹری اسٹوریج" },
+    title: {
+      en: "LiFePO4 Lithium vs Tubular Batteries: 5-Year Cost Comparison",
+      ur: "لیتھیم بمقابلہ ٹیوبلر بیٹریاں: 5 سالہ لاگت کا حقیقی موازنہ",
+    },
+    excerpt: {
+      en: "Why a single 48V 100Ah lithium battery often costs less over five years than replacing four tall tubular batteries twice.",
+      ur: "پانچ سال کے عرصے میں ایک 48 وولٹ لیتھیم بیٹری دو بار ٹیوبلر بیٹریاں بدلنے سے سستی کیوں پڑتی ہے۔",
+    },
+    publishedAt: "2026-11-22",
+    readTimeMin: 5,
+    author: "Engr. Salman Tariq · Smart Sun Power",
+    image: "/images/prod-battery-pylontech.png",
+    sections: [
+      {
+        heading: {
+          en: "Upfront Price vs Five-Year Reality",
+          ur: "ابتدائی قیمت بمقابلہ پانچ سال کا خرچ",
+        },
+        paragraphs: [
+          {
+            en: "Four 230Ah tubular batteries cost around PKR 220,000 today and typically need replacement every 18 to 24 months under heavy summer cycling. A 4.8kWh LiFePO4 pack costs PKR 248,000 to 265,000 once, delivers 95% usable depth of discharge, needs zero distilled water, and lasts over 6,000 cycles.",
+            ur: "چار ٹیوبلر بیٹریاں تقریباً 2.2 لاکھ روپے میں آتی ہیں اور 18 سے 24 ماہ میں کمزور ہو جاتی ہیں۔ ایک 4.8 کلو واٹ آور لیتھیم بیٹری تقریباً 2.5 لاکھ میں 6000+ سائیکلز اور صفر مینٹیننس کے ساتھ چلتی ہے۔",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "solar-panel-cleaning-dust-loss-pakistan",
+    category: { en: "Maintenance", ur: "مینٹیننس" },
+    title: {
+      en: "How Dust & Bird Droppings Cut Rooftop Solar Yield by 25%",
+      ur: "گرد و غبار سولر پیداوار کو 25% تک کیسے کم کرتا ہے؟",
+    },
+    excerpt: {
+      en: "Safe washing intervals, why midday cold-water washing cracks hot glass, and when to schedule a thermal check.",
+      ur: "صفائی کا درست وقت، دوپہر میں ٹھنڈے پانی کے نقصانات اور تھرمل چیک اپ کب ضروری ہے۔",
+    },
+    publishedAt: "2026-12-02",
+    readTimeMin: 4,
+    author: "Smart Sun Power Engineering Team",
+    image: "/images/scene-rooftop-modern.jpg",
+    sections: [
+      {
+        heading: {
+          en: "Wash Early Morning or After Sunset",
+          ur: "صبح سویرے یا غروبِ آفتاب کے بعد صفائی کریں",
+        },
+        paragraphs: [
+          {
+            en: "Spraying cool tap water onto solar glass heated to 60°C at noon causes thermal shock and micro-cracks. Wash every 10 to 14 days in dusty cities like Karachi, Lahore, and Rawalpindi using a soft nylon brush and low-mineral water early in the morning.",
+            ur: "دوپہر کے وقت گرم شیشے پر ٹھنڈا پانی ڈالنے سے مائیکرو کریکس پڑ سکتے ہیں۔ کراچی، لاہور اور راولپنڈی میں ہر 10 سے 14 دن بعد صبح سویرے نرم برش اور صاف پانی سے صفائی کریں۔",
           },
         ],
       },

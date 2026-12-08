@@ -1,33 +1,30 @@
 "use client"
 
-import { ArrowRightIcon, MessageCircleIcon } from "lucide-react"
+import { RollingNumber } from "@kitlangton/rolling-number/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
+import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductCard } from "@/components/product-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Field, FieldLabel } from "@/components/ui/field"
-import { Separator } from "@/components/ui/separator"
 import { Slider } from "@/components/ui/slider"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { PRODUCTS } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
-import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl, formatPkr } from "@/lib/site-config"
 
 const AVG_PKR_PER_UNIT = 58
 const UNITS_PER_KW_MONTH = 122
+
+const PKR_FORMAT: Intl.NumberFormatOptions = { maximumFractionDigits: 0 }
+const DECIMAL_FORMAT: Intl.NumberFormatOptions = {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+}
 
 export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("calculator")
@@ -70,7 +67,10 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
           ? 1820000
           : 2350000
 
-  const paybackYears = (estCost / Math.max(1, estAnnualSavings)).toFixed(1)
+  const paybackYears = Number(
+    (estCost / Math.max(1, estAnnualSavings)).toFixed(1)
+  )
+  const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
 
   const matchingPackage = React.useMemo(() => {
     if (recommendedKw <= 5) {
@@ -87,200 +87,237 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   }, [recommendedKw, isHybrid])
 
   const whatsAppHref = buildWhatsAppUrl(
-    `SmartSunPower Calculator Estimate:\n- Monthly Bill: ${formatPkr(billValue, "en")} (~${estMonthlyUnits} units)\n- ACs: ${acs}\n- System Type: ${isHybrid ? "Hybrid" : "On-Grid"}\n- Recommended Size: ${recommendedKw}kW (${panelsNeeded}x 590W panels)\n- Est. Cost: ${formatPkr(estCost, "en")}`
+    `Smart Sun Power Calculator Estimate:\n- Monthly Bill: ${formatPkr(billValue, "en")} (~${estMonthlyUnits} units)\n- ACs: ${acs}\n- System Type: ${isHybrid ? "Hybrid" : "On-Grid"}\n- Recommended Size: ${recommendedKw}kW (${panelsNeeded}x 590W panels)\n- Est. Cost: ${formatPkr(estCost, "en")}`
   )
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        <Card className="lg:col-span-6">
-          <CardHeader>
-            <CardTitle>{t("title")}</CardTitle>
-            <CardDescription>{t("subtitle")}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-6">
-            <Field>
-              <div className="flex items-center justify-between gap-2">
-                <FieldLabel>{t("monthlyBill")}</FieldLabel>
-                <span className="font-mono text-base font-semibold tabular-nums">
-                  {formatPkr(billValue, locale)}
-                </span>
-              </div>
-              <Slider
-                aria-label={t("monthlyBill")}
-                min={15000}
-                max={200000}
-                step={5000}
-                value={monthlyBill}
-                onValueChange={(val) =>
-                  setMonthlyBill(Array.isArray(val) ? val : [val])
-                }
-                className="py-2"
-              />
-              <div className="flex justify-between font-mono text-xs tabular-nums text-muted-foreground">
-                <span>PKR 15,000</span>
-                <span>~{estMonthlyUnits} kWh / mo</span>
-                <span>PKR 200,000</span>
-              </div>
-            </Field>
-
-            <Field>
-              <FieldLabel>{t("systemType")}</FieldLabel>
-              <ToggleGroup
-                value={systemType}
-                deselectable={false}
-                spacing={2}
-                onValueChange={(val) => {
-                  if (val.length > 0) {
-                    feedback("toggle")
-                    setSystemType(val)
-                  }
-                }}
-                className="flex flex-wrap"
-              >
-                <ToggleGroupItem value="hybrid" variant="outline">
-                  {t("typeHybrid")}
-                </ToggleGroupItem>
-                <ToggleGroupItem value="ongrid" variant="outline">
-                  {t("typeOngrid")}
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </Field>
-
-            <Field>
-              <FieldLabel>{t("acCount")}</FieldLabel>
-              <ToggleGroup
-                value={acCount}
-                deselectable={false}
-                spacing={2}
-                onValueChange={(val) => {
-                  if (val.length > 0) {
-                    feedback("tick")
-                    setAcCount(val)
-                  }
-                }}
-                className="flex flex-wrap"
-              >
-                {["1", "2", "3", "4", "5"].map((count) => (
-                  <ToggleGroupItem
-                    key={count}
-                    value={count}
-                    variant="outline"
-                    className="min-w-11"
-                  >
-                    {count === "5" ? "5+" : count}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </Field>
-          </CardContent>
-        </Card>
-
-        <Card className="lg:col-span-6">
-          <CardHeader>
+    <div className="flex flex-col">
+      <div className="grid border-y border-border lg:grid-cols-12">
+        <div className="flex flex-col gap-7 py-8 lg:col-span-6 lg:pe-10">
+          <Field>
             <div className="flex items-center justify-between gap-2">
-              <Badge variant="secondary">{t("recommendedSize")}</Badge>
-              <Badge variant="outline">
-                {isHybrid ? "Hybrid" : "On-Grid"}
-              </Badge>
-            </div>
-            <CardTitle className="mt-2 font-mono text-4xl font-semibold tracking-tight tabular-nums">
-              {recommendedKw} kW
-            </CardTitle>
-            <CardDescription>
-              {panelsNeeded} x 590W N-Type Bifacial · ~{estGeneration} kWh/mo
-            </CardDescription>
-          </CardHeader>
-
-          <CardContent className="flex flex-col gap-6">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1 border-t pt-3">
-                <span className="text-xs text-muted-foreground">
-                  {t("estMonthlySavings")}
-                </span>
-                <span className="font-mono text-base font-semibold tabular-nums sm:text-lg">
-                  {formatPkr(estMonthlySavings, locale)}
-                </span>
-              </div>
-              <div className="flex flex-col gap-1 border-t pt-3">
-                <span className="text-xs text-muted-foreground">
-                  {t("estAnnualSavings")}
-                </span>
-                <span className="font-mono text-base font-semibold tabular-nums sm:text-lg">
-                  {formatPkr(estAnnualSavings, locale)}
-                </span>
-              </div>
-              <div className="flex flex-col gap-1 border-t pt-3">
-                <span className="text-xs text-muted-foreground">
-                  {t("estCost")}
-                </span>
-                <span className="font-mono text-base font-semibold tabular-nums sm:text-lg">
-                  {formatPkr(estCost, locale)}
-                </span>
-              </div>
-              <div className="flex flex-col gap-1 border-t pt-3">
-                <span className="text-xs text-muted-foreground">
-                  {t("estPayback")}
-                </span>
-                <span className="font-mono text-base font-semibold tabular-nums sm:text-lg">
-                  ~{paybackYears} {locale === "ur" ? "سال" : "Years"}
-                </span>
-              </div>
-            </div>
-
-            <Separator />
-
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              <Button
-                className="w-full"
-                render={
-                  <a
-                    href={whatsAppHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                }
+              <FieldLabel>{t("monthlyBill")}</FieldLabel>
+              <span
+                dir="ltr"
+                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground"
               >
-                <MessageCircleIcon data-icon="inline-start" />
-                {t("shareWhatsApp")}
-              </Button>
-              <CalBookingButton
-                label={tCommon("bookConsultation")}
-                variant="outline"
-                className="w-full"
-              />
-            </div>
-          </CardContent>
-
-          {compact && (
-            <CardFooter>
-              <Button
-                variant="ghost"
-                size="sm"
-                render={<Link href="/calculator" />}
-                className="w-full"
-              >
-                {tCommon("viewDetails")}
-                <ArrowRightIcon
-                  data-icon="inline-end"
-                  className="rtl:rotate-180"
+                <span>{currencyPrefix}</span>
+                <RollingNumber
+                  value={billValue}
+                  locales="en-PK"
+                  format={PKR_FORMAT}
+                  duration={240}
                 />
-              </Button>
-            </CardFooter>
-          )}
-        </Card>
+              </span>
+            </div>
+            <Slider
+              aria-label={t("monthlyBill")}
+              min={15000}
+              max={200000}
+              step={5000}
+              value={monthlyBill}
+              onValueChange={(val) =>
+                setMonthlyBill(Array.isArray(val) ? val : [val])
+              }
+              className="py-2"
+            />
+            <div className="flex justify-between text-xs tabular-nums text-muted-foreground">
+              <span>PKR 15,000</span>
+              <span dir="ltr" className="inline-flex items-baseline gap-1">
+                <span>~</span>
+                <RollingNumber value={estMonthlyUnits} duration={240} />
+                <span>kWh / mo</span>
+              </span>
+              <span>PKR 200,000</span>
+            </div>
+          </Field>
+
+          <Field>
+            <FieldLabel>{t("systemType")}</FieldLabel>
+            <ToggleGroup
+              value={systemType}
+              deselectable={false}
+              spacing={2}
+              onValueChange={(val) => {
+                if (val.length > 0) {
+                  feedback("toggle")
+                  setSystemType(val)
+                }
+              }}
+              className="flex flex-wrap"
+            >
+              <ToggleGroupItem value="hybrid" variant="outline">
+                {t("typeHybrid")}
+              </ToggleGroupItem>
+              <ToggleGroupItem value="ongrid" variant="outline">
+                {t("typeOngrid")}
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </Field>
+
+          <Field>
+            <FieldLabel>{t("acCount")}</FieldLabel>
+            <ToggleGroup
+              value={acCount}
+              deselectable={false}
+              spacing={2}
+              onValueChange={(val) => {
+                if (val.length > 0) {
+                  feedback("tick")
+                  setAcCount(val)
+                }
+              }}
+              className="flex flex-wrap"
+            >
+              {["1", "2", "3", "4", "5"].map((count) => (
+                <ToggleGroupItem
+                  key={count}
+                  value={count}
+                  variant="outline"
+                  className="min-w-11"
+                >
+                  {count === "5" ? "5+" : count}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </Field>
+        </div>
+
+        <div className="flex flex-col justify-between gap-7 border-t border-border py-8 lg:col-span-6 lg:border-s lg:border-t-0 lg:ps-10">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <span className="text-sm text-muted-foreground">
+                {t("recommendedSize")}
+              </span>
+              <p
+                dir="ltr"
+                className="inline-flex items-baseline gap-1.5 text-4xl font-semibold tracking-tight tabular-nums text-foreground sm:text-5xl"
+              >
+                <RollingNumber value={recommendedKw} duration={300} />
+                <span>kW</span>
+              </p>
+              <p
+                dir="ltr"
+                className="inline-flex flex-wrap items-baseline gap-1 text-sm tabular-nums text-muted-foreground"
+              >
+                <RollingNumber value={panelsNeeded} duration={280} />
+                <span>× 590W N-Type · ~</span>
+                <RollingNumber
+                  value={estGeneration}
+                  locales="en-PK"
+                  format={PKR_FORMAT}
+                  duration={280}
+                />
+                <span>kWh/mo</span>
+              </p>
+            </div>
+            <Badge variant="secondary">
+              {isHybrid ? "Hybrid" : "On-Grid"}
+            </Badge>
+          </div>
+
+          <div className="grid grid-cols-2 border-t border-border">
+            <div className="flex flex-col gap-1 border-e border-b border-border py-4 pe-4">
+              <span className="text-xs text-muted-foreground">
+                {t("estMonthlySavings")}
+              </span>
+              <span
+                dir="ltr"
+                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground sm:text-lg"
+              >
+                <span>{currencyPrefix}</span>
+                <RollingNumber
+                  value={estMonthlySavings}
+                  locales="en-PK"
+                  format={PKR_FORMAT}
+                  duration={320}
+                />
+              </span>
+            </div>
+            <div className="flex flex-col gap-1 border-b border-border py-4 ps-4">
+              <span className="text-xs text-muted-foreground">
+                {t("estAnnualSavings")}
+              </span>
+              <span
+                dir="ltr"
+                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground sm:text-lg"
+              >
+                <span>{currencyPrefix}</span>
+                <RollingNumber
+                  value={estAnnualSavings}
+                  locales="en-PK"
+                  format={PKR_FORMAT}
+                  duration={320}
+                />
+              </span>
+            </div>
+            <div className="flex flex-col gap-1 border-e border-border py-4 pe-4">
+              <span className="text-xs text-muted-foreground">
+                {t("estCost")}
+              </span>
+              <span
+                dir="ltr"
+                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground sm:text-lg"
+              >
+                <span>{currencyPrefix}</span>
+                <RollingNumber
+                  value={estCost}
+                  locales="en-PK"
+                  format={PKR_FORMAT}
+                  duration={340}
+                />
+              </span>
+            </div>
+            <div className="flex flex-col gap-1 py-4 ps-4">
+              <span className="text-xs text-muted-foreground">
+                {t("estPayback")}
+              </span>
+              <span
+                dir="ltr"
+                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground sm:text-lg"
+              >
+                <span>~</span>
+                <RollingNumber
+                  value={paybackYears}
+                  locales="en-PK"
+                  format={DECIMAL_FORMAT}
+                  duration={300}
+                />
+                <span>{locale === "ur" ? "سال" : "Years"}</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              render={
+                <a
+                  href={whatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+            >
+              <WhatsAppIcon data-icon="inline-start" />
+              {t("shareWhatsApp")}
+            </Button>
+            <CalBookingButton
+              label={tCommon("bookConsultation")}
+              variant="outline"
+            />
+          </div>
+        </div>
       </div>
 
       {!compact && matchingPackage && (
-        <section className="flex flex-col gap-6">
-          <Separator />
-          <h2 className="text-2xl font-semibold tracking-tight">
+        <div className="flex flex-col gap-6 pt-12">
+          <h2 className="text-lg font-medium tracking-tight text-foreground">
             {t("matchingPackage")}
           </h2>
-          <div className="max-w-sm">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
             <ProductCard product={matchingPackage} />
           </div>
-        </section>
+        </div>
       )}
     </div>
   )

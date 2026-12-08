@@ -70,7 +70,7 @@ export function CalInlineEmbed() {
   }, [])
 
   return (
-    <div className="min-h-[560px] w-full overflow-hidden rounded-2xl border bg-card">
+    <div className="min-h-[560px] w-full overflow-hidden border border-border bg-card">
       <Cal
         namespace={SITE_CONFIG.calNamespace}
         calLink={SITE_CONFIG.calLink}

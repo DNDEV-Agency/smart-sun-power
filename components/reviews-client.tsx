@@ -6,8 +6,8 @@ import * as React from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import { ProductImage } from "@/components/product-image"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { ReviewCard } from "@/components/review-card"
+import { SimplePagination } from "@/components/simple-pagination"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -26,11 +26,11 @@ import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
-import { getLocalized } from "@/data/catalog"
 import { REVIEWS, type CustomerReview } from "@/data/content"
 import { useFeedback } from "@/hooks/use-feedback"
 import type { AppLocale } from "@/i18n/routing"
-import { formatPkr } from "@/lib/site-config"
+
+const PAGE_SIZE = 6
 
 const reviewSchema = z.object({
   customerName: z.string().min(2, "Enter your name"),
@@ -57,6 +57,7 @@ export function ReviewsClient() {
   const feedback = useFeedback("pop")
 
   const [reviews, setReviews] = React.useState<CustomerReview[]>(REVIEWS)
+  const [page, setPage] = React.useState(1)
 
   const form = useForm<ReviewFormValues>({
     resolver: zodResolver(reviewSchema),
@@ -68,12 +69,21 @@ export function ReviewsClient() {
     },
   })
 
+  const totalPages = Math.max(1, Math.ceil(reviews.length / PAGE_SIZE))
+  const safePage = Math.min(page, totalPages)
+  const visibleReviews = React.useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE
+    return reviews.slice(start, start + PAGE_SIZE)
+  }, [reviews, safePage])
+
   const onSubmit = (values: ReviewFormValues) => {
     feedback("pop")
     const { id, date } = createReviewMeta()
     const created: CustomerReview = {
       id,
       customerName: values.customerName,
+      avatar:
+        "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=160&q=80",
       city: { en: values.city, ur: values.city },
       systemInstalled: {
         en: values.systemInstalled,
@@ -88,78 +98,34 @@ export function ReviewsClient() {
       image: "/images/hero-residential-solar.jpg",
     }
     setReviews((prev) => [created, ...prev])
+    setPage(1)
     form.reset()
     toast.success(t("reviewPublished"))
   }
 
   return (
-    <div className="flex flex-col gap-16">
-      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-        {reviews.map((rev) => (
-          <article key={rev.id} className="flex flex-col gap-4">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-secondary">
-              <ProductImage
-                src={rev.image}
-                alt={rev.customerName}
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="size-full"
-              />
-            </div>
-
-            <div className="flex flex-1 flex-col gap-3">
-              <p className="text-xs font-medium text-muted-foreground">
-                {getLocalized(rev.systemInstalled, locale)}
-              </p>
-
-              <p className="flex-1 text-sm leading-relaxed text-foreground">
-                “{getLocalized(rev.quote, locale)}”
-              </p>
-
-              <div className="grid grid-cols-2 gap-3 border-y py-3 text-xs">
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-muted-foreground">
-                    {t("beforeBill")}
-                  </span>
-                  <span className="font-mono font-medium tabular-nums text-muted-foreground line-through">
-                    {formatPkr(rev.beforeBillPkr, locale)}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-muted-foreground">
-                    {t("afterBill")}
-                  </span>
-                  <span className="font-mono font-semibold tabular-nums text-foreground">
-                    {rev.afterBillPkr < 0
-                      ? `${formatPkr(Math.abs(rev.afterBillPkr), locale)} ${t("creditBalance")}`
-                      : formatPkr(rev.afterBillPkr, locale)}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Avatar className="size-8">
-                  <AvatarFallback>
-                    {rev.customerName
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")
-                      .slice(0, 2)
-                      .toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="flex flex-col">
-                  <span className="text-sm font-medium text-foreground">
-                    {rev.customerName}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {getLocalized(rev.city, locale)}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </article>
+    <div className="flex flex-col gap-12">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {visibleReviews.map((rev) => (
+          <ReviewCard
+            key={rev.id}
+            review={rev}
+            locale={locale}
+            beforeLabel={t("beforeBill")}
+            afterLabel={t("afterBill")}
+            creditLabel={t("creditBalance")}
+          />
         ))}
       </div>
+
+      <SimplePagination
+        page={safePage}
+        totalPages={totalPages}
+        onPageChange={(next) => {
+          setPage(next)
+          window.scrollTo({ top: 0, behavior: "smooth" })
+        }}
+      />
 
       <Separator />
 
@@ -216,7 +182,7 @@ export function ReviewsClient() {
                   id="review-quote"
                   rows={3}
                   aria-invalid={!!form.formState.errors.quote}
-                  placeholder="Share how installation, generation, or support went..."
+                  placeholder="Share how installation, generation, or support went…"
                   {...form.register("quote")}
                 />
                 <FieldError errors={[form.formState.errors.quote]} />

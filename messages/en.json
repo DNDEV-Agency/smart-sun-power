@@ -9,7 +9,7 @@
     "about": "About",
     "contact": "Contact",
     "consultation": "Book a Call",
-    "searchPlaceholder": "Search panels, inverters, 10kW systems, services...",
+    "searchPlaceholder": "Search panels, inverters, 10kW systems, services…",
     "searchShort": "Search",
     "cart": "Cart",
     "menu": "Menu",
@@ -42,25 +42,26 @@
     "clearFilters": "Reset Filters"
   },
   "home": {
-    "eyebrow": "Karachi · Islamabad · Lahore",
-    "heroTitle": "Reliable solar hardware, engineered for Pakistani roofs.",
-    "heroSubtitle": "Original A-grade N-Type panels, IP65 hybrid inverters, lithium storage, and turnkey net-metering systems with clear PKR pricing.",
+    "eyebrow": "Islamabad · Karachi · Lahore",
+    "heroTitle": "Multi-brand solar hardware & engineering for Pakistan.",
+    "heroSubtitle": "Panels, hybrid inverters, lithium storage, and turnkey installation by our own teams.",
     "heroCtaPrimary": "Shop Equipment",
-    "heroCtaSecondary": "Size Your System",
-    "categoriesTitle": "Browse by Category",
-    "categoriesSubtitle": "Individual Tier-1 components and complete installed packages.",
-    "featuredTitle": "Featured Equipment & Systems",
-    "featuredSubtitle": "Current stock with transparent PKR pricing and official Pakistan warranties.",
-    "servicesTitle": "Engineering & After-Sales Services",
-    "servicesSubtitle": "From roof survey and net-metering paperwork to cleaning, lithium upgrades, and relocation.",
-    "calculatorTitle": "Estimate your solar system size",
-    "calculatorSubtitle": "Adjust your average monthly electricity bill and AC load to see recommended kW capacity, panel count, and payback.",
-    "reviewsTitle": "Installed across Pakistan",
-    "reviewsSubtitle": "Monthly bill comparisons from homeowners in Islamabad, Rawalpindi, Karachi, and Lahore.",
+    "heroCtaSecondary": "Book a Call",
+    "brandsLabel": "Brands we supply",
+    "categoriesTitle": "Shop by Category",
+    "categoriesSubtitle": "Individual components and complete installed packages.",
+    "featuredTitle": "Equipment & Systems",
+    "featuredSubtitle": "In-stock hardware with transparent PKR pricing.",
+    "servicesTitle": "Engineering Services",
+    "servicesSubtitle": "Installation, consultation, maintenance, upgrading, and dismantling.",
+    "calculatorTitle": "Estimate Your System Size",
+    "calculatorSubtitle": "Calculate recommended kW capacity, panel count, and payback from your monthly bill.",
+    "reviewsTitle": "Recent Installations",
+    "reviewsSubtitle": "Real bill reductions from homes across Pakistan.",
     "blogTitle": "Solar Buying Guides",
-    "blogSubtitle": "Practical notes on 2026 PKR equipment rates, net metering, and choosing reliable hardware.",
-    "ctaBannerTitle": "Need a system sized for your home?",
-    "ctaBannerSubtitle": "Book a free 20-minute call with an engineer or send a photo of your latest electricity bill on WhatsApp."
+    "blogSubtitle": "Practical notes on PKR pricing, net metering, and hardware selection.",
+    "ctaBannerTitle": "Need help sizing your system?",
+    "ctaBannerSubtitle": "Book a free 20-minute engineering call or share your electricity bill on WhatsApp."
   },
   "shop": {
     "title": "Solar Equipment & Systems",
@@ -132,7 +133,7 @@
     "discount": "Discount",
     "total": "Total",
     "placeOrder": "Place Order",
-    "placingOrder": "Confirming Order...",
+    "placingOrder": "Confirming Order…",
     "prototypeNotice": "Preview checkout: no real payment is processed. Submitting shows a live order confirmation immediately."
   },
   "orderConfirmed": {
@@ -160,7 +161,7 @@
   },
   "consultation": {
     "title": "Book a Free Solar Call",
-    "subtitle": "Pick a 20-minute slot with a SmartSunPower engineer to review your electricity bill, compare hybrid vs on-grid options, or schedule a site survey.",
+    "subtitle": "Pick a 20-minute slot with a Smart Sun Power engineer to review your electricity bill, compare hybrid vs on-grid options, or schedule a site survey.",
     "embedTitle": "Choose a Date & Time",
     "modalCta": "Open Quick Scheduler",
     "fallbackTitle": "Prefer WhatsApp or a direct call?",
@@ -192,7 +193,7 @@
     "afterBill": "After Solar",
     "creditBalance": "Credit",
     "writeReviewTitle": "Share Your Experience",
-    "writeReviewSubtitle": "Installed a system or ordered equipment from SmartSunPower? Leave a short review below.",
+    "writeReviewSubtitle": "Installed a system or ordered equipment from Smart Sun Power? Leave a short review below.",
     "submitReview": "Submit Review",
     "reviewPublished": "Thank you. Your review has been added."
   },
@@ -202,7 +203,7 @@
     "backToBlog": "All Guides"
   },
   "about": {
-    "title": "About SmartSunPower",
+    "title": "About Smart Sun Power",
     "subtitle": "Supplying verified Tier-1 solar hardware and clean rooftop engineering from our offices in Islamabad and Bahria Town Karachi.",
     "missionTitle": "How We Work",
     "missionBody": "Homeowners in Pakistan often have to sort through mixed-grade panels, undersized cables, and contractors who vanish after handover. We focus on the fundamentals: factory barcode verification before panels go up, proper galvanized structures, labeled AC/DC protection, honest load sizing, and direct after-sales support.",
@@ -210,7 +211,7 @@
     "standardsTitle": "Engineering Standards"
   },
   "contact": {
-    "title": "Contact SmartSunPower",
+    "title": "Contact Smart Sun Power",
     "subtitle": "Visit our Islamabad or Bahria Town Karachi office, call our sales desk, or leave your details below.",
     "formTitle": "Request a Quote or Ask a Question",
     "name": "Full Name",
@@ -230,6 +231,6 @@
     "companyHeading": "Company",
     "contactHeading": "Offices & Contact",
     "agentReady": "Plain-text catalog index",
-    "copyright": "© {year} SmartSunPower Pakistan. All rights reserved."
+    "copyright": "© {year} Smart Sun Power. All rights reserved."
   }
 }

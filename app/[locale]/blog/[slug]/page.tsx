@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { getLocalized } from "@/data/catalog"
@@ -62,7 +63,7 @@ export default async function BlogDetailPage({
       />
 
       <Button
-        variant="ghost"
+        variant="outline"
         size="sm"
         render={<Link href="/blog" />}
         className="w-fit"
@@ -72,10 +73,18 @@ export default async function BlogDetailPage({
       </Button>
 
       <header className="flex flex-col gap-4">
-        <p className="text-xs text-muted-foreground">
-          {getLocalized(post.category, typedLocale)} · {post.publishedAt} ·{" "}
-          {post.readTimeMin} {tCommon("minRead")} · {post.author}
-        </p>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <Badge variant="secondary">
+            {getLocalized(post.category, typedLocale)}
+          </Badge>
+          <span>{post.publishedAt}</span>
+          <span>·</span>
+          <span>
+            {post.readTimeMin} {tCommon("minRead")}
+          </span>
+          <span>·</span>
+          <span>{post.author}</span>
+        </div>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {title}
         </h1>
@@ -84,14 +93,8 @@ export default async function BlogDetailPage({
         </p>
       </header>
 
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-secondary">
-        <ProductImage
-          src={post.image}
-          alt={title}
-          priority
-          sizes="(max-width: 768px) 100vw, 768px"
-          className="size-full"
-        />
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+        <ProductImage alt={title} kind="guide" className="size-full" />
       </div>
 
       <div className="typeset">

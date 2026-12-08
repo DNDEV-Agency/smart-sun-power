@@ -12,7 +12,7 @@ export async function generateMetadata({
   const { locale } = await params
   const typedLocale = locale as AppLocale
   return buildPageMetadata({
-    title: typedLocale === "ur" ? "سولر آلات اور سسٹمز" : "Solar Equipment & Systems",
+    title: typedLocale === "ur" ? "سولر شاپ" : "Shop Solar Equipment",
     description:
       typedLocale === "ur"
         ? "پاکستان میں سولر پینلز، انورٹرز، لیتھیم بیٹریاں اور مکمل پیکجز آن لائن خریدیں۔"
@@ -32,15 +32,8 @@ export default async function ShopPage({
   const t = await getTranslations("shop")
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          {t("title")}
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {t("subtitle")}
-        </p>
-      </div>
+    <div className="mx-auto flex max-w-7xl flex-col px-4 pb-16 sm:px-6 lg:px-8">
+      <h1 className="sr-only">{t("title")}</h1>
       <ShopCatalog />
     </div>
   )

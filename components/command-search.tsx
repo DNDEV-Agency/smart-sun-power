@@ -79,7 +79,7 @@ export function CommandSearch({
                   <span className="truncate">
                     {getLocalized(product.name, locale)}
                   </span>
-                  <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                  <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
                     {formatPkr(product.pricePkr, locale)}
                   </span>
                 </div>

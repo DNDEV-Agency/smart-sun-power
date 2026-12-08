@@ -1,5 +1,7 @@
-import { MessageCircleIcon, PhoneIcon } from "lucide-react"
+import { PhoneIcon } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+
+import { WhatsAppIcon } from "@/components/brand-icons"
 
 import {
   CalBookingButton,
@@ -86,7 +88,7 @@ export default async function ConsultationPage({
               />
             }
           >
-            <MessageCircleIcon data-icon="inline-start" />
+            <WhatsAppIcon data-icon="inline-start" />
             {tCommon("whatsappUs")}
           </Button>
           <Button

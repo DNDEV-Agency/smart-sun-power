@@ -1,7 +1,7 @@
 import type { AppLocale } from "@/i18n/routing"
 
 export const SITE_CONFIG = {
-  name: "SmartSunPower",
+  name: "Smart Sun Power",
   nameUr: "اسمارٹ سن پاور",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://smartsunpower.pk",
   tagline: "Solar Equipment & Engineering in Pakistan",
@@ -16,6 +16,7 @@ export const SITE_CONFIG = {
   calLink: process.env.NEXT_PUBLIC_CAL_LINK ?? "noobships/reacherx-demo",
   socials: {
     facebook: "https://facebook.com/smartsunpowerpk",
+    x: "https://x.com/smartsunpowerpk",
     instagram: "https://instagram.com/smartsunpowerpk",
     youtube: "https://youtube.com/@smartsunpowerpk",
     linkedin: "https://linkedin.com/company/smartsunpower",

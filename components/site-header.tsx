@@ -1,28 +1,47 @@
 "use client"
 
+import { RollingNumber } from "@kitlangton/rolling-number/react"
 import {
+  BookOpenIcon,
   CalculatorIcon,
   CalendarIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  GlobeIcon,
   HomeIcon,
+  InfoIcon,
+  MailIcon,
   MenuIcon,
-  MessageCircleIcon,
   MonitorIcon,
   MoonIcon,
+  PhoneIcon,
   SearchIcon,
   ShoppingBagIcon,
-  SlidersHorizontalIcon,
+  StarIcon,
+  StoreIcon,
   SunIcon,
   Volume2Icon,
   VolumeXIcon,
+  WrenchIcon,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import * as React from "react"
 
+import { AnnouncementBar } from "@/components/announcement-bar"
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+  XTwitterIcon,
+  YouTubeIcon,
+} from "@/components/brand-icons"
 import { CartDrawer } from "@/components/cart-drawer"
 import { useCart } from "@/components/cart-provider"
 import { CommandSearch } from "@/components/command-search"
 import { useAppSound } from "@/components/sound-provider"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -41,11 +60,21 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { CATEGORIES, getLocalized } from "@/data/catalog"
+import { SERVICES } from "@/data/services"
 import { useFeedback } from "@/hooks/use-feedback"
 import { Link, usePathname, useRouter } from "@/i18n/navigation"
 import { isRtlLocale, type AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
+
+const SOCIAL_LINKS = [
+  { href: SITE_CONFIG.socials.facebook, label: "Facebook", Icon: FacebookIcon },
+  { href: SITE_CONFIG.socials.x, label: "X", Icon: XTwitterIcon },
+  { href: SITE_CONFIG.socials.instagram, label: "Instagram", Icon: InstagramIcon },
+  { href: SITE_CONFIG.socials.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
+  { href: SITE_CONFIG.socials.youtube, label: "YouTube", Icon: YouTubeIcon },
+] as const
 
 export function SiteHeader() {
   const t = useTranslations("nav")
@@ -62,67 +91,122 @@ export function SiteHeader() {
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
-  const primaryNav = [
-    { href: "/shop", label: t("shop") },
-    { href: "/services", label: t("services") },
+  const directNav = [
     { href: "/calculator", label: t("calculator") },
     { href: "/reviews", label: t("reviews") },
+    { href: "/blog", label: t("blog") },
     { href: "/contact", label: t("contact") },
   ]
 
   const drawerNav = [
-    { href: "/", label: t("home") },
-    { href: "/shop", label: t("shop") },
-    { href: "/services", label: t("services") },
-    { href: "/calculator", label: t("calculator") },
-    { href: "/reviews", label: t("reviews") },
-    { href: "/blog", label: t("blog") },
-    { href: "/about", label: t("about") },
-    { href: "/contact", label: t("contact") },
+    { href: "/", label: t("home"), icon: HomeIcon },
+    { href: "/shop", label: t("shop"), icon: StoreIcon },
+    { href: "/services", label: t("services"), icon: WrenchIcon },
+    { href: "/calculator", label: t("calculator"), icon: CalculatorIcon },
+    { href: "/reviews", label: t("reviews"), icon: StarIcon },
+    { href: "/blog", label: t("blog"), icon: BookOpenIcon },
+    { href: "/about", label: t("about"), icon: InfoIcon },
+    { href: "/contact", label: t("contact"), icon: PhoneIcon },
   ]
 
-  const switchLocale = () => {
+  const selectLocale = (nextLocale: AppLocale) => {
+    if (nextLocale === locale) return
     feedback("toggle")
-    const nextLocale: AppLocale = locale === "en" ? "ur" : "en"
-    router.replace(pathname, { locale: nextLocale })
+    const targetPath =
+      nextLocale === "en"
+        ? pathname === "/"
+          ? "/en"
+          : `/en${pathname}`
+        : pathname === "/"
+          ? "/ur"
+          : `/ur${pathname}`
+    window.location.assign(targetPath)
   }
 
   const whatsAppHref = buildWhatsAppUrl(
     locale === "ur"
       ? "السلام علیکم اسمارٹ سن پاور، مجھے سولر سسٹم کے بارے میں معلومات درکار ہیں۔"
-      : "Assalam-o-Alaikum SmartSunPower, I would like information about solar equipment or installation."
+      : "Assalam-o-Alaikum Smart Sun Power, I would like information about solar equipment or installation."
   )
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b bg-background/85 backdrop-blur-md">
-        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+      <AnnouncementBar />
+
+      <div className="hidden border-b bg-muted/40 text-xs text-muted-foreground md:block">
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-5">
+            <a
+              href={`tel:${SITE_CONFIG.phoneKarachi.replace(/\s+/g, "")}`}
+              dir="ltr"
+              className="flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-foreground"
+            >
+              <WhatsAppIcon className="size-3.5" />
+              <span>Khi: {SITE_CONFIG.phoneKarachi}</span>
+            </a>
+            <a
+              href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`}
+              dir="ltr"
+              className="flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-foreground"
+            >
+              <WhatsAppIcon className="size-3.5" />
+              <span>Isl: {SITE_CONFIG.phoneSales}</span>
+            </a>
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="hidden items-center gap-1.5 transition-colors hover:text-foreground lg:flex"
+            >
+              <MailIcon className="size-3.5" aria-hidden="true" />
+              <span>{SITE_CONFIG.email}</span>
+            </a>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Icon className="size-3.5" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur-sm">
+        <div className="mx-auto flex h-15 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:gap-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-2">
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger
                 render={
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="outline"
                     size="icon-sm"
                     className="lg:hidden"
                     aria-label={t("menu")}
                   />
                 }
               >
-                <MenuIcon />
+                <MenuIcon aria-hidden="true" />
               </SheetTrigger>
               <SheetContent side={isRtl ? "right" : "left"}>
                 <SheetHeader>
-                  <SheetTitle>
+                  <SheetTitle translate="no">
                     {locale === "ur" ? SITE_CONFIG.nameUr : SITE_CONFIG.name}
                   </SheetTitle>
                 </SheetHeader>
                 <nav
                   aria-label="Mobile navigation"
-                  className="flex flex-1 flex-col gap-1 px-4 pb-6"
+                  className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 pb-6"
                 >
                   {drawerNav.map((item) => {
+                    const Icon = item.icon
                     const active =
                       item.href === "/"
                         ? pathname === "/"
@@ -133,22 +217,85 @@ export function SiteHeader() {
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
                         className={cn(
-                          "rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                           active && "bg-muted text-foreground"
                         )}
                       >
-                        {item.label}
+                        <Icon className="size-4 shrink-0" aria-hidden="true" />
+                        <span>{item.label}</span>
                       </Link>
                     )
                   })}
+
                   <Separator className="my-3" />
+
+                  <div className="flex items-center justify-between gap-2 px-1">
+                    <div className="flex items-center gap-1">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={t("themeLight")}
+                        onClick={() => {
+                          feedback("toggle")
+                          setTheme("light")
+                        }}
+                      >
+                        <SunIcon aria-hidden="true" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={t("themeDark")}
+                        onClick={() => {
+                          feedback("toggle")
+                          setTheme("dark")
+                        }}
+                      >
+                        <MoonIcon aria-hidden="true" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={t("themeSystem")}
+                        onClick={() => {
+                          feedback("toggle")
+                          setTheme("system")
+                        }}
+                      >
+                        <MonitorIcon aria-hidden="true" />
+                      </Button>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      data-sound="custom"
+                      aria-label={soundEnabled ? t("soundOn") : t("soundMuted")}
+                      onClick={toggleEnabled}
+                    >
+                      {soundEnabled ? (
+                        <Volume2Icon aria-hidden="true" />
+                      ) : (
+                        <VolumeXIcon aria-hidden="true" />
+                      )}
+                    </Button>
+                  </div>
+
+                  <Separator className="my-3" />
+
                   <div className="flex flex-col gap-2">
                     <Button
                       render={<Link href="/consultation" />}
                       onClick={() => setMobileMenuOpen(false)}
                       className="w-full"
                     >
-                      <CalendarIcon data-icon="inline-start" />
+                      <CalendarIcon
+                        data-icon="inline-start"
+                        aria-hidden="true"
+                      />
                       {t("consultation")}
                     </Button>
                     <Button
@@ -162,7 +309,7 @@ export function SiteHeader() {
                       }
                       className="w-full"
                     >
-                      <MessageCircleIcon data-icon="inline-start" />
+                      <WhatsAppIcon data-icon="inline-start" />
                       {tCommon("whatsappUs")}
                     </Button>
                   </div>
@@ -172,10 +319,9 @@ export function SiteHeader() {
 
             <Link
               href="/"
-              className="flex min-w-0 shrink items-center gap-2 truncate text-sm font-semibold tracking-tight text-foreground sm:text-base"
+              className="min-w-0 shrink truncate text-base font-semibold tracking-tight text-foreground"
             >
-              <SunIcon className="size-4 shrink-0" />
-              <span className="truncate">
+              <span translate="no">
                 {locale === "ur" ? SITE_CONFIG.nameUr : SITE_CONFIG.name}
               </span>
             </Link>
@@ -183,30 +329,101 @@ export function SiteHeader() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-7 lg:absolute lg:top-1/2 lg:left-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2"
+            className="hidden items-center gap-1 lg:flex"
           >
-            {primaryNav.map((item) => {
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant={
+                      pathname.startsWith("/shop") ||
+                      pathname.startsWith("/products")
+                        ? "secondary"
+                        : "ghost"
+                    }
+                    size="sm"
+                  />
+                }
+              >
+                {t("shop")}
+                <ChevronDownIcon data-icon="inline-end" aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuGroup>
+                  <DropdownMenuItem onClick={() => router.push("/shop")}>
+                    {locale === "ur" ? "تمام سولر آلات" : "All Solar Equipment"}
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  {CATEGORIES.map((cat) => (
+                    <DropdownMenuItem
+                      key={cat.slug}
+                      onClick={() => router.push(`/shop/${cat.slug}`)}
+                    >
+                      {getLocalized(cat.name, locale)}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant={
+                      pathname.startsWith("/services") ? "secondary" : "ghost"
+                    }
+                    size="sm"
+                  />
+                }
+              >
+                {t("services")}
+                <ChevronDownIcon data-icon="inline-end" aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuGroup>
+                  <DropdownMenuItem onClick={() => router.push("/services")}>
+                    {locale === "ur" ? "تمام سروسز" : "All Services"}
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  {SERVICES.map((service) => (
+                    <DropdownMenuItem
+                      key={service.slug}
+                      onClick={() => router.push(`/services/${service.slug}`)}
+                    >
+                      {getLocalized(service.shortTitle, locale)}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {directNav.map((item) => {
               const active = pathname.startsWith(item.href)
               return (
-                <Link
+                <Button
                   key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "whitespace-nowrap text-sm font-medium transition-colors hover:text-foreground",
-                    active ? "text-foreground" : "text-muted-foreground"
-                  )}
+                  variant={active ? "secondary" : "ghost"}
+                  size="sm"
+                  render={<Link href={item.href} />}
                 >
                   {item.label}
-                </Link>
+                </Button>
               )
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="ms-auto flex shrink-0 items-center gap-1.5">
             <Button
               type="button"
-              variant="ghost"
-              size="icon-sm"
+              variant="outline"
+              size="sm"
               data-command-trigger
               aria-label={t("searchShort")}
               onClick={() => {
@@ -214,23 +431,8 @@ export function SiteHeader() {
                 setSearchOpen(true)
               }}
             >
-              <SearchIcon />
-            </Button>
-
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              data-sound="custom"
-              aria-label={
-                locale === "en" ? "Switch to Urdu" : "Switch to English"
-              }
-              onClick={switchLocale}
-            >
-              <span className="sm:hidden">
-                {locale === "ur" ? "EN" : "اردو"}
-              </span>
-              <span className="hidden sm:inline">{t("switchLanguage")}</span>
+              <SearchIcon data-icon="inline-start" aria-hidden="true" />
+              <span className="hidden xl:inline">{t("searchShort")}</span>
             </Button>
 
             <DropdownMenu>
@@ -238,14 +440,51 @@ export function SiteHeader() {
                 render={
                   <Button
                     type="button"
-                    variant="ghost"
+                    variant="outline"
                     size="icon-sm"
-                    className="hidden sm:inline-flex"
-                    aria-label="Display & audio preferences"
+                    aria-label={locale === "ur" ? "زبان" : "Language"}
                   />
                 }
               >
-                <SlidersHorizontalIcon />
+                <GlobeIcon aria-hidden="true" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>
+                    {locale === "ur" ? "زبان" : "Language"}
+                  </DropdownMenuLabel>
+                  <DropdownMenuItem onClick={() => selectLocale("en")}>
+                    <span className="flex-1">English</span>
+                    {locale === "en" && (
+                      <CheckIcon className="ms-auto" aria-hidden="true" />
+                    )}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => selectLocale("ur")}>
+                    <span className="flex-1">اردو</span>
+                    {locale === "ur" && (
+                      <CheckIcon className="ms-auto" aria-hidden="true" />
+                    )}
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    className="hidden sm:inline-flex"
+                    aria-label={
+                      locale === "ur" ? "تھیم اور آواز" : "Appearance and audio"
+                    }
+                  />
+                }
+              >
+                <SunIcon className="dark:hidden" aria-hidden="true" />
+                <MoonIcon className="hidden dark:block" aria-hidden="true" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuGroup>
@@ -258,7 +497,7 @@ export function SiteHeader() {
                       setTheme("system")
                     }}
                   >
-                    <MonitorIcon />
+                    <MonitorIcon aria-hidden="true" />
                     {t("themeSystem")}
                   </DropdownMenuItem>
                   <DropdownMenuItem
@@ -267,7 +506,7 @@ export function SiteHeader() {
                       setTheme("light")
                     }}
                   >
-                    <SunIcon />
+                    <SunIcon aria-hidden="true" />
                     {t("themeLight")}
                   </DropdownMenuItem>
                   <DropdownMenuItem
@@ -276,7 +515,7 @@ export function SiteHeader() {
                       setTheme("dark")
                     }}
                   >
-                    <MoonIcon />
+                    <MoonIcon aria-hidden="true" />
                     {t("themeDark")}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -286,7 +525,11 @@ export function SiteHeader() {
                     data-sound="custom"
                     onClick={toggleEnabled}
                   >
-                    {soundEnabled ? <Volume2Icon /> : <VolumeXIcon />}
+                    {soundEnabled ? (
+                      <Volume2Icon aria-hidden="true" />
+                    ) : (
+                      <VolumeXIcon aria-hidden="true" />
+                    )}
                     {soundEnabled ? t("soundOn") : t("soundMuted")}
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
@@ -297,19 +540,30 @@ export function SiteHeader() {
               type="button"
               variant="outline"
               size="sm"
-              aria-label={t("cart")}
+              aria-label={
+                itemCount > 0 ? `${t("cart")} (${itemCount})` : t("cart")
+              }
               onClick={() => {
                 feedback("open")
                 setDrawerOpen(true)
               }}
             >
-              <ShoppingBagIcon data-icon="inline-start" />
+              <ShoppingBagIcon data-icon="inline-start" aria-hidden="true" />
               <span className="hidden sm:inline">{t("cart")}</span>
               {itemCount > 0 && (
-                <span className="font-mono text-xs tabular-nums">
-                  ({itemCount})
-                </span>
+                <Badge variant="secondary" className="tabular-nums">
+                  <RollingNumber value={itemCount} duration={240} />
+                </Badge>
               )}
+            </Button>
+
+            <Button
+              size="sm"
+              render={<Link href="/consultation" />}
+              className="hidden md:inline-flex"
+            >
+              <CalendarIcon data-icon="inline-start" aria-hidden="true" />
+              {t("consultation")}
             </Button>
           </div>
         </div>
@@ -318,59 +572,73 @@ export function SiteHeader() {
       <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
       <CartDrawer />
 
+      <div className="fixed end-5 bottom-5 z-30 hidden md:block">
+        <Button
+          variant="default"
+          size="default"
+          render={
+            <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" />
+          }
+        >
+          <WhatsAppIcon data-icon="inline-start" />
+          {tCommon("whatsappUs")}
+        </Button>
+      </div>
+
       <nav
         aria-label="Mobile quick actions"
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-sm md:hidden"
       >
-        <div className="grid h-14 grid-cols-4 items-center px-2">
-          <Link
-            href="/"
-            className={cn(
-              "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground",
-              pathname === "/" && "text-foreground"
-            )}
-          >
-            <HomeIcon className="size-4" />
-            <span>{t("home")}</span>
-          </Link>
+        <div className="grid h-14 grid-cols-5 items-center px-1">
           <Link
             href="/shop"
             className={cn(
-              "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground",
+              "flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors",
               pathname.startsWith("/shop") && "text-foreground"
             )}
           >
-            <ShoppingBagIcon className="size-4" />
+            <StoreIcon className="size-4" aria-hidden="true" />
             <span>{t("shop")}</span>
+          </Link>
+          <Link
+            href="/services"
+            className={cn(
+              "flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors",
+              pathname.startsWith("/services") && "text-foreground"
+            )}
+          >
+            <WrenchIcon className="size-4" aria-hidden="true" />
+            <span>{t("services")}</span>
           </Link>
           <Link
             href="/calculator"
             className={cn(
-              "flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground",
+              "flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors",
               pathname.startsWith("/calculator") && "text-foreground"
             )}
           >
-            <CalculatorIcon className="size-4" />
+            <CalculatorIcon className="size-4" aria-hidden="true" />
             <span>{t("calculator")}</span>
           </Link>
-          <button
-            type="button"
-            onClick={() => {
-              feedback("open")
-              setDrawerOpen(true)
-            }}
-            className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-muted-foreground"
+          <Link
+            href="/blog"
+            className={cn(
+              "flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors",
+              pathname.startsWith("/blog") && "text-foreground"
+            )}
           >
-            <span className="relative inline-flex">
-              <ShoppingBagIcon className="size-4" />
-              {itemCount > 0 && (
-                <span className="absolute -end-2.5 -top-1.5 inline-flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">
-                  {itemCount}
-                </span>
-              )}
-            </span>
-            <span>{t("cart")}</span>
-          </button>
+            <BookOpenIcon className="size-4" aria-hidden="true" />
+            <span>{t("blog")}</span>
+          </Link>
+          <a
+            href={whatsAppHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <WhatsAppIcon className="size-4" />
+            <span>{tCommon("whatsappUs")}</span>
+          </a>
         </div>
       </nav>
     </>

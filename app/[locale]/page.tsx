@@ -1,19 +1,39 @@
-import { ArrowRightIcon, MessageCircleIcon } from "lucide-react"
+import { ArrowRightIcon } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductCard } from "@/components/product-card"
 import { ProductImage } from "@/components/product-image"
+import { ReviewCard } from "@/components/review-card"
 import { SolarCalculator } from "@/components/solar-calculator"
+import { ServiceIcon } from "@/components/solar-icons"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { CATEGORIES, getLocalized, PRODUCTS } from "@/data/catalog"
 import { BLOG_POSTS, REVIEWS } from "@/data/content"
 import { SERVICES } from "@/data/services"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata } from "@/lib/seo"
-import { buildWhatsAppUrl, formatPkr } from "@/lib/site-config"
+import { formatPkr } from "@/lib/site-config"
+
+const PARTNER_BRANDS = [
+  "LONGi",
+  "JinkoSolar",
+  "Canadian Solar",
+  "GoodWe",
+  "Inverex",
+  "Solis",
+  "Pylontech",
+]
 
 export async function generateMetadata({
   params,
@@ -26,14 +46,13 @@ export async function generateMetadata({
     title:
       typedLocale === "ur"
         ? "اسمارٹ سن پاور | پاکستان میں سولر آلات اور انجینئرنگ"
-        : "SmartSunPower | Solar Equipment & Engineering in Pakistan",
+        : "Smart Sun Power | Solar Equipment & Engineering in Pakistan",
     description:
       typedLocale === "ur"
         ? "پاکستان میں اصلی این-ٹائپ سولر پینلز، ہائبرڈ انورٹرز، لیتھیم بیٹریاں اور 5 تا 15 کلو واٹ سولر پیکجز۔"
         : "Original Tier-1 N-Type solar panels, IP65 hybrid inverters, lithium batteries, and installed 5kW to 15kW solar packages across Pakistan.",
     path: "/",
     locale: typedLocale,
-    image: "/images/hero-residential-solar.jpg",
   })
 }
 
@@ -47,29 +66,22 @@ export default async function HomePage({
   const typedLocale = locale as AppLocale
   const t = await getTranslations("home")
   const tCommon = await getTranslations("common")
+  const tReviews = await getTranslations("reviews")
 
-  const featuredProducts = PRODUCTS.filter((p) => p.featured).slice(0, 6)
+  const catalogProducts = PRODUCTS.slice(0, 8)
   const topReviews = REVIEWS.slice(0, 3)
-  const latestPosts = BLOG_POSTS.slice(0, 3)
-
-  const whatsAppHref = buildWhatsAppUrl(
-    typedLocale === "ur"
-      ? "السلام علیکم اسمارٹ سن پاور، مجھے اپنے گھر کے لیے سولر کوٹیشن درکار ہے۔"
-      : "Assalam-o-Alaikum SmartSunPower, I would like a solar quotation for my home."
-  )
+  const featuredGuides = BLOG_POSTS.slice(0, 3)
 
   return (
-    <div className="flex flex-col pb-20">
-      <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="flex flex-col gap-6 lg:col-span-6">
-            <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
-              {t("eyebrow")}
-            </p>
-            <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]">
+    <div className="flex flex-col">
+      {/* Hero */}
+      <section className="relative flex min-h-[68vh] flex-col justify-end border-b border-border bg-muted lg:min-h-[74vh]">
+        <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+          <div className="flex max-w-xl flex-col gap-5 border border-border bg-background/95 p-6 backdrop-blur-sm sm:p-10">
+            <h1 className="text-3xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl rtl:leading-[1.35]">
               {t("heroTitle")}
             </h1>
-            <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
               {t("heroSubtitle")}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -78,353 +90,295 @@ export default async function HomePage({
                 <ArrowRightIcon
                   data-icon="inline-end"
                   className="rtl:rotate-180"
+                  aria-hidden="true"
                 />
               </Button>
-              <Button
-                size="lg"
+              <CalBookingButton
+                label={t("heroCtaSecondary")}
                 variant="outline"
-                render={<Link href="/calculator" />}
-              >
-                {t("heroCtaSecondary")}
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-secondary">
-              <ProductImage
-                src="/images/hero-residential-solar.jpg"
-                alt={t("heroTitle")}
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="size-full"
+                size="lg"
               />
             </div>
           </div>
         </div>
-      </section>
 
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div className="flex flex-col gap-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {t("categoriesTitle")}
-            </h2>
-            <p className="text-sm text-muted-foreground sm:text-base">
-              {t("categoriesSubtitle")}
-            </p>
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            render={<Link href="/shop" />}
-            className="w-fit"
-          >
-            {tCommon("viewAll")}
-            <ArrowRightIcon
-              data-icon="inline-end"
-              className="rtl:rotate-180"
-            />
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-          {CATEGORIES.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/shop/${cat.slug}`}
-              className="group flex flex-col gap-3"
+        <div className="border-t border-border bg-background/90 backdrop-blur-sm">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+            <span className="text-xs text-muted-foreground">
+              {t("brandsLabel")}
+            </span>
+            <div
+              className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-sm font-medium text-foreground"
+              translate="no"
             >
-              <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-secondary">
-                <ProductImage
-                  src={cat.image}
-                  alt={getLocalized(cat.name, typedLocale)}
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                  className="size-full"
-                  imageClassName="transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <h3 className="text-sm font-medium text-foreground underline-offset-4 group-hover:underline">
-                  {getLocalized(cat.name, typedLocale)}
-                </h3>
-                <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                  {getLocalized(cat.description, typedLocale)}
-                </p>
-              </div>
-            </Link>
-          ))}
+              {PARTNER_BRANDS.map((brand) => (
+                <span key={brand}>{brand}</span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div className="flex flex-col gap-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      {/* Featured Catalog */}
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {t("featuredTitle")}
             </h2>
-            <p className="text-sm text-muted-foreground sm:text-base">
-              {t("featuredSubtitle")}
-            </p>
+            <div className="hidden flex-wrap items-center gap-1.5 md:flex">
+              {CATEGORIES.map((cat) => (
+                <Button
+                  key={cat.slug}
+                  variant="ghost"
+                  size="sm"
+                  render={<Link href={`/shop/${cat.slug}`} />}
+                >
+                  {getLocalized(cat.name, typedLocale)}
+                </Button>
+              ))}
+            </div>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            render={<Link href="/shop" />}
-            className="w-fit"
-          >
+          <Button variant="outline" size="sm" render={<Link href="/shop" />}>
             {tCommon("viewAll")}
             <ArrowRightIcon
               data-icon="inline-end"
               className="rtl:rotate-180"
+              aria-hidden="true"
             />
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredProducts.map((product, index) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              priority={index < 3}
-            />
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+          {catalogProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
 
-      <Separator />
-
-      <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            <div className="flex flex-col gap-2">
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      {/* Engineering Services — clean stock Card grid */}
+      <section className="border-y border-border bg-muted/25">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="flex flex-col gap-1.5">
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                 {t("servicesTitle")}
               </h2>
-              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 {t("servicesSubtitle")}
               </p>
             </div>
-            <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl bg-secondary">
-              <ProductImage
-                src="/images/scene-solar-engineer.jpg"
-                alt={t("servicesTitle")}
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="size-full"
-              />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <CalBookingButton label={tCommon("bookConsultation")} size="sm" />
+              <Button
+                variant="outline"
+                size="sm"
+                render={<Link href="/services" />}
+              >
+                {tCommon("viewAll")}
+                <ArrowRightIcon
+                  data-icon="inline-end"
+                  className="rtl:rotate-180"
+                  aria-hidden="true"
+                />
+              </Button>
             </div>
-            <Button
-              variant="outline"
-              render={<Link href="/services" />}
-              className="w-fit"
-            >
-              {tCommon("viewAll")}
-              <ArrowRightIcon
-                data-icon="inline-end"
-                className="rtl:rotate-180"
-              />
-            </Button>
           </div>
 
-          <div className="flex flex-col lg:col-span-7">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
             {SERVICES.map((service, index) => (
-              <div key={service.slug}>
-                {index > 0 && <Separator />}
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="group flex flex-col justify-between gap-2 py-6 transition-colors sm:flex-row sm:items-center sm:gap-6"
-                >
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-base font-medium text-foreground underline-offset-4 group-hover:underline sm:text-lg">
+              <Card
+                key={service.slug}
+                className={
+                  index < 2
+                    ? "flex flex-col lg:col-span-3"
+                    : "flex flex-col lg:col-span-2"
+                }
+              >
+                <CardHeader>
+                  <div className="flex items-center justify-between gap-2">
+                    <ServiceIcon
+                      slug={service.slug}
+                      className="size-4 text-foreground"
+                    />
+                    <Badge variant="secondary">
+                      {getLocalized(service.turnaround, typedLocale)}
+                    </Badge>
+                  </div>
+                  <CardTitle className="pt-2">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="underline-offset-4 hover:underline"
+                    >
                       {getLocalized(service.title, typedLocale)}
-                    </h3>
-                    <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-                      {getLocalized(service.summary, typedLocale)}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3">
-                    <span className="font-mono text-xs font-medium tabular-nums text-muted-foreground">
-                      {service.startingPricePkr === 0
-                        ? tCommon("free")
-                        : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
-                    </span>
-                    <ArrowRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
-                  </div>
-                </Link>
-              </div>
+                    </Link>
+                  </CardTitle>
+                  <CardDescription className="leading-relaxed">
+                    {getLocalized(service.summary, typedLocale)}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex-1" />
+                <CardFooter className="justify-between gap-3">
+                  <span className="text-sm font-medium tabular-nums text-foreground">
+                    {service.startingPricePkr === 0
+                      ? tCommon("free")
+                      : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    render={<Link href={`/services/${service.slug}`} />}
+                  >
+                    {tCommon("viewDetails")}
+                    <ArrowRightIcon
+                      data-icon="inline-end"
+                      className="rtl:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </Button>
+                </CardFooter>
+              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <Separator />
-
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
-        <div className="flex flex-col gap-1.5">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      {/* Solar Calculator */}
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             {t("calculatorTitle")}
           </h2>
-          <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
-            {t("calculatorSubtitle")}
-          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            render={<Link href="/calculator" />}
+          >
+            {tCommon("viewDetails")}
+            <ArrowRightIcon
+              data-icon="inline-end"
+              className="rtl:rotate-180"
+              aria-hidden="true"
+            />
+          </Button>
         </div>
         <SolarCalculator compact />
       </section>
 
-      <Separator />
-
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div className="flex flex-col gap-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {t("reviewsTitle")}
-            </h2>
-            <p className="text-sm text-muted-foreground sm:text-base">
-              {t("reviewsSubtitle")}
-            </p>
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            render={<Link href="/reviews" />}
-            className="w-fit"
-          >
-            {tCommon("viewAll")}
-            <ArrowRightIcon
-              data-icon="inline-end"
-              className="rtl:rotate-180"
-            />
-          </Button>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-3">
-          {topReviews.map((rev) => (
-            <article
-              key={rev.id}
-              className="flex flex-col justify-between gap-6 border-t pt-6"
-            >
-              <div className="flex flex-col gap-3">
-                <p className="text-xs font-medium text-muted-foreground">
-                  {getLocalized(rev.systemInstalled, typedLocale)}
-                </p>
-                <p className="text-sm leading-relaxed text-foreground sm:text-base">
-                  “{getLocalized(rev.quote, typedLocale)}”
-                </p>
-              </div>
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between border-t pt-3 font-mono text-xs tabular-nums">
-                  <span className="text-muted-foreground line-through">
-                    {formatPkr(rev.beforeBillPkr, typedLocale)}
-                  </span>
-                  <span className="font-semibold text-foreground">
-                    {rev.afterBillPkr < 0
-                      ? `${formatPkr(Math.abs(rev.afterBillPkr), typedLocale)} CR`
-                      : formatPkr(rev.afterBillPkr, typedLocale)}
-                  </span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-sm font-medium text-foreground">
-                    {rev.customerName}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {getLocalized(rev.city, typedLocale)}
-                  </span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <Separator />
-
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div className="flex flex-col gap-1.5">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {t("blogTitle")}
-            </h2>
-            <p className="text-sm text-muted-foreground sm:text-base">
-              {t("blogSubtitle")}
-            </p>
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            render={<Link href="/blog" />}
-            className="w-fit"
-          >
-            {tCommon("viewAll")}
-            <ArrowRightIcon
-              data-icon="inline-end"
-              className="rtl:rotate-180"
-            />
-          </Button>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-3">
-          {latestPosts.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="group flex flex-col gap-3.5"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-secondary">
-                <ProductImage
-                  src={post.image}
-                  alt={getLocalized(post.title, typedLocale)}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="size-full"
-                  imageClassName="transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <p className="text-xs text-muted-foreground">
-                  {getLocalized(post.category, typedLocale)} ·{" "}
-                  {post.readTimeMin} {tCommon("minRead")}
-                </p>
-                <h3 className="text-base font-medium leading-snug text-foreground underline-offset-4 group-hover:underline">
-                  {getLocalized(post.title, typedLocale)}
-                </h3>
-                <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                  {getLocalized(post.excerpt, typedLocale)}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-14 lg:flex-row lg:items-center">
-          <div className="flex max-w-xl flex-col gap-2">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {t("ctaBannerTitle")}
-            </h2>
-            <p className="text-sm leading-relaxed text-primary-foreground/80 sm:text-base">
-              {t("ctaBannerSubtitle")}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <CalBookingButton
-              label={tCommon("bookConsultation")}
-              variant="secondary"
-              size="lg"
-            />
+      {/* Verified Customer Reviews */}
+      <section className="border-t border-border bg-muted/25">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-col gap-1.5">
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {t("reviewsTitle")}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {t("reviewsSubtitle")}
+              </p>
+            </div>
             <Button
-              size="lg"
               variant="outline"
-              render={
-                <a
-                  href={whatsAppHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
+              size="sm"
+              render={<Link href="/reviews" />}
             >
-              <MessageCircleIcon data-icon="inline-start" />
-              {tCommon("whatsappUs")}
+              {tCommon("viewAll")}
+              <ArrowRightIcon
+                data-icon="inline-end"
+                className="rtl:rotate-180"
+                aria-hidden="true"
+              />
             </Button>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {topReviews.map((rev) => (
+              <ReviewCard
+                key={rev.id}
+                review={rev}
+                locale={typedLocale}
+                beforeLabel={tReviews("beforeBill")}
+                afterLabel={tReviews("afterBill")}
+                creditLabel={tReviews("creditBalance")}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Buying Guides */}
+      <section className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-col gap-1.5">
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                {t("blogTitle")}
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                {t("blogSubtitle")}
+              </p>
+            </div>
+            <Button variant="outline" size="sm" render={<Link href="/blog" />}>
+              {tCommon("viewAll")}
+              <ArrowRightIcon
+                data-icon="inline-end"
+                className="rtl:rotate-180"
+                aria-hidden="true"
+              />
+            </Button>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {featuredGuides.map((post) => (
+              <Card key={post.slug} className="group flex flex-col overflow-hidden">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="relative block aspect-[16/9] w-full overflow-hidden bg-muted"
+                >
+                  <ProductImage
+                    alt={getLocalized(post.title, typedLocale)}
+                    kind="guide"
+                    className="size-full group-hover:bg-accent"
+                  />
+                </Link>
+                <CardHeader>
+                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                    <Badge variant="secondary">
+                      {getLocalized(post.category, typedLocale)}
+                    </Badge>
+                    <span className="tabular-nums">
+                      {post.readTimeMin} {tCommon("minRead")}
+                    </span>
+                  </div>
+                  <CardTitle className="pt-1 leading-snug">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {getLocalized(post.title, typedLocale)}
+                    </Link>
+                  </CardTitle>
+                  <CardDescription className="line-clamp-2 leading-relaxed">
+                    {getLocalized(post.excerpt, typedLocale)}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex-1" />
+                <CardFooter>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    render={<Link href={`/blog/${post.slug}`} />}
+                  >
+                    {tCommon("readMore")}
+                    <ArrowRightIcon
+                      data-icon="inline-end"
+                      className="rtl:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
