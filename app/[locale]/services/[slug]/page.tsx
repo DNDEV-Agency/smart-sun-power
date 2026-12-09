@@ -30,7 +30,7 @@ import {
   TableCell,
   TableRow,
 } from "@/components/ui/table"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { UnderlineTabsCarousel } from "@/components/underline-tabs-carousel"
 import { getLocalized } from "@/data/catalog"
 import { getServiceBySlug, SERVICES } from "@/data/services"
 import { Link } from "@/i18n/navigation"
@@ -208,75 +208,85 @@ export default async function ServiceDetailPage({
 
       {service.slug === "consultation" && <CalInlineEmbed />}
 
-      {/* Line Tabs matching PDP */}
-      <Tabs defaultValue="scope" className="w-full pt-2">
-        <TabsList variant="line">
-          <TabsTrigger value="scope">{t("deliverables")}</TabsTrigger>
-          <TabsTrigger value="steps">{t("process")}</TabsTrigger>
-          {service.faqs.length > 0 && (
-            <TabsTrigger value="faqs">{t("faqs")}</TabsTrigger>
-          )}
-        </TabsList>
-
-        <TabsContent value="scope" className="mt-6">
-          <ul className="grid max-w-4xl gap-x-10 gap-y-5 sm:grid-cols-2">
-            {service.deliverables.map((item) => (
-              <li
-                key={item.en}
-                className="flex items-start gap-3 text-sm sm:text-base"
-              >
-                <CheckIcon
-                  className="mt-1 size-4 shrink-0 text-foreground"
-                  aria-hidden="true"
-                />
-                <span className="leading-relaxed text-foreground">
-                  {getLocalized(item, typedLocale)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </TabsContent>
-
-        <TabsContent value="steps" className="mt-6">
-          <div className="grid gap-y-8 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-border">
-            {service.steps.map((step, idx) => (
-              <div
-                key={step.title.en}
-                className="flex flex-col gap-2 lg:px-6 lg:first:ps-0 lg:last:pe-0"
-              >
-                <span className="text-xs font-semibold uppercase tracking-wider tabular-nums text-muted-foreground">
-                  {typedLocale === "ur" ? `مرحلہ ${idx + 1}` : `Step ${idx + 1}`}
-                </span>
-                <h3 className="text-base font-[450] tracking-[-0.015em] text-foreground rtl:font-medium rtl:tracking-normal">
-                  {getLocalized(step.title, typedLocale)}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {getLocalized(step.detail, typedLocale)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </TabsContent>
-
-        {service.faqs.length > 0 && (
-          <TabsContent value="faqs" className="mt-6">
-            <div className="max-w-3xl">
-              <Accordion aria-label={t("faqs")} defaultValue={["0"]}>
-                {service.faqs.map((faq, idx) => (
-                  <AccordionItem key={faq.q.en} value={String(idx)}>
-                    <AccordionTrigger>
-                      {getLocalized(faq.q, typedLocale)}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground">
-                      {getLocalized(faq.a, typedLocale)}
-                    </AccordionContent>
-                  </AccordionItem>
+      {/* Underline Tabs synced with Carousel */}
+      <UnderlineTabsCarousel
+        ariaLabel={t("deliverables")}
+        className="pt-2"
+        items={[
+          {
+            value: "scope",
+            label: t("deliverables"),
+            content: (
+              <ul className="grid max-w-4xl gap-x-10 gap-y-5 sm:grid-cols-2">
+                {service.deliverables.map((item) => (
+                  <li
+                    key={item.en}
+                    className="flex items-start gap-3 text-sm sm:text-base"
+                  >
+                    <CheckIcon
+                      className="mt-1 size-4 shrink-0 text-foreground"
+                      aria-hidden="true"
+                    />
+                    <span className="leading-relaxed text-foreground">
+                      {getLocalized(item, typedLocale)}
+                    </span>
+                  </li>
                 ))}
-              </Accordion>
-            </div>
-          </TabsContent>
-        )}
-      </Tabs>
+              </ul>
+            ),
+          },
+          {
+            value: "steps",
+            label: t("process"),
+            content: (
+              <div className="grid gap-y-8 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-border">
+                {service.steps.map((step, idx) => (
+                  <div
+                    key={step.title.en}
+                    className="flex flex-col gap-2 lg:px-6 lg:first:ps-0 lg:last:pe-0"
+                  >
+                    <span className="text-xs font-semibold uppercase tracking-wider tabular-nums text-muted-foreground">
+                      {typedLocale === "ur"
+                        ? `مرحلہ ${idx + 1}`
+                        : `Step ${idx + 1}`}
+                    </span>
+                    <h3 className="text-base font-[450] tracking-[-0.015em] text-foreground rtl:font-medium rtl:tracking-normal">
+                      {getLocalized(step.title, typedLocale)}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {getLocalized(step.detail, typedLocale)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+          ...(service.faqs.length > 0
+            ? [
+                {
+                  value: "faqs",
+                  label: t("faqs"),
+                  content: (
+                    <div className="max-w-3xl">
+                      <Accordion aria-label={t("faqs")} defaultValue={["0"]}>
+                        {service.faqs.map((faq, idx) => (
+                          <AccordionItem key={faq.q.en} value={String(idx)}>
+                            <AccordionTrigger>
+                              {getLocalized(faq.q, typedLocale)}
+                            </AccordionTrigger>
+                            <AccordionContent className="text-muted-foreground">
+                              {getLocalized(faq.a, typedLocale)}
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+                    </div>
+                  ),
+                },
+              ]
+            : []),
+        ]}
+      />
 
       {/* Other Services */}
       <section className="flex flex-col gap-4 pt-4">

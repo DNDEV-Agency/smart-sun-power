@@ -57,12 +57,12 @@ export default async function ConsultationPage({
         <h1 className="text-[34px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[42px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {t("title")}
         </h1>
-        <ActionGroup className="sm:justify-end">
+        <ActionGroup layout="bar">
           <CalBookingButton
             label={t("modalCta")}
             variant="outline"
             size="lg"
-            fit="mobileFull"
+            fit="bar"
           />
         </ActionGroup>
       </div>
@@ -80,10 +80,10 @@ export default async function ConsultationPage({
             {t("fallbackDesc")}
           </p>
         </div>
-        <ActionGroup className="w-full sm:w-auto sm:justify-end">
+        <ActionGroup layout="bar">
           <Button
             size="lg"
-            fit="adaptive"
+            fit="bar"
             render={
               <a
                 href={whatsAppHref}
@@ -98,7 +98,7 @@ export default async function ConsultationPage({
           <Button
             variant="outline"
             size="lg"
-            fit="adaptive"
+            fit="bar"
             render={
               <a href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`} />
             }

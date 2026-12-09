@@ -59,10 +59,10 @@ export default async function ContactPage({
         <h1 className="text-[34px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[44px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {t("title")}
         </h1>
-        <ActionGroup className="sm:justify-end">
+        <ActionGroup layout="bar">
           <Button
             size="lg"
-            fit="adaptive"
+            fit="bar"
             render={
               <a
                 href={whatsAppHref}
@@ -78,7 +78,7 @@ export default async function ContactPage({
             label={tCommon("bookConsultation")}
             variant="outline"
             size="lg"
-            fit="adaptive"
+            fit="bar"
           />
         </ActionGroup>
       </div>

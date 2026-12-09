@@ -228,7 +228,7 @@ export function SiteHeader() {
                             alt={getLocalized(cat.name, locale)}
                             kind={cat.slug}
                             toneIndex={idx % 3}
-                            className="size-full transition-transform duration-200 ease-[var(--ease-out)] group-hover/navitem:scale-105"
+                            className="size-full"
                           />
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -248,11 +248,13 @@ export function SiteHeader() {
                       </NavigationMenuLink>
                     ))}
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border/70 pt-2">
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border/70 pt-2.5">
                     <NavigationMenuLink
+                      variant="ghost"
+                      size="sm"
                       render={<Link href="/shop" />}
                       current={pathname === "/shop"}
-                      className="flex-1 justify-between rounded-xl px-3 py-2 text-xs font-medium text-foreground"
+                      className="flex-1 justify-between"
                     >
                       <span>
                         {locale === "ur"
@@ -260,15 +262,20 @@ export function SiteHeader() {
                           : "All Solar Equipment"}
                       </span>
                       <ArrowRightIcon
-                        className="size-3.5 rtl:rotate-180"
+                        data-icon="inline-end"
+                        className="rtl:rotate-180"
                         aria-hidden="true"
                       />
                     </NavigationMenuLink>
                     <NavigationMenuLink
+                      variant="outline"
+                      size="sm"
                       render={<Link href="/calculator" />}
-                      className="rounded-xl px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground"
                     >
-                      <CalculatorIcon className="size-3.5" aria-hidden="true" />
+                      <CalculatorIcon
+                        data-icon="inline-start"
+                        aria-hidden="true"
+                      />
                       <span>{t("calculator")}</span>
                     </NavigationMenuLink>
                   </div>
@@ -298,7 +305,7 @@ export function SiteHeader() {
                             alt={getLocalized(service.title, locale)}
                             kind="service"
                             toneIndex={idx % 3}
-                            className="size-full transition-transform duration-200 ease-[var(--ease-out)] group-hover/navitem:scale-105"
+                            className="size-full"
                           />
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -319,11 +326,13 @@ export function SiteHeader() {
                       </NavigationMenuLink>
                     ))}
                   </div>
-                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border/70 pt-2">
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border/70 pt-2.5">
                     <NavigationMenuLink
+                      variant="ghost"
+                      size="sm"
                       render={<Link href="/services" />}
                       current={pathname === "/services"}
-                      className="flex-1 justify-between rounded-xl px-3 py-2 text-xs font-medium text-foreground"
+                      className="flex-1 justify-between"
                     >
                       <span>
                         {locale === "ur"
@@ -331,15 +340,20 @@ export function SiteHeader() {
                           : "All Engineering Services"}
                       </span>
                       <ArrowRightIcon
-                        className="size-3.5 rtl:rotate-180"
+                        data-icon="inline-end"
+                        className="rtl:rotate-180"
                         aria-hidden="true"
                       />
                     </NavigationMenuLink>
                     <NavigationMenuLink
+                      variant="outline"
+                      size="sm"
                       render={<Link href="/consultation" />}
-                      className="rounded-xl px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground"
                     >
-                      <CalendarIcon className="size-3.5" aria-hidden="true" />
+                      <CalendarIcon
+                        data-icon="inline-start"
+                        aria-hidden="true"
+                      />
                       <span>{t("consultation")}</span>
                     </NavigationMenuLink>
                   </div>

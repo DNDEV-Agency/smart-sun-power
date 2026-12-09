@@ -6,6 +6,8 @@ import { cva } from "class-variance-authority"
 import { cn } from "cn"
 import { ChevronDownIcon } from "lucide-react"
 
+import { buttonVariants } from "@/components/ui/button"
+
 function NavigationMenu({
   align = "start",
   className,
@@ -133,12 +135,19 @@ function NavigationMenuPositioner({
 
 function NavigationMenuLink({
   className,
+  variant = "default",
+  size = "sm",
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuLink>) {
+}: React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuLink> & {
+  variant?: "default" | "ghost" | "outline"
+  size?: "sm" | "default"
+}) {
   return (
     <NavigationMenuPrimitive.NavigationMenuLink
       className={cn(
-        "flex items-center gap-1.5 rounded-3xl p-3 text-sm transition-[color,background-color,transform] duration-150 ease-[var(--ease-out)] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30 in-data-[slot=navigation-menu-content]:rounded-2xl data-[current]:bg-secondary data-[current]:text-secondary-foreground data-[active=true]:bg-muted/60 [&_svg:not([class*='size-'])]:size-4",
+        variant === "default"
+          ? "flex items-center gap-1.5 rounded-3xl p-3 text-sm transition-[color,background-color,transform] duration-150 ease-[var(--ease-out)] outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/30 in-data-[slot=navigation-menu-content]:rounded-2xl data-[current]:bg-secondary data-[current]:text-secondary-foreground data-[active=true]:bg-muted/60 [&_svg:not([class*='size-'])]:size-4"
+          : buttonVariants({ variant, size }),
         className
       )}
       {...props}

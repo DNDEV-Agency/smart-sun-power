@@ -282,22 +282,19 @@
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .ssp-hover-scale {
-    transition:
-      transform 240ms var(--ease-out),
-      background-color 180ms ease;
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
-  .group:hover .ssp-hover-scale {
-    transform: scale(1.035);
-  }
-  .ssp-card-surface {
-    transition:
-      border-color 180ms ease,
-      background-color 180ms ease,
-      transform 200ms var(--ease-out);
-  }
-  .group:hover .ssp-card-surface {
-    border-color: color-mix(in oklch, var(--foreground) 14%, transparent);
-  }
+}
+
+[data-slot="carousel-viewport"] {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+[data-slot="carousel-viewport"]::-webkit-scrollbar {
+  display: none;
 }

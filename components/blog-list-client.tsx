@@ -49,11 +49,11 @@ export function BlogListClient() {
               }}
               className="group relative flex flex-col gap-4"
             >
-              <div className="ssp-card-surface relative aspect-[16/10] w-full overflow-hidden border border-transparent bg-muted">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                 <ProductImage
                   alt={getLocalized(post.title, locale)}
                   kind="guide"
-                  className="ssp-hover-scale size-full group-hover:bg-accent"
+                  className="size-full"
                 />
               </div>
 

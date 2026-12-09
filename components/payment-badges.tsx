@@ -8,48 +8,36 @@ export function PaymentBadges({ locale }: { locale: AppLocale }) {
       aria-label={
         locale === "ur" ? "ادائیگی کے طریقے" : "Accepted payment methods"
       }
-      className="flex flex-wrap items-center gap-1.5"
+      className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground select-none"
     >
-      <span className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 text-[11px] font-medium text-foreground/90">
-        <BanknoteIcon
-          className="size-3.5 shrink-0 text-muted-foreground"
-          aria-hidden="true"
-        />
+      <span className="inline-flex items-center gap-1.5 font-medium">
+        <BanknoteIcon className="size-3.5 shrink-0" aria-hidden="true" />
         <span>{locale === "ur" ? "کیش آن ڈیلیوری" : "Cash on Delivery"}</span>
       </span>
 
-      <span className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 text-[11px] font-medium text-foreground/90">
-        <LandmarkIcon
-          className="size-3.5 shrink-0 text-muted-foreground"
-          aria-hidden="true"
-        />
+      <span className="inline-flex items-center gap-1.5 font-medium">
+        <LandmarkIcon className="size-3.5 shrink-0" aria-hidden="true" />
         <span>{locale === "ur" ? "بینک ٹرانسفر (IBFT)" : "Bank IBFT"}</span>
       </span>
 
-      <span
-        translate="no"
-        className="inline-flex h-7 items-center rounded-md border border-border bg-muted/40 px-2.5 text-[11px] font-semibold tracking-tight text-foreground/90"
-      >
+      <span translate="no" className="font-semibold tracking-tight">
         JazzCash
       </span>
 
-      <span
-        translate="no"
-        className="inline-flex h-7 items-center rounded-md border border-border bg-muted/40 px-2.5 text-[11px] font-semibold tracking-tight text-foreground/90"
-      >
+      <span translate="no" className="font-semibold tracking-tight">
         EasyPaisa
       </span>
 
       <span
         translate="no"
-        className="inline-flex h-7 items-center rounded-md border border-border bg-muted/40 px-2.5 font-sans text-[11px] font-bold italic tracking-wider text-foreground/90"
+        className="font-sans font-bold italic tracking-wider"
       >
         VISA
       </span>
 
       <span
         translate="no"
-        className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5 text-[11px] font-medium text-foreground/90"
+        className="inline-flex items-center gap-1.5 font-medium"
       >
         <svg
           viewBox="0 0 24 16"

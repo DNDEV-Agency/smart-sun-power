@@ -43,7 +43,7 @@ import {
   TableCell,
   TableRow,
 } from "@/components/ui/table"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { UnderlineTabsCarousel } from "@/components/underline-tabs-carousel"
 import { toast } from "@/components/ui/toast"
 import {
   getCategoryBySlug,
@@ -409,11 +409,11 @@ export function ProductDetailClient({
                     </span>
                   </span>
                 </Button>
-                <ActionGroup>
+                <ActionGroup layout="split">
                   <Button
                     size="lg"
                     variant="secondary"
-                    fit="adaptive"
+                    fit="full"
                     onClick={handleBuyNow}
                   >
                     {tCommon("buyNow")}
@@ -421,7 +421,7 @@ export function ProductDetailClient({
                   <Button
                     size="lg"
                     variant="outline"
-                    fit="adaptive"
+                    fit="full"
                     render={
                       <a
                         href={whatsAppHref}
@@ -477,58 +477,63 @@ export function ProductDetailClient({
         </div>
       </div>
 
-      <Tabs defaultValue="specs" className="w-full">
-        <TabsList variant="line">
-          <TabsTrigger value="specs">{t("specifications")}</TabsTrigger>
-          <TabsTrigger value="highlights">{t("highlights")}</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="specs" className="mt-6">
-          <div className="max-w-3xl border-y border-border">
-            <Table>
-              <TableBody>
-                {product.specs.map((spec) => (
-                  <TableRow key={spec.label.en}>
-                    <TableCell className="whitespace-normal text-muted-foreground">
-                      {getLocalized(spec.label, locale)}
-                    </TableCell>
-                    <TableCell className="whitespace-normal text-end font-medium text-foreground">
-                      {getLocalized(spec.value, locale)}
-                    </TableCell>
-                  </TableRow>
-                ))}
-                <TableRow>
-                  <TableCell className="whitespace-normal text-muted-foreground">
-                    {t("warranty")}
-                  </TableCell>
-                  <TableCell className="whitespace-normal text-end font-medium text-foreground">
-                    {getLocalized(product.warranty, locale)}
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-          </div>
-        </TabsContent>
-
-        <TabsContent value="highlights" className="mt-6">
-          <div className="flex max-w-2xl flex-col gap-3.5">
-            {product.highlights.map((item) => (
-              <div
-                key={item.en}
-                className="flex items-start gap-3 text-sm sm:text-base"
-              >
-                <CheckCircle2Icon
-                  className="mt-1 size-4 shrink-0 text-foreground"
-                  aria-hidden="true"
-                />
-                <span className="leading-relaxed text-foreground">
-                  {getLocalized(item, locale)}
-                </span>
+      <UnderlineTabsCarousel
+        ariaLabel={t("specifications")}
+        items={[
+          {
+            value: "specs",
+            label: t("specifications"),
+            content: (
+              <div className="max-w-3xl border-y border-border">
+                <Table>
+                  <TableBody>
+                    {product.specs.map((spec) => (
+                      <TableRow key={spec.label.en}>
+                        <TableCell className="whitespace-normal text-muted-foreground">
+                          {getLocalized(spec.label, locale)}
+                        </TableCell>
+                        <TableCell className="whitespace-normal text-end font-medium text-foreground">
+                          {getLocalized(spec.value, locale)}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                    <TableRow>
+                      <TableCell className="whitespace-normal text-muted-foreground">
+                        {t("warranty")}
+                      </TableCell>
+                      <TableCell className="whitespace-normal text-end font-medium text-foreground">
+                        {getLocalized(product.warranty, locale)}
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
               </div>
-            ))}
-          </div>
-        </TabsContent>
-      </Tabs>
+            ),
+          },
+          {
+            value: "highlights",
+            label: t("highlights"),
+            content: (
+              <div className="flex max-w-2xl flex-col gap-3.5">
+                {product.highlights.map((item) => (
+                  <div
+                    key={item.en}
+                    className="flex items-start gap-3 text-sm sm:text-base"
+                  >
+                    <CheckCircle2Icon
+                      className="mt-1 size-4 shrink-0 text-foreground"
+                      aria-hidden="true"
+                    />
+                    <span className="leading-relaxed text-foreground">
+                      {getLocalized(item, locale)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ),
+          },
+        ]}
+      />
 
       {related.length > 0 && (
         <section className="flex flex-col gap-6 pt-4">

@@ -183,12 +183,18 @@ export function ReviewsClient() {
 
       <Separator />
 
-      <section className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-        <h2 className="text-2xl font-[450] tracking-[-0.03em] text-foreground sm:text-[28px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
-          {t("writeReviewTitle")}
-        </h2>
+      <section className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <h2 className="text-[28px] leading-[1.08] font-[450] tracking-[-0.035em] text-foreground sm:text-[34px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
+            {t("writeReviewTitle")}
+          </h2>
+        </div>
 
-        <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          noValidate
+          className="lg:col-span-7"
+        >
           <FieldGroup>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.customerName}>

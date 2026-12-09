@@ -57,16 +57,16 @@ export default async function ServicesPage({
         <h1 className="text-[34px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[44px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {t("title")}
         </h1>
-        <ActionGroup className="sm:justify-end">
+        <ActionGroup layout="bar">
           <CalBookingButton
             label={tCommon("bookConsultation")}
             size="lg"
-            fit="adaptive"
+            fit="bar"
           />
           <Button
             variant="outline"
             size="lg"
-            fit="adaptive"
+            fit="bar"
             render={
               <a
                 href={whatsAppHref}
@@ -85,12 +85,12 @@ export default async function ServicesPage({
         {SERVICES.map((service, idx) => (
           <StaggerItem key={service.slug} index={idx}>
             <article className="group relative flex h-full min-w-0 flex-col gap-4">
-              <div className="ssp-card-surface relative aspect-[16/10] w-full overflow-hidden border border-transparent bg-muted">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                 <ProductImage
                   alt={getLocalized(service.title, typedLocale)}
                   kind="service"
                   toneIndex={idx % 3}
-                  className="ssp-hover-scale size-full group-hover:bg-accent"
+                  className="size-full"
                 />
               </div>
 

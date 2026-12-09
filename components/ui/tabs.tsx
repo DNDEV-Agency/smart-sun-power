@@ -23,7 +23,7 @@ function Tabs({
 }
 
 const tabsListVariants = cva(
-  "group/tabs-list inline-flex w-fit items-center justify-center rounded-full p-1 text-muted-foreground group-data-horizontal/tabs:h-9 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col group-data-vertical/tabs:rounded-2xl data-[variant=line]:rounded-none",
+  "no-scrollbar group/tabs-list relative inline-flex w-fit items-center justify-center rounded-full p-1 text-muted-foreground group-data-horizontal/tabs:h-9 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col group-data-vertical/tabs:rounded-2xl data-[variant=line]:rounded-none",
   {
     variants: {
       variant: {
@@ -70,6 +70,21 @@ function TabsTrigger({
   )
 }
 
+function TabsIndicator({
+  className,
+  ...props
+}: React.ComponentProps<typeof TabsPrimitive.TabsIndicator>) {
+  return (
+    <TabsPrimitive.TabsIndicator
+      className={cn(
+        "pointer-events-none absolute bottom-[-5px] left-(--active-tab-left) h-0.5 w-(--active-tab-width) bg-foreground transition-[left,width,opacity] duration-200 ease-[var(--ease-out)] not-data-visible:opacity-0 data-[activation-direction=none]:transition-none",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 function TabsContent({
   className,
   ...props
@@ -82,4 +97,11 @@ function TabsContent({
   )
 }
 
-export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
+export {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsIndicator,
+  TabsContent,
+  tabsListVariants,
+}

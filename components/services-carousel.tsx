@@ -89,12 +89,12 @@ export function ServicesCarousel({
               className="basis-[82%] pe-5 sm:basis-[46%] md:basis-[34%] lg:basis-1/5"
             >
               <article className="group relative flex h-full min-w-0 flex-col gap-3.5">
-                <div className="ssp-card-surface relative aspect-[4/3] w-full overflow-hidden border border-transparent bg-muted">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                   <ProductImage
                     alt={getLocalized(service.title, locale)}
                     kind="service"
                     toneIndex={idx % 3}
-                    className="ssp-hover-scale size-full group-hover:bg-accent"
+                    className="size-full"
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-2">

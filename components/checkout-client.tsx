@@ -422,7 +422,7 @@ export function CheckoutClient() {
                       return (
                         <FieldLabel key={opt.value} htmlFor={`pay-${opt.value}`}>
                           <Field orientation="horizontal" className="items-center">
-                            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-muted/50 text-foreground">
+                            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/80 text-foreground">
                               <Icon className="size-4" aria-hidden="true" />
                             </div>
                             <FieldContent>

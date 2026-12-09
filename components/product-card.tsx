@@ -78,13 +78,13 @@ export function ProductCard({
 
   return (
     <article className="group relative flex h-full min-w-0 flex-col">
-      <div className="ssp-card-surface relative aspect-square w-full overflow-hidden border border-transparent bg-muted">
+      <div className="relative aspect-square w-full overflow-hidden bg-muted">
         <ViewTransition name={`product-image-${product.slug}`}>
           <ProductImage
             src={product.images[0]}
             alt={title}
             kind={product.category}
-            className="ssp-hover-scale size-full group-hover:bg-accent"
+            className="size-full"
           />
         </ViewTransition>
         {(discountPct > 0 || product.badge) && (

@@ -356,11 +356,11 @@ export default async function HomePage({
           {featuredGuides.map((post, idx) => (
             <StaggerItem key={post.slug} index={idx}>
               <article className="group relative flex h-full min-w-0 flex-col gap-3.5">
-                <div className="ssp-card-surface relative aspect-[16/10] w-full overflow-hidden border border-transparent bg-muted">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                   <ProductImage
                     alt={getLocalized(post.title, typedLocale)}
                     kind="guide"
-                    className="ssp-hover-scale size-full group-hover:bg-accent"
+                    className="size-full"
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-2">
@@ -381,9 +381,24 @@ export default async function HomePage({
                       {getLocalized(post.title, typedLocale)}
                     </Link>
                   </h3>
-                  <p className="line-clamp-2 text-[15px] leading-relaxed text-muted-foreground">
+                  <p className="line-clamp-2 flex-1 text-[15px] leading-relaxed text-muted-foreground">
                     {getLocalized(post.excerpt, typedLocale)}
                   </p>
+                  <ActionGroup className="relative z-10 pt-2">
+                    <Button
+                      variant="outline"
+                      size="default"
+                      fit="mobileFull"
+                      render={<Link href={`/blog/${post.slug}`} />}
+                    >
+                      {tCommon("readMore")}
+                      <ArrowRightIcon
+                        data-icon="inline-end"
+                        className="rtl:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </Button>
+                  </ActionGroup>
                 </div>
               </article>
             </StaggerItem>

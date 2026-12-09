@@ -132,11 +132,11 @@ export default async function BlogDetailPage({
               : "Try our sizing estimator or book a free 20-minute engineering call."}
           </p>
         </div>
-        <ActionGroup className="w-full sm:w-auto sm:justify-end">
+        <ActionGroup layout="bar">
           <Button
             variant="outline"
             size="lg"
-            fit="adaptive"
+            fit="bar"
             render={<Link href="/calculator" />}
           >
             {typedLocale === "ur" ? "کیلکولیٹر" : "Calculator"}
@@ -144,7 +144,7 @@ export default async function BlogDetailPage({
           <CalBookingButton
             label={tCommon("bookConsultation")}
             size="lg"
-            fit="adaptive"
+            fit="bar"
           />
         </ActionGroup>
       </div>

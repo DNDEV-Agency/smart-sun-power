@@ -37,7 +37,7 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="border-t bg-background pb-20 md:pb-0">
+    <footer className="border-t bg-background pb-20 md:pb-14">
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-14 pb-10 sm:px-6 lg:px-8 lg:pt-16 lg:pb-10">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="flex flex-col gap-5 md:col-span-4">
@@ -159,7 +159,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-border/70 pt-6 md:pe-36">
+        <div className="flex flex-col gap-5 border-t border-border/70 pt-6">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-foreground/75">
               <Link

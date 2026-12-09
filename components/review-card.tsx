@@ -1,6 +1,5 @@
-import { StarIcon } from "lucide-react"
+import { BadgeCheckIcon, StarIcon } from "lucide-react"
 
-import { VerifiedBadgeIcon } from "@/components/brand-icons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { getLocalized } from "@/data/catalog"
 import type { CustomerReview } from "@/data/content"
@@ -85,7 +84,7 @@ export function ReviewCard({
               {review.customerName}
             </p>
             {review.verified && (
-              <VerifiedBadgeIcon
+              <BadgeCheckIcon
                 className="size-4 shrink-0 text-foreground"
                 aria-label={
                   locale === "ur" ? "تصدیق شدہ صارف" : "Verified customer"

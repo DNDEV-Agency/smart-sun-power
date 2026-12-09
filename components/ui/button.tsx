@@ -39,8 +39,9 @@ const buttonVariants = cva(
       fit: {
         auto: "",
         full: "w-full",
-        adaptive: "flex-1 min-w-fit @md/actions:flex-initial",
-        mobileFull: "w-full @sm/actions:w-auto",
+        adaptive: "min-w-fit flex-1 @md/actions:flex-initial",
+        bar: "min-w-fit flex-1 sm:flex-initial",
+        mobileFull: "w-full sm:w-auto",
       },
     },
     defaultVariants: {
@@ -50,6 +51,19 @@ const buttonVariants = cva(
     },
   }
 )
+
+const actionGroupVariants = cva("flex flex-wrap items-center gap-3", {
+  variants: {
+    layout: {
+      fluid: "@container/actions w-full",
+      bar: "w-full sm:w-auto sm:shrink-0 sm:flex-nowrap sm:justify-end",
+      split: "grid w-full grid-cols-1 gap-2.5 sm:grid-cols-2",
+    },
+  },
+  defaultVariants: {
+    layout: "fluid",
+  },
+})
 
 function Button({
   className,
@@ -69,18 +83,16 @@ function Button({
 
 function ActionGroup({
   className,
+  layout = "fluid",
   ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"div"> & VariantProps<typeof actionGroupVariants>) {
   return (
     <div
       data-slot="action-group"
-      className={cn(
-        "@container/actions flex flex-wrap items-center gap-3",
-        className
-      )}
+      className={cn(actionGroupVariants({ layout, className }))}
       {...props}
     />
   )
 }
 
-export { ActionGroup, Button, buttonVariants }
+export { ActionGroup, actionGroupVariants, Button, buttonVariants }
