@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
 import { getLocalized } from "@/data/catalog"
 import { BLOG_POSTS, getBlogBySlug } from "@/data/content"
 import { Link } from "@/i18n/navigation"
@@ -116,9 +117,11 @@ export default async function BlogDetailPage({
         ))}
       </div>
 
-      <div className="flex flex-col items-start justify-between gap-6 pt-4 sm:flex-row sm:items-center">
+      <Separator />
+
+      <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex flex-col gap-1">
-          <h3 className="text-base font-semibold">
+          <h3 className="text-lg font-bold text-foreground">
             {typedLocale === "ur"
               ? "اپنے گھر کا درست حساب لگائیں"
               : "Want exact PKR numbers for your roof?"}
@@ -130,10 +133,14 @@ export default async function BlogDetailPage({
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          <Button variant="outline" render={<Link href="/calculator" />}>
+          <Button
+            variant="outline"
+            size="lg"
+            render={<Link href="/calculator" />}
+          >
             {typedLocale === "ur" ? "کیلکولیٹر" : "Calculator"}
           </Button>
-          <CalBookingButton label={tCommon("bookConsultation")} />
+          <CalBookingButton label={tCommon("bookConsultation")} size="lg" />
         </div>
       </div>
     </article>

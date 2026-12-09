@@ -2,7 +2,31 @@ import type * as React from "react"
 
 type IconProps = React.SVGProps<SVGSVGElement>
 
-const BASE_STROKE = 1.9
+const BASE_STROKE = 2
+
+export function VerifiedBadgeIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M12 2.25c1.1 0 2.08.66 2.52 1.66a2.75 2.75 0 0 0 3.22 1.33c1.04-.27 2.13.18 2.68 1.13.55.94.4 2.13-.36 2.91a2.75 2.75 0 0 0 0 3.44c.76.78.91 1.97.36 2.91-.55.95-1.64 1.4-2.68 1.13a2.75 2.75 0 0 0-3.22 1.33A2.74 2.74 0 0 1 12 19.75a2.74 2.74 0 0 1-2.52-1.66 2.75 2.75 0 0 0-3.22-1.33c-1.04.27-2.13-.18-2.68-1.13-.55-.94-.4-2.13.36-2.91a2.75 2.75 0 0 0 0-3.44c-.76-.78-.91-1.97-.36-2.91.55-.95 1.64-1.4 2.68-1.13a2.75 2.75 0 0 0 3.22-1.33A2.74 2.74 0 0 1 12 2.25Z"
+        transform="translate(0 1)"
+        fill="currentColor"
+      />
+      <path
+        d="M8.75 12.25 10.9 14.4l4.6-4.9"
+        stroke="var(--background)"
+        strokeWidth={2.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
 
 export function WhatsAppIcon(props: IconProps) {
   return (

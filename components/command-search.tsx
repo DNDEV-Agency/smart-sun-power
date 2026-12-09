@@ -74,7 +74,7 @@ export function CommandSearch({
                 value={`${product.name.en} ${product.name.ur} ${product.brand} ${product.capacityLabel}`}
                 onSelect={() => navigate(`/products/${product.slug}`)}
               >
-                <PackageIcon className="shrink-0 text-muted-foreground" />
+                <PackageIcon className="shrink-0 text-foreground" />
                 <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
                   <span className="truncate">
                     {getLocalized(product.name, locale)}
@@ -94,7 +94,7 @@ export function CommandSearch({
                 value={`${service.title.en} ${service.title.ur}`}
                 onSelect={() => navigate(`/services/${service.slug}`)}
               >
-                <WrenchIcon className="shrink-0 text-muted-foreground" />
+                <WrenchIcon className="shrink-0 text-foreground" />
                 <span className="truncate">
                   {getLocalized(service.title, locale)}
                 </span>
@@ -104,7 +104,7 @@ export function CommandSearch({
               value="Solar Calculator Bill Estimator kW کیلکولیٹر"
               onSelect={() => navigate("/calculator")}
             >
-              <CalculatorIcon className="shrink-0 text-muted-foreground" />
+              <CalculatorIcon className="shrink-0 text-foreground" />
               <span>{tNav("calculator")}</span>
             </CommandItem>
           </CommandGroup>
@@ -116,7 +116,7 @@ export function CommandSearch({
                 value={`${post.title.en} ${post.title.ur}`}
                 onSelect={() => navigate(`/blog/${post.slug}`)}
               >
-                <BookOpenIcon className="shrink-0 text-muted-foreground" />
+                <BookOpenIcon className="shrink-0 text-foreground" />
                 <span className="truncate">
                   {getLocalized(post.title, locale)}
                 </span>

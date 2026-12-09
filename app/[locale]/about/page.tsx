@@ -1,9 +1,11 @@
-import { CheckCircle2Icon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { CalBookingButton } from "@/components/cal-booking-trigger"
+import { Reveal } from "@/components/motion-primitives"
 import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata } from "@/lib/seo"
@@ -71,68 +73,96 @@ export default async function AboutPage({
   const tCommon = await getTranslations("common")
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-14 px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-        {t("title")}
-      </h1>
+    <div className="mx-auto flex max-w-5xl flex-col gap-14 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <Reveal>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          {t("title")}
+        </h1>
+      </Reveal>
 
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
-        <ProductImage alt={t("title")} kind="service" className="size-full" />
-      </div>
+      <Reveal delay={0.04}>
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
+          <ProductImage alt={t("title")} kind="service" className="size-full" />
+        </div>
+      </Reveal>
 
-      <section className="grid gap-8 md:grid-cols-12">
-        <h2 className="text-xl font-semibold tracking-tight md:col-span-4">
-          {t("missionTitle")}
-        </h2>
-        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base md:col-span-8">
-          {t("missionBody")}
-        </p>
-      </section>
+      <Reveal>
+        <section className="grid gap-6 md:grid-cols-12 md:gap-8">
+          <h2 className="text-xl font-bold tracking-tight text-foreground md:col-span-4 sm:text-2xl">
+            {t("missionTitle")}
+          </h2>
+          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg md:col-span-8">
+            {t("missionBody")}
+          </p>
+        </section>
+      </Reveal>
 
-      <div className="grid gap-12 pt-2 md:grid-cols-2">
-        <section className="flex flex-col gap-5">
-          <h2 className="text-xl font-semibold tracking-tight">
+      <Separator />
+
+      <Reveal>
+        <section className="grid gap-6 md:grid-cols-12 md:gap-8">
+          <h2 className="text-xl font-bold tracking-tight text-foreground md:col-span-4 sm:text-2xl">
             {t("standardsTitle")}
           </h2>
-          <div className="flex flex-col gap-3.5">
+          <ul className="flex flex-col gap-4 md:col-span-8">
             {STANDARDS.map((item) => (
-              <div key={item.en} className="flex items-start gap-3 text-sm">
-                <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                <span className="leading-relaxed text-foreground">
-                  {typedLocale === "ur" ? item.ur : item.en}
-                </span>
-              </div>
+              <li
+                key={item.en}
+                className="flex items-start gap-3 text-base leading-relaxed text-foreground"
+              >
+                <CheckIcon
+                  className="mt-1 size-4 shrink-0 text-foreground"
+                  aria-hidden="true"
+                />
+                <span>{typedLocale === "ur" ? item.ur : item.en}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
+      </Reveal>
 
-        <section className="flex flex-col gap-5">
-          <h2 className="text-xl font-semibold tracking-tight">
+      <Separator />
+
+      <Reveal>
+        <section className="grid gap-6 md:grid-cols-12 md:gap-8">
+          <h2 className="text-xl font-bold tracking-tight text-foreground md:col-span-4 sm:text-2xl">
             {t("brandsTitle")}
           </h2>
           <div
-            className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm font-medium text-foreground"
+            className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4 md:col-span-8"
             translate="no"
           >
             {PARTNER_BRANDS.map((brand) => (
-              <div key={brand} className="py-1">
+              <span
+                key={brand}
+                className="text-base font-bold tracking-tight text-foreground sm:text-lg"
+              >
                 {brand}
-              </div>
+              </span>
             ))}
           </div>
         </section>
-      </div>
+      </Reveal>
 
-      <div className="flex flex-wrap gap-3 pt-2">
-        <Button size="lg" render={<Link href="/shop" />}>
-          {typedLocale === "ur" ? "سولر شاپ دیکھیں" : "Browse Equipment"}
-        </Button>
-        <CalBookingButton
-          label={tCommon("bookConsultation")}
-          variant="outline"
-          size="lg"
-        />
-      </div>
+      <Separator />
+
+      <Reveal>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button size="xl" render={<Link href="/shop" />}>
+            {typedLocale === "ur" ? "سولر شاپ دیکھیں" : "Browse Equipment"}
+            <ArrowRightIcon
+              data-icon="inline-end"
+              className="rtl:rotate-180"
+              aria-hidden="true"
+            />
+          </Button>
+          <CalBookingButton
+            label={tCommon("bookConsultation")}
+            variant="outline"
+            size="xl"
+          />
+        </div>
+      </Reveal>
     </div>
   )
 }

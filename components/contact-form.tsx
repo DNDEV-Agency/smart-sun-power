@@ -110,7 +110,7 @@ export function ContactForm() {
 
   return (
     <section className="flex flex-col gap-5">
-      <h2 className="text-lg font-semibold tracking-tight">{t("formTitle")}</h2>
+      <h2 className="text-xl font-bold tracking-tight">{t("formTitle")}</h2>
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <FieldGroup>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -201,7 +201,7 @@ export function ContactForm() {
 
           <Button
             type="submit"
-            size="lg"
+            size="xl"
             disabled={!isValid || sending}
             className="w-fit"
           >

@@ -1,11 +1,7 @@
-import { CheckIcon, StarIcon } from "lucide-react"
+import { StarIcon } from "lucide-react"
 
-import {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar"
+import { VerifiedBadgeIcon } from "@/components/brand-icons"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { getLocalized } from "@/data/catalog"
 import type { CustomerReview } from "@/data/content"
 import type { AppLocale } from "@/i18n/routing"
@@ -19,6 +15,19 @@ function getInitials(name: string) {
     .toUpperCase()
 }
 
+function formatReviewDate(isoDate: string, locale: AppLocale) {
+  const parsed = new Date(`${isoDate}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime())) {
+    return isoDate
+  }
+  return new Intl.DateTimeFormat(locale === "ur" ? "ur-PK" : "en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(parsed)
+}
+
 export function ReviewCard({
   review,
   locale,
@@ -27,11 +36,12 @@ export function ReviewCard({
   locale: AppLocale
 }) {
   const starCount = Math.round(review.rating)
+  const formattedDate = formatReviewDate(review.date, locale)
 
   return (
-    <article className="flex h-full flex-col justify-between gap-5">
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
+    <article className="flex h-full flex-col justify-between gap-6">
+      <div className="flex flex-col gap-3.5">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <div
             className="flex items-center gap-0.5"
             aria-label={`${review.rating} out of 5 stars`}
@@ -41,47 +51,49 @@ export function ReviewCard({
                 key={idx}
                 className={
                   idx < starCount
-                    ? "size-3.5 fill-foreground text-foreground"
-                    : "size-3.5 text-muted-foreground/35"
+                    ? "size-4 fill-foreground text-foreground"
+                    : "size-4 text-muted-foreground/35"
                 }
                 aria-hidden="true"
               />
             ))}
           </div>
+          <span className="text-muted-foreground/60" aria-hidden="true">
+            ·
+          </span>
           <time
             dateTime={review.date}
-            className="text-xs tabular-nums text-muted-foreground"
+            className="text-xs font-medium tabular-nums text-muted-foreground"
           >
-            {review.date}
+            {formattedDate}
           </time>
         </div>
 
-        <p className="text-sm leading-relaxed text-foreground">
+        <p className="text-[15px] leading-relaxed text-foreground">
           “{getLocalized(review.quote, locale)}”
         </p>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3.5">
         <Avatar size="lg">
           <AvatarImage src={review.avatar} alt={review.customerName} />
           <AvatarFallback>{getInitials(review.customerName)}</AvatarFallback>
-          {review.verified && (
-            <AvatarBadge
-              variant="verified"
-              title={locale === "ur" ? "تصدیق شدہ صارف" : "Verified customer"}
-              aria-label={
-                locale === "ur" ? "تصدیق شدہ صارف" : "Verified customer"
-              }
-            >
-              <CheckIcon strokeWidth={3} aria-hidden="true" />
-            </AvatarBadge>
-          )}
         </Avatar>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium text-foreground">
-            {review.customerName}
-          </p>
-          <p className="truncate text-xs text-muted-foreground">
+          <div className="flex items-center gap-1.5">
+            <p className="truncate text-[15px] font-semibold text-foreground">
+              {review.customerName}
+            </p>
+            {review.verified && (
+              <VerifiedBadgeIcon
+                className="size-4 shrink-0 text-foreground"
+                aria-label={
+                  locale === "ur" ? "تصدیق شدہ صارف" : "Verified customer"
+                }
+              />
+            )}
+          </div>
+          <p className="truncate text-xs text-muted-foreground sm:text-sm">
             {getLocalized(review.city, locale)} ·{" "}
             {getLocalized(review.systemInstalled, locale)}
           </p>

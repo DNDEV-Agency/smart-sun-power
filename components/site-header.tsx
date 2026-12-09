@@ -134,35 +134,35 @@ export function SiteHeader() {
     <>
       <AnnouncementBar />
 
-      <div className="hidden border-b bg-muted/40 text-xs text-muted-foreground md:block">
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-5">
+      <div className="hidden border-b bg-muted/40 text-xs text-foreground md:block">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-6">
             <a
               href={`tel:${SITE_CONFIG.phoneKarachi.replace(/\s+/g, "")}`}
               dir="ltr"
-              className="flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-foreground"
+              className="flex items-center gap-1.5 font-semibold tabular-nums text-foreground transition-opacity hover:opacity-75"
             >
-              <WhatsAppIcon className="size-3.5" />
+              <WhatsAppIcon className="size-4 text-foreground" />
               <span>Khi: {SITE_CONFIG.phoneKarachi}</span>
             </a>
             <a
               href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`}
               dir="ltr"
-              className="flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-foreground"
+              className="flex items-center gap-1.5 font-semibold tabular-nums text-foreground transition-opacity hover:opacity-75"
             >
-              <WhatsAppIcon className="size-3.5" />
+              <WhatsAppIcon className="size-4 text-foreground" />
               <span>Isl: {SITE_CONFIG.phoneSales}</span>
             </a>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="hidden items-center gap-1.5 transition-colors hover:text-foreground lg:flex"
+              className="hidden items-center gap-1.5 font-medium text-foreground transition-opacity hover:opacity-75 lg:flex"
             >
-              <MailIcon className="size-3.5" aria-hidden="true" />
+              <MailIcon className="size-4 text-foreground" aria-hidden="true" />
               <span>{SITE_CONFIG.email}</span>
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3.5">
             {SOCIAL_LINKS.map(({ href, label, Icon }) => (
               <a
                 key={label}
@@ -170,9 +170,9 @@ export function SiteHeader() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="text-foreground transition-transform duration-150 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:opacity-75"
               >
-                <Icon className="size-3.5" />
+                <Icon className="size-4" />
               </a>
             ))}
           </div>
@@ -180,7 +180,7 @@ export function SiteHeader() {
       </div>
 
       <header className="sticky top-0 z-40 w-full border-b bg-background/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur-sm">
-        <div className="mx-auto flex h-15 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:gap-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:gap-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2">
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger
@@ -320,7 +320,7 @@ export function SiteHeader() {
 
             <Link
               href="/"
-              className="min-w-0 shrink truncate text-base font-semibold tracking-tight text-foreground"
+              className="min-w-0 shrink truncate text-[15px] font-bold tracking-tight text-foreground sm:text-lg"
             >
               <span translate="no">
                 {locale === "ur" ? SITE_CONFIG.nameUr : SITE_CONFIG.name}
@@ -343,7 +343,7 @@ export function SiteHeader() {
                         ? "secondary"
                         : "ghost"
                     }
-                    size="sm"
+                    size="default"
                   />
                 }
               >
@@ -378,7 +378,7 @@ export function SiteHeader() {
                     variant={
                       pathname.startsWith("/services") ? "secondary" : "ghost"
                     }
-                    size="sm"
+                    size="default"
                   />
                 }
               >
@@ -411,7 +411,7 @@ export function SiteHeader() {
                 <Button
                   key={item.href}
                   variant={active ? "secondary" : "ghost"}
-                  size="sm"
+                  size="default"
                   render={<Link href={item.href} />}
                 >
                   {item.label}
@@ -420,13 +420,14 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="ms-auto flex shrink-0 items-center gap-1.5">
+          <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Button
               type="button"
               variant="outline"
-              size="sm"
+              size="default"
               data-command-trigger
               aria-label={t("searchShort")}
+              className="size-9 px-0 xl:h-10 xl:w-auto xl:px-4"
               onClick={() => {
                 feedback("open")
                 setSearchOpen(true)
@@ -540,7 +541,7 @@ export function SiteHeader() {
             <Button
               type="button"
               variant="outline"
-              size="sm"
+              size="default"
               aria-label={
                 itemCount > 0 ? `${t("cart")} (${itemCount})` : t("cart")
               }
@@ -558,10 +559,10 @@ export function SiteHeader() {
                     initial={{ opacity: 0, scale: 0.88 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.88 }}
-                    transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+                    transition={{ type: "spring", duration: 0.24, bounce: 0.2 }}
                     className="inline-flex"
                   >
-                    <Badge variant="secondary" className="tabular-nums">
+                    <Badge variant="default" className="tabular-nums">
                       <RollingNumber value={itemCount} duration={240} />
                     </Badge>
                   </motion.span>
@@ -570,7 +571,7 @@ export function SiteHeader() {
             </Button>
 
             <Button
-              size="sm"
+              size="default"
               render={<Link href="/consultation" />}
               className="hidden md:inline-flex"
             >
@@ -587,7 +588,8 @@ export function SiteHeader() {
       <div className="fixed end-5 bottom-5 z-30 hidden md:block">
         <Button
           variant="default"
-          size="default"
+          size="lg"
+          className="shadow-sm hover:-translate-y-0.5"
           render={
             <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" />
           }
@@ -601,54 +603,61 @@ export function SiteHeader() {
         aria-label="Mobile quick actions"
         className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-sm md:hidden"
       >
-        <div className="grid h-14 grid-cols-5 items-center px-1">
+        <div className="grid h-16 grid-cols-5 items-center px-1">
           <Link
             href="/shop"
             className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors",
-              pathname.startsWith("/shop") && "text-foreground"
+              "flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
+              pathname.startsWith("/shop") && "font-semibold text-foreground"
             )}
           >
-            <StoreIcon className="size-4" aria-hidden="true" />
+            <StoreIcon className="size-5 text-foreground" aria-hidden="true" />
             <span>{t("shop")}</span>
           </Link>
           <Link
             href="/services"
             className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors",
-              pathname.startsWith("/services") && "text-foreground"
+              "flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
+              pathname.startsWith("/services") && "font-semibold text-foreground"
             )}
           >
-            <WrenchIcon className="size-4" aria-hidden="true" />
+            <WrenchIcon className="size-5 text-foreground" aria-hidden="true" />
             <span>{t("services")}</span>
           </Link>
           <Link
             href="/calculator"
             className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors",
-              pathname.startsWith("/calculator") && "text-foreground"
+              "flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
+              pathname.startsWith("/calculator") &&
+                "font-semibold text-foreground"
             )}
           >
-            <CalculatorIcon className="size-4" aria-hidden="true" />
+            <CalculatorIcon
+              className="size-5 text-foreground"
+              aria-hidden="true"
+            />
             <span>{t("calculator")}</span>
           </Link>
           <Link
             href="/blog"
             className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors",
-              pathname.startsWith("/blog") && "text-foreground"
+              "flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
+              pathname.startsWith("/blog") && "font-semibold text-foreground"
             )}
           >
-            <BookOpenIcon className="size-4" aria-hidden="true" />
+            <BookOpenIcon
+              className="size-5 text-foreground"
+              aria-hidden="true"
+            />
             <span>{t("blog")}</span>
           </Link>
           <a
             href={whatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/80 transition-colors hover:text-foreground"
           >
-            <WhatsAppIcon className="size-4" />
+            <WhatsAppIcon className="size-5 text-foreground" />
             <span>{tCommon("whatsappUs")}</span>
           </a>
         </div>

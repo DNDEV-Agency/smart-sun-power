@@ -58,8 +58,8 @@ export function BlogListClient() {
               </div>
 
               <div className="flex flex-1 flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                  <span className="font-medium text-foreground">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted-foreground">
+                  <span className="font-semibold uppercase tracking-wider text-foreground">
                     {getLocalized(post.category, locale)}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -72,7 +72,7 @@ export function BlogListClient() {
                   </span>
                 </div>
 
-                <h2 className="text-lg font-semibold leading-snug tracking-tight text-foreground">
+                <h2 className="text-xl font-bold leading-snug tracking-tight text-foreground">
                   <Link
                     href={`/blog/${post.slug}`}
                     className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
@@ -81,14 +81,14 @@ export function BlogListClient() {
                   </Link>
                 </h2>
 
-                <p className="line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="line-clamp-2 flex-1 text-[15px] leading-relaxed text-muted-foreground">
                   {getLocalized(post.excerpt, locale)}
                 </p>
 
-                <div className="pt-1">
+                <div className="pt-2">
                   <Button
                     variant="outline"
-                    size="sm"
+                    size="default"
                     render={<Link href={`/blog/${post.slug}`} />}
                     className="relative z-10"
                   >
@@ -109,8 +109,6 @@ export function BlogListClient() {
       <ShowMore
         shown={shownCount}
         total={BLOG_POSTS.length}
-        unitEn="guides"
-        unitUr="گائیڈز"
         onShowMore={handleShowMore}
       />
     </div>

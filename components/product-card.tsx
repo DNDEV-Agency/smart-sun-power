@@ -105,9 +105,16 @@ export function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 py-3">
+      <div className="flex flex-1 flex-col gap-1.5 pt-3.5 pb-2">
+        <span
+          className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground"
+          translate="no"
+        >
+          {product.brand}
+        </span>
+
         <ViewTransition name={`product-title-${product.slug}`}>
-          <h3 className="line-clamp-1 text-sm font-medium text-foreground">
+          <h3 className="line-clamp-2 text-[15px] font-medium leading-snug text-foreground sm:text-base">
             <Link
               href={`/products/${product.slug}`}
               className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
@@ -117,24 +124,16 @@ export function ProductCard({
           </h3>
         </ViewTransition>
 
-        <div className="flex flex-wrap items-end justify-between gap-2 pt-0.5">
-          <div className="flex min-w-[6.25rem] flex-1 flex-col gap-0.5">
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm">
-              <span className="whitespace-nowrap font-medium tabular-nums text-foreground">
-                {formatPkr(product.pricePkr, locale)}
-              </span>
-              {product.compareAtPkr && (
-                <span className="whitespace-nowrap text-xs tabular-nums text-muted-foreground line-through">
-                  {formatPkr(product.compareAtPkr, locale)}
-                </span>
-              )}
-            </div>
-            <span
-              className="truncate text-xs text-muted-foreground"
-              translate="no"
-            >
-              {product.brand}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div className="flex min-w-[6.75rem] flex-1 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span className="whitespace-nowrap text-base font-bold tracking-tight tabular-nums text-foreground sm:text-lg">
+              {formatPkr(product.pricePkr, locale)}
             </span>
+            {product.compareAtPkr && (
+              <span className="whitespace-nowrap text-xs font-normal tabular-nums text-muted-foreground line-through sm:text-sm">
+                {formatPkr(product.compareAtPkr, locale)}
+              </span>
+            )}
           </div>
 
           <div
@@ -155,7 +154,7 @@ export function ProductCard({
                 >
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="outline-invert"
                     size="icon-sm"
                     aria-label={`${tCommon("addToCart")} ${title}`}
                     onClick={handleQuickAdd}
@@ -169,24 +168,24 @@ export function ProductCard({
                   initial={{ opacity: 0, scale: 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ type: "spring", duration: 0.24, bounce: 0.14 }}
-                  className="inline-flex h-8 items-center gap-0.5 rounded-4xl bg-primary px-1 text-primary-foreground"
+                  transition={{ type: "spring", duration: 0.24, bounce: 0.12 }}
+                  className="inline-flex h-9 items-center gap-0.5 rounded-4xl border border-foreground/25 bg-background px-1 text-foreground"
                 >
                   <Button
                     type="button"
-                    variant="ghost-inverse"
+                    variant="ghost"
                     size="icon-xs"
                     aria-label={`Decrease quantity for ${title}`}
                     onClick={handleDecrement}
                   >
                     <MinusIcon aria-hidden="true" />
                   </Button>
-                  <span className="min-w-5 text-center text-xs font-semibold tabular-nums">
+                  <span className="min-w-6 text-center text-sm font-semibold tabular-nums">
                     <RollingNumber value={cartQty} duration={200} />
                   </span>
                   <Button
                     type="button"
-                    variant="ghost-inverse"
+                    variant="ghost"
                     size="icon-xs"
                     aria-label={`Increase quantity for ${title}`}
                     onClick={handleIncrement}

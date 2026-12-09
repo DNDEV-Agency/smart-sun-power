@@ -17,6 +17,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
 import { REVIEWS, type CustomerReview } from "@/data/content"
@@ -161,13 +162,13 @@ export function ReviewsClient() {
       <ShowMore
         shown={shownCount}
         total={reviews.length}
-        unitEn="reviews"
-        unitUr="ریویوز"
         onShowMore={handleShowMore}
       />
 
-      <section className="mx-auto flex w-full max-w-2xl flex-col gap-6 pt-4">
-        <h2 className="text-xl font-semibold tracking-tight">
+      <Separator />
+
+      <section className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+        <h2 className="text-2xl font-bold tracking-tight">
           {t("writeReviewTitle")}
         </h2>
 
@@ -226,7 +227,7 @@ export function ReviewsClient() {
             </Field>
             <Button
               type="submit"
-              size="lg"
+              size="xl"
               disabled={!isValid || isSubmitting}
               className="w-fit"
             >

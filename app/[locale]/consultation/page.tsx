@@ -8,6 +8,7 @@ import {
   CalInlineEmbed,
 } from "@/components/cal-booking-trigger"
 import { Button } from "@/components/ui/button"
+import { Separator } from "@/components/ui/separator"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata } from "@/lib/seo"
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config"
@@ -61,9 +62,11 @@ export default async function ConsultationPage({
 
       <CalInlineEmbed />
 
-      <div className="flex flex-col items-start justify-between gap-6 pt-4 sm:flex-row sm:items-center">
+      <Separator />
+
+      <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex max-w-xl flex-col gap-1.5">
-          <h2 className="text-lg font-semibold tracking-tight">
+          <h2 className="text-xl font-bold tracking-tight">
             {t("fallbackTitle")}
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -72,6 +75,7 @@ export default async function ConsultationPage({
         </div>
         <div className="flex flex-wrap gap-3">
           <Button
+            size="lg"
             render={
               <a
                 href={whatsAppHref}
@@ -85,6 +89,7 @@ export default async function ConsultationPage({
           </Button>
           <Button
             variant="outline"
+            size="lg"
             render={
               <a href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`} />
             }

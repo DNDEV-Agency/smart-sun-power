@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { RollingNumber } from "@kitlangton/rolling-number/react"
-import { InfoIcon, LockIcon, ShoppingBagIcon, TagIcon } from "lucide-react"
+import { ArrowRightIcon, ShoppingBagIcon, TagIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { Controller, useForm } from "react-hook-form"
@@ -10,7 +10,6 @@ import { z } from "zod"
 
 import { useCart, type SavedOrder } from "@/components/cart-provider"
 import { ProductImage } from "@/components/product-image"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -238,16 +237,10 @@ export function CheckoutClient() {
   const { errors, isValid } = form.formState
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+    <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
         {t("title")}
       </h1>
-
-      <Alert>
-        <InfoIcon />
-        <AlertTitle>{locale === "ur" ? "نوٹ" : "Order Preview"}</AlertTitle>
-        <AlertDescription>{t("prototypeNotice")}</AlertDescription>
-      </Alert>
 
       <form
         onSubmit={form.handleSubmit(onSubmit)}
@@ -430,7 +423,7 @@ export function CheckoutClient() {
         </div>
 
         {/* Right: clean hairline sticky order summary (no rounded-3xl box) */}
-        <aside className="flex flex-col gap-5 border-t border-border pt-8 lg:sticky lg:top-20 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-10 lg:pt-0">
+        <aside className="flex flex-col gap-5 pt-4 lg:sticky lg:top-24 lg:col-span-5 lg:border-s lg:border-border lg:ps-10 lg:pt-0">
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="text-base font-semibold tracking-tight">
               {t("summaryTitle")}
@@ -561,7 +554,6 @@ export function CheckoutClient() {
               </>
             ) : (
               <>
-                <LockIcon data-icon="inline-start" />
                 <span className="inline-flex items-baseline gap-1.5 tabular-nums">
                   <span>{t("placeOrder")} ·</span>
                   <span dir="ltr" className="inline-flex items-baseline gap-1">
@@ -574,6 +566,11 @@ export function CheckoutClient() {
                     />
                   </span>
                 </span>
+                <ArrowRightIcon
+                  data-icon="inline-end"
+                  className="rtl:rotate-180"
+                  aria-hidden="true"
+                />
               </>
             )}
           </Button>

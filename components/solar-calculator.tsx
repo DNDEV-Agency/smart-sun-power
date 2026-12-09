@@ -92,14 +92,16 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="flex flex-col">
-      <div className="grid border-y border-border lg:grid-cols-12">
-        <div className="flex flex-col gap-7 py-8 lg:col-span-6 lg:pe-10">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-0">
+        <div className="flex flex-col gap-7 py-2 lg:col-span-6 lg:py-4 lg:pe-10">
           <Field>
             <div className="flex items-center justify-between gap-2">
-              <FieldLabel>{t("monthlyBill")}</FieldLabel>
+              <FieldLabel className="text-[15px] font-semibold">
+                {t("monthlyBill")}
+              </FieldLabel>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground"
+                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground"
               >
                 <span>{currencyPrefix}</span>
                 <RollingNumber
@@ -121,9 +123,9 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               }
               className="py-2"
             />
-            <div className="flex justify-between text-xs tabular-nums text-muted-foreground">
+            <div className="flex justify-between text-xs font-medium tabular-nums text-muted-foreground">
               <span>PKR 15,000</span>
-              <span dir="ltr" className="inline-flex items-baseline gap-1">
+              <span dir="ltr" className="inline-flex items-baseline gap-1 text-foreground">
                 <span>~</span>
                 <RollingNumber value={estMonthlyUnits} duration={240} />
                 <span>kWh / mo</span>
@@ -133,7 +135,9 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
           </Field>
 
           <Field>
-            <FieldLabel>{t("systemType")}</FieldLabel>
+            <FieldLabel className="text-[15px] font-semibold">
+              {t("systemType")}
+            </FieldLabel>
             <ToggleGroup
               value={systemType}
               deselectable={false}
@@ -146,17 +150,19 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               }}
               className="flex flex-wrap"
             >
-              <ToggleGroupItem value="hybrid" variant="outline">
+              <ToggleGroupItem value="hybrid" variant="outline" size="lg">
                 {t("typeHybrid")}
               </ToggleGroupItem>
-              <ToggleGroupItem value="ongrid" variant="outline">
+              <ToggleGroupItem value="ongrid" variant="outline" size="lg">
                 {t("typeOngrid")}
               </ToggleGroupItem>
             </ToggleGroup>
           </Field>
 
           <Field>
-            <FieldLabel>{t("acCount")}</FieldLabel>
+            <FieldLabel className="text-[15px] font-semibold">
+              {t("acCount")}
+            </FieldLabel>
             <ToggleGroup
               value={acCount}
               deselectable={false}
@@ -174,7 +180,8 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                   key={count}
                   value={count}
                   variant="outline"
-                  className="min-w-11"
+                  size="lg"
+                  className="min-w-12"
                 >
                   {count === "5" ? "5+" : count}
                 </ToggleGroupItem>
@@ -183,22 +190,22 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
           </Field>
         </div>
 
-        <div className="flex flex-col justify-between gap-7 border-t border-border py-8 lg:col-span-6 lg:border-s lg:border-t-0 lg:ps-10">
+        <div className="flex flex-col justify-between gap-8 py-2 lg:col-span-6 lg:border-s lg:border-border lg:py-4 lg:ps-10">
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-1">
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm font-medium text-muted-foreground">
                 {t("recommendedSize")}
               </span>
               <p
                 dir="ltr"
-                className="inline-flex items-baseline gap-1.5 text-4xl font-semibold tracking-tight tabular-nums text-foreground sm:text-5xl"
+                className="inline-flex items-baseline gap-1.5 text-4xl font-bold tracking-tight tabular-nums text-foreground sm:text-5xl"
               >
                 <RollingNumber value={recommendedKw} duration={300} />
                 <span>kW</span>
               </p>
               <p
                 dir="ltr"
-                className="inline-flex flex-wrap items-baseline gap-1 text-sm tabular-nums text-muted-foreground"
+                className="inline-flex flex-wrap items-baseline gap-1 text-sm font-medium tabular-nums text-muted-foreground"
               >
                 <RollingNumber value={panelsNeeded} duration={280} />
                 <span>× 590W N-Type · ~</span>
@@ -216,14 +223,14 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
             </Badge>
           </div>
 
-          <div className="grid grid-cols-2 border-t border-border">
-            <div className="flex flex-col gap-1 border-e border-b border-border py-4 pe-4">
-              <span className="text-xs text-muted-foreground">
+          <div className="grid grid-cols-2 gap-y-6">
+            <div className="flex flex-col gap-1 border-e border-border pe-5">
+              <span className="text-xs font-medium text-muted-foreground">
                 {t("estMonthlySavings")}
               </span>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground sm:text-lg"
+                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground sm:text-xl"
               >
                 <span>{currencyPrefix}</span>
                 <RollingNumber
@@ -234,13 +241,13 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                 />
               </span>
             </div>
-            <div className="flex flex-col gap-1 border-b border-border py-4 ps-4">
-              <span className="text-xs text-muted-foreground">
+            <div className="flex flex-col gap-1 ps-5">
+              <span className="text-xs font-medium text-muted-foreground">
                 {t("estAnnualSavings")}
               </span>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground sm:text-lg"
+                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground sm:text-xl"
               >
                 <span>{currencyPrefix}</span>
                 <RollingNumber
@@ -251,13 +258,13 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                 />
               </span>
             </div>
-            <div className="flex flex-col gap-1 border-e border-border py-4 pe-4">
-              <span className="text-xs text-muted-foreground">
+            <div className="flex flex-col gap-1 border-e border-border pe-5">
+              <span className="text-xs font-medium text-muted-foreground">
                 {t("estCost")}
               </span>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground sm:text-lg"
+                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground sm:text-xl"
               >
                 <span>{currencyPrefix}</span>
                 <RollingNumber
@@ -268,13 +275,13 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                 />
               </span>
             </div>
-            <div className="flex flex-col gap-1 py-4 ps-4">
-              <span className="text-xs text-muted-foreground">
+            <div className="flex flex-col gap-1 ps-5">
+              <span className="text-xs font-medium text-muted-foreground">
                 {t("estPayback")}
               </span>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-base font-semibold tabular-nums text-foreground sm:text-lg"
+                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground sm:text-xl"
               >
                 <span>~</span>
                 <RollingNumber
@@ -290,6 +297,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
 
           <div className="flex flex-wrap items-center gap-3">
             <Button
+              size="lg"
               render={
                 <a
                   href={whatsAppHref}
@@ -304,14 +312,15 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
             <CalBookingButton
               label={tCommon("bookConsultation")}
               variant="outline"
+              size="lg"
             />
           </div>
         </div>
       </div>
 
       {!compact && matchingPackage && (
-        <div className="flex flex-col gap-6 pt-12">
-          <h2 className="text-lg font-medium tracking-tight text-foreground">
+        <div className="flex flex-col gap-6 pt-14">
+          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             {t("matchingPackage")}
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">

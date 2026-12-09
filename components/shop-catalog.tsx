@@ -193,7 +193,7 @@ export function ShopCatalog({
               }
             />
             <InputGroupAddon>
-              <SearchIcon aria-hidden="true" />
+              <SearchIcon className="text-foreground" aria-hidden="true" />
             </InputGroupAddon>
           </InputGroup>
         </div>
@@ -416,8 +416,6 @@ export function ShopCatalog({
           <ShowMore
             shown={shownCount}
             total={filtered.length}
-            unitEn="products"
-            unitUr="پروڈکٹس"
             onShowMore={handleShowMore}
           />
         </div>

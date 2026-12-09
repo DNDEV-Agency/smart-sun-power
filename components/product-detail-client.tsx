@@ -71,18 +71,20 @@ export function ProductDetailClient({
   const tNav = useTranslations("nav")
   const locale = useLocale() as AppLocale
   const router = useRouter()
-  const { addItem, setDrawerOpen } = useCart()
+  const { items, addItem, updateQuantity, setDrawerOpen } = useCart()
   const feedback = useFeedback("pop")
 
   const [selectedImage, setSelectedImage] = React.useState(0)
-  const [quantity, setQuantity] = React.useState(1)
 
   const title = getLocalized(product.name, locale)
   const description = getLocalized(product.description, locale)
   const category = getCategoryBySlug(product.category)
   const topSpecs = product.specs.slice(0, 3)
   const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
-  const totalPkr = product.pricePkr * quantity
+  const cartQty =
+    items.find((item) => item.productId === product.id)?.quantity ?? 0
+  const displayQty = Math.max(1, cartQty)
+  const totalPkr = product.pricePkr * displayQty
 
   const gallerySlides = React.useMemo(
     () =>
@@ -122,9 +124,13 @@ export function ProductDetailClient({
 
   const handleAddToCart = () => {
     feedback("pop")
-    addItem(addPayload, quantity)
+    if (cartQty > 0) {
+      setDrawerOpen(true)
+      return
+    }
+    addItem(addPayload, 1)
     toast.success(tCommon("addedToCart"), {
-      description: `${quantity} × ${title}`,
+      description: title,
       action: {
         label: locale === "ur" ? "کارٹ دیکھیں" : "View Cart",
         onAction: () => setDrawerOpen(true),
@@ -132,16 +138,33 @@ export function ProductDetailClient({
     })
   }
 
+  const handleIncreaseQty = () => {
+    feedback("tick")
+    if (cartQty === 0) {
+      addItem(addPayload, 1)
+    } else {
+      updateQuantity(product.id, Math.min(99, cartQty + 1))
+    }
+  }
+
+  const handleDecreaseQty = () => {
+    if (cartQty <= 0) return
+    feedback(cartQty === 1 ? "toggle" : "tick")
+    updateQuantity(product.id, cartQty - 1)
+  }
+
   const handleBuyNow = () => {
     feedback("pop")
-    addItem(addPayload, quantity)
+    if (cartQty === 0) {
+      addItem(addPayload, 1)
+    }
     router.push("/checkout")
   }
 
   const whatsAppHref = buildWhatsAppUrl(
     locale === "ur"
-      ? `السلام علیکم اسمارٹ سن پاور، مجھے یہ پروڈکٹ آرڈر کرنی ہے: ${title} (تعداد: ${quantity})، قیمت: ${formatPkr(totalPkr, "ur")}`
-      : `Assalam-o-Alaikum Smart Sun Power, I would like to order: ${title} (Qty: ${quantity}), Est. Total: ${formatPkr(totalPkr, "en")}`
+      ? `السلام علیکم اسمارٹ سن پاور، مجھے یہ پروڈکٹ آرڈر کرنی ہے: ${title} (تعداد: ${displayQty})، قیمت: ${formatPkr(totalPkr, "ur")}`
+      : `Assalam-o-Alaikum Smart Sun Power, I would like to order: ${title} (Qty: ${displayQty}), Est. Total: ${formatPkr(totalPkr, "en")}`
   )
 
   const discountPct =
@@ -253,7 +276,7 @@ export function ProductDetailClient({
                     className={cn(
                       "relative aspect-square w-full overflow-hidden border transition-[opacity,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97]",
                       isSelected
-                        ? "border-foreground ring-1 ring-foreground"
+                        ? "border-foreground"
                         : "border-border opacity-75 hover:opacity-100"
                     )}
                   >
@@ -265,6 +288,17 @@ export function ProductDetailClient({
                       caption={slide.label}
                       className="size-full"
                     />
+                    {isSelected && (
+                      <motion.span
+                        layoutId="pdp-active-thumb"
+                        transition={{
+                          type: "spring",
+                          duration: 0.28,
+                          bounce: 0.15,
+                        }}
+                        className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-foreground"
+                      />
+                    )}
                   </button>
                 )
               })}
@@ -273,20 +307,20 @@ export function ProductDetailClient({
 
           <div className="flex flex-col gap-6 md:col-span-6 lg:col-span-5">
             <div className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 <span translate="no">{product.brand}</span>
                 <span aria-hidden="true">·</span>
                 <span>{product.capacityLabel}</span>
               </div>
               <ViewTransition name={`product-title-${product.slug}`}>
-                <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
                   {title}
                 </h1>
               </ViewTransition>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-2xl font-semibold tabular-nums text-foreground">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-3xl font-bold tracking-tight tabular-nums text-foreground">
                 {formatPkr(product.pricePkr, locale)}
               </span>
               {product.compareAtPkr && (
@@ -304,23 +338,23 @@ export function ProductDetailClient({
               </Badge>
             </div>
 
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-[15px] leading-relaxed text-muted-foreground">
               {description}
             </p>
 
             {topSpecs.length > 0 && (
-              <div className="grid grid-cols-3 divide-x divide-border border-y border-border">
+              <div className="grid grid-cols-3 divide-x divide-border py-1">
                 {topSpecs.map((spec, idx) => (
                   <div
                     key={spec.label.en}
-                    className={`flex flex-col gap-1 py-3.5 ${
+                    className={`flex flex-col gap-1 py-2 ${
                       idx === 0 ? "pe-3" : idx === 1 ? "px-3" : "ps-3"
                     }`}
                   >
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {getLocalized(spec.label, locale)}
                     </span>
-                    <span className="text-sm font-medium text-foreground">
+                    <span className="text-sm font-semibold text-foreground sm:text-[15px]">
                       {getLocalized(spec.value, locale)}
                     </span>
                   </div>
@@ -330,34 +364,38 @@ export function ProductDetailClient({
 
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-4">
-                <span className="text-sm font-medium text-foreground">
-                  {t("quantity")}
-                </span>
-                <div className="inline-flex items-center gap-2">
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-sm font-semibold text-foreground">
+                    {t("quantity")}
+                  </span>
+                  {cartQty > 0 && (
+                    <span className="text-xs text-muted-foreground">
+                      {locale === "ur"
+                        ? "کارٹ کے ساتھ لائیو منسلک"
+                        : "Synced live with your cart"}
+                    </span>
+                  )}
+                </div>
+                <div className="inline-flex h-10 items-center gap-1 rounded-4xl border border-foreground/25 bg-background px-1">
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="ghost"
                     size="icon-sm"
+                    disabled={cartQty === 0}
                     aria-label="Decrease product quantity"
-                    onClick={() => {
-                      feedback("tick")
-                      setQuantity((q) => Math.max(1, q - 1))
-                    }}
+                    onClick={handleDecreaseQty}
                   >
                     <MinusIcon aria-hidden="true" />
                   </Button>
-                  <span className="min-w-8 text-center text-sm font-medium tabular-nums">
-                    <RollingNumber value={quantity} duration={220} />
+                  <span className="min-w-9 text-center text-base font-bold tabular-nums text-foreground">
+                    <RollingNumber value={cartQty} duration={220} />
                   </span>
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="ghost"
                     size="icon-sm"
                     aria-label="Increase product quantity"
-                    onClick={() => {
-                      feedback("tick")
-                      setQuantity((q) => Math.min(50, q + 1))
-                    }}
+                    onClick={handleIncreaseQty}
                   >
                     <PlusIcon aria-hidden="true" />
                   </Button>
@@ -372,7 +410,13 @@ export function ProductDetailClient({
                 >
                   <ShoppingBagIcon data-icon="inline-start" aria-hidden="true" />
                   <span className="inline-flex items-baseline gap-1.5 tabular-nums">
-                    <span>{tCommon("addToCart")} ·</span>
+                    <span>
+                      {cartQty > 0
+                        ? locale === "ur"
+                          ? `کارٹ دیکھیں (${cartQty}) ·`
+                          : `View Cart (${cartQty}) ·`
+                        : `${tCommon("addToCart")} ·`}
+                    </span>
                     <span dir="ltr" className="inline-flex items-baseline gap-1">
                       <span>{currencyPrefix}</span>
                       <RollingNumber
@@ -412,7 +456,7 @@ export function ProductDetailClient({
                 <CalBookingButton
                   label={tCommon("bookConsultation")}
                   variant="outline"
-                  size="default"
+                  size="lg"
                   className="w-full"
                 />
               </div>
@@ -421,11 +465,11 @@ export function ProductDetailClient({
             <div className="flex flex-col gap-4 pt-2">
               <div className="flex items-start gap-3">
                 <ShieldCheckIcon
-                  className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                  className="mt-0.5 size-5 shrink-0 text-foreground"
                   aria-hidden="true"
                 />
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-medium text-foreground">
+                  <span className="text-sm font-semibold text-foreground">
                     {t("warranty")}
                   </span>
                   <span className="text-sm text-muted-foreground">
@@ -435,11 +479,11 @@ export function ProductDetailClient({
               </div>
               <div className="flex items-start gap-3">
                 <TruckIcon
-                  className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                  className="mt-0.5 size-5 shrink-0 text-foreground"
                   aria-hidden="true"
                 />
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-medium text-foreground">
+                  <span className="text-sm font-semibold text-foreground">
                     {t("delivery")}
                   </span>
                   <span className="text-sm leading-relaxed text-muted-foreground">
@@ -493,7 +537,7 @@ export function ProductDetailClient({
                 className="flex items-start gap-3 text-sm sm:text-base"
               >
                 <CheckCircle2Icon
-                  className="mt-1 size-4 shrink-0 text-muted-foreground"
+                  className="mt-1 size-4 shrink-0 text-foreground"
                   aria-hidden="true"
                 />
                 <span className="leading-relaxed text-foreground">
@@ -507,7 +551,7 @@ export function ProductDetailClient({
 
       {related.length > 0 && (
         <section className="flex flex-col gap-6 pt-4">
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             {t("relatedTitle")}
           </h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">

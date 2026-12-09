@@ -274,10 +274,10 @@
 @media (hover: hover) and (pointer: fine) {
   .ssp-hover-scale {
     transition:
-      transform 240ms var(--ease-out),
+      transform 260ms var(--ease-out),
       background-color 200ms ease;
   }
   .group:hover .ssp-hover-scale {
-    transform: scale(1.02);
+    transform: scale(1.03);
   }
 }

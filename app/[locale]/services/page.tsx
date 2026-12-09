@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
+import { StaggerItem } from "@/components/motion-primitives"
 import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
 import { getLocalized } from "@/data/catalog"
@@ -53,13 +54,14 @@ export default async function ServicesPage({
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
           {t("title")}
         </h1>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <CalBookingButton label={tCommon("bookConsultation")} />
+        <div className="flex flex-wrap items-center gap-3">
+          <CalBookingButton label={tCommon("bookConsultation")} size="lg" />
           <Button
             variant="outline"
+            size="lg"
             render={
               <a
                 href={whatsAppHref}
@@ -76,60 +78,59 @@ export default async function ServicesPage({
 
       <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((service, idx) => (
-          <article
-            key={service.slug}
-            className="group relative flex flex-col gap-4"
-          >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-              <ProductImage
-                alt={getLocalized(service.title, typedLocale)}
-                kind="service"
-                toneIndex={idx % 3}
-                className="ssp-hover-scale size-full group-hover:bg-accent"
-              />
-            </div>
-
-            <div className="flex flex-1 flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs tabular-nums text-muted-foreground">
-                <span className="font-medium text-foreground">
-                  {service.startingPricePkr === 0
-                    ? tCommon("free")
-                    : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>{getLocalized(service.turnaround, typedLocale)}</span>
+          <StaggerItem key={service.slug} index={idx}>
+            <article className="group relative flex h-full flex-col gap-4">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                <ProductImage
+                  alt={getLocalized(service.title, typedLocale)}
+                  kind="service"
+                  toneIndex={idx % 3}
+                  className="ssp-hover-scale size-full group-hover:bg-accent"
+                />
               </div>
 
-              <h2 className="text-lg font-semibold leading-snug tracking-tight text-foreground">
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
-                >
-                  {getLocalized(service.title, typedLocale)}
-                </Link>
-              </h2>
+              <div className="flex flex-1 flex-col gap-2.5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium tabular-nums text-muted-foreground">
+                  <span className="font-bold text-foreground">
+                    {service.startingPricePkr === 0
+                      ? tCommon("free")
+                      : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>{getLocalized(service.turnaround, typedLocale)}</span>
+                </div>
 
-              <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
-                {getLocalized(service.summary, typedLocale)}
-              </p>
+                <h2 className="text-xl font-bold leading-snug tracking-tight text-foreground">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
+                  >
+                    {getLocalized(service.title, typedLocale)}
+                  </Link>
+                </h2>
 
-              <div className="pt-1">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  render={<Link href={`/services/${service.slug}`} />}
-                  className="relative z-10"
-                >
-                  {tCommon("viewDetails")}
-                  <ArrowRightIcon
-                    data-icon="inline-end"
-                    className="rtl:rotate-180"
-                    aria-hidden="true"
-                  />
-                </Button>
+                <p className="flex-1 text-[15px] leading-relaxed text-muted-foreground">
+                  {getLocalized(service.summary, typedLocale)}
+                </p>
+
+                <div className="pt-2">
+                  <Button
+                    variant="outline"
+                    size="default"
+                    render={<Link href={`/services/${service.slug}`} />}
+                    className="relative z-10"
+                  >
+                    {tCommon("viewDetails")}
+                    <ArrowRightIcon
+                      data-icon="inline-end"
+                      className="rtl:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </Button>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </StaggerItem>
         ))}
       </div>
     </div>

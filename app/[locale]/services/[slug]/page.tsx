@@ -160,18 +160,18 @@ export default async function ServiceDetailPage({
             </Badge>
           </div>
 
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             {title}
           </h1>
 
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
             {getLocalized(service.description, typedLocale)}
           </p>
 
           <div className="flex flex-wrap gap-3">
-            <CalBookingButton label={t("bookThis")} size="lg" />
+            <CalBookingButton label={t("bookThis")} size="xl" />
             <Button
-              size="lg"
+              size="xl"
               variant="outline"
               render={
                 <a
@@ -237,13 +237,16 @@ export default async function ServiceDetailPage({
         </TabsContent>
 
         <TabsContent value="steps" className="mt-6">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-y-8 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-border">
             {service.steps.map((step, idx) => (
-              <div key={step.title.en} className="flex flex-col gap-2">
-                <span className="text-xs font-medium tabular-nums text-muted-foreground">
+              <div
+                key={step.title.en}
+                className="flex flex-col gap-2 lg:px-6 lg:first:ps-0 lg:last:pe-0"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wider tabular-nums text-muted-foreground">
                   {typedLocale === "ur" ? `مرحلہ ${idx + 1}` : `Step ${idx + 1}`}
                 </span>
-                <h3 className="text-sm font-semibold text-foreground">
+                <h3 className="text-base font-bold text-foreground">
                   {getLocalized(step.title, typedLocale)}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
