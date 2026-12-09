@@ -44,7 +44,7 @@ export function SiteFooter() {
             <div className="flex flex-col gap-1.5">
               <Link
                 href="/"
-                className="w-fit text-lg font-bold tracking-tight text-foreground"
+                className="w-fit text-[17px] font-semibold tracking-[-0.02em] text-foreground"
               >
                 <span translate="no">
                   {locale === "ur" ? SITE_CONFIG.nameUr : SITE_CONFIG.name}
@@ -80,7 +80,7 @@ export function SiteFooter() {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
             <div className="flex flex-col gap-3.5">
-              <h3 className="text-[15px] font-bold text-foreground">
+              <h3 className="text-sm font-medium tracking-[-0.01em] text-foreground">
                 {t("shopHeading")}
               </h3>
               <ul className="flex flex-col gap-2.5 text-sm text-foreground/75">
@@ -98,7 +98,7 @@ export function SiteFooter() {
             </div>
 
             <div className="flex flex-col gap-3.5">
-              <h3 className="text-[15px] font-bold text-foreground">
+              <h3 className="text-sm font-medium tracking-[-0.01em] text-foreground">
                 {t("servicesHeading")}
               </h3>
               <ul className="flex flex-col gap-2.5 text-sm text-foreground/75">
@@ -124,7 +124,7 @@ export function SiteFooter() {
             </div>
 
             <div className="col-span-2 flex flex-col gap-4 sm:col-span-1">
-              <h3 className="text-[15px] font-bold text-foreground">
+              <h3 className="text-sm font-medium tracking-[-0.01em] text-foreground">
                 {t("contactHeading")}
               </h3>
               {primaryOffices.map((office) => (
@@ -159,12 +159,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-6 pt-2">
-          <PaymentBadges locale={locale} />
-
-          <div className="flex flex-col items-start justify-between gap-4 text-xs text-muted-foreground sm:flex-row sm:items-center md:pe-36">
-            <p>{t("copyright", { year: 2026 })}</p>
-            <div className="flex flex-wrap items-center gap-5 font-medium text-foreground/75">
+        <div className="flex flex-col gap-5 border-t border-border/70 pt-6 md:pe-36">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-foreground/75">
               <Link
                 href="/about"
                 className="transition-colors hover:text-foreground"
@@ -197,7 +194,12 @@ export function SiteFooter() {
                 llms.txt
               </a>
             </div>
+            <PaymentBadges locale={locale} />
           </div>
+
+          <p className="text-xs text-muted-foreground">
+            {t("copyright", { year: 2026 })}
+          </p>
         </div>
       </div>
     </footer>

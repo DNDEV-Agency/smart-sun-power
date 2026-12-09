@@ -77,8 +77,8 @@ export function ProductCard({
   }
 
   return (
-    <article className="group relative flex h-full flex-col">
-      <div className="relative aspect-square w-full overflow-hidden bg-muted">
+    <article className="group relative flex h-full min-w-0 flex-col">
+      <div className="ssp-card-surface relative aspect-square w-full overflow-hidden border border-transparent bg-muted">
         <ViewTransition name={`product-image-${product.slug}`}>
           <ProductImage
             src={product.images[0]}
@@ -126,7 +126,7 @@ export function ProductCard({
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
           <div className="flex min-w-[6.75rem] flex-1 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span className="whitespace-nowrap text-base font-bold tracking-tight tabular-nums text-foreground sm:text-lg">
+            <span className="whitespace-nowrap text-base font-semibold tracking-[-0.015em] tabular-nums text-foreground sm:text-lg">
               {formatPkr(product.pricePkr, locale)}
             </span>
             {product.compareAtPkr && (

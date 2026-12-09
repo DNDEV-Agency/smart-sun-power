@@ -9,7 +9,7 @@ import { z } from "zod"
 
 import { ReviewCard } from "@/components/review-card"
 import { ShowMore } from "@/components/show-more"
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import {
   Field,
   FieldError,
@@ -23,6 +23,7 @@ import { toast } from "@/components/ui/toast"
 import { REVIEWS, type CustomerReview } from "@/data/content"
 import { useFeedback } from "@/hooks/use-feedback"
 import type { AppLocale } from "@/i18n/routing"
+import { cn } from "@/lib/utils"
 
 const PAGE_SIZE = 6
 
@@ -134,7 +135,7 @@ export function ReviewsClient() {
 
   return (
     <div className="flex flex-col gap-14">
-      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         {visibleReviews.map((rev, idx) => {
           const isNewBatch = batchStart > 0 && idx >= batchStart
           const isUserSubmitted = rev.id.startsWith("rev-user-")
@@ -152,6 +153,21 @@ export function ReviewsClient() {
                   ? Math.min(idx - batchStart, 5) * 0.04
                   : 0,
               }}
+              className={cn(
+                "min-w-0 border-border",
+                idx > 0 ? "border-t pt-7" : "pt-0",
+                "pb-7 last:pb-0",
+                idx === 1 && "md:border-t-0 md:pt-0",
+                idx < 2 ? "md:pb-9" : "md:pt-9",
+                idx % 2 === 1 ? "md:border-s md:ps-8" : "md:pe-8",
+                idx < 3
+                  ? "lg:border-t-0 lg:pt-0 lg:pb-10"
+                  : "lg:border-t lg:pt-10 lg:pb-10",
+                idx % 3 !== 0
+                  ? "lg:border-s lg:ps-8"
+                  : "lg:border-s-0 lg:ps-0",
+                idx % 3 !== 2 ? "lg:pe-8" : "lg:pe-0"
+              )}
             >
               <ReviewCard review={rev} locale={locale} />
             </motion.div>
@@ -168,7 +184,7 @@ export function ReviewsClient() {
       <Separator />
 
       <section className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-        <h2 className="text-2xl font-bold tracking-tight">
+        <h2 className="text-2xl font-[450] tracking-[-0.03em] text-foreground sm:text-[28px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {t("writeReviewTitle")}
         </h2>
 
@@ -225,14 +241,16 @@ export function ReviewsClient() {
               />
               <FieldError errors={[errors.quote]} />
             </Field>
-            <Button
-              type="submit"
-              size="xl"
-              disabled={!isValid || isSubmitting}
-              className="w-fit"
-            >
-              {t("submitReview")}
-            </Button>
+            <ActionGroup>
+              <Button
+                type="submit"
+                size="xl"
+                fit="mobileFull"
+                disabled={!isValid || isSubmitting}
+              >
+                {t("submitReview")}
+              </Button>
+            </ActionGroup>
           </FieldGroup>
         </form>
       </section>

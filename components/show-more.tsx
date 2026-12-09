@@ -4,7 +4,7 @@ import { ChevronDownIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import * as React from "react"
 
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import { useFeedback } from "@/hooks/use-feedback"
 
 export function ShowMore({
@@ -24,11 +24,12 @@ export function ShowMore({
   }
 
   return (
-    <div className="flex justify-center pt-2">
+    <ActionGroup className="justify-center pt-2">
       <Button
         type="button"
         variant="outline"
         size="lg"
+        fit="mobileFull"
         onClick={() => {
           feedback("tick")
           onShowMore()
@@ -37,6 +38,6 @@ export function ShowMore({
         {tCommon("showMore")}
         <ChevronDownIcon data-icon="inline-end" aria-hidden="true" />
       </Button>
-    </div>
+    </ActionGroup>
   )
 }

@@ -23,7 +23,6 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Separator } from "@/components/ui/separator"
 import {
   Sheet,
   SheetContent,
@@ -64,7 +63,7 @@ export function CartDrawer() {
   return (
     <Sheet open={isDrawerOpen} onOpenChange={setDrawerOpen}>
       <SheetContent side={isRtl ? "left" : "right"}>
-        <SheetHeader>
+        <SheetHeader className="border-b border-border/60 pe-14">
           <SheetTitle className="flex items-center gap-1.5">
             <span>{t("title")}</span>
             {itemCount > 0 && (
@@ -98,13 +97,13 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <ScrollArea className="flex-1 px-4">
-              <div className="flex flex-col gap-4 py-2">
+            <ScrollArea className="min-h-0 flex-1 overflow-hidden px-6">
+              <div className="flex flex-col divide-y divide-border/60 py-2">
                 {items.map((item) => {
                   const title = locale === "ur" ? item.nameUr : item.nameEn
                   const lineTotalPkr = item.pricePkr * item.quantity
                   return (
-                    <div key={item.productId} className="flex gap-3.5 py-2">
+                    <div key={item.productId} className="flex gap-3.5 py-4 first:pt-2 last:pb-2">
                       <Link
                         href={`/products/${item.slug}`}
                         onClick={() => setDrawerOpen(false)}
@@ -198,9 +197,8 @@ export function CartDrawer() {
               </div>
             </ScrollArea>
 
-            <SheetFooter>
+            <SheetFooter className="border-t border-border/60 bg-popover">
               <div className="flex w-full flex-col gap-3">
-                <Separator />
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">{t("subtotal")}</span>
                   <span

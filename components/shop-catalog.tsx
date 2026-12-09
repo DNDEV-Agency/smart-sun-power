@@ -9,6 +9,11 @@ import { ProductCard } from "@/components/product-card"
 import { ShowMore } from "@/components/show-more"
 import { Button } from "@/components/ui/button"
 import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel"
+import {
   Empty,
   EmptyContent,
   EmptyDescription,
@@ -46,7 +51,7 @@ import {
   type ProductCategorySlug,
 } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
-import { useRouter } from "@/i18n/navigation"
+import { Link, useRouter } from "@/i18n/navigation"
 import { isRtlLocale, type AppLocale } from "@/i18n/routing"
 import { formatPkr } from "@/lib/site-config"
 
@@ -176,6 +181,31 @@ export function ShopCatalog({
 
   return (
     <div className="flex flex-col gap-6 pt-4">
+      <Carousel
+        aria-label={t("allCategories")}
+        dragFree
+        slidesPerPage="auto"
+        className="w-full"
+      >
+        <CarouselContent className="-me-2">
+          {categoryItems.map((item) => {
+            const isSelected = (initialCategory ?? "all") === item.value
+            const href = item.value === "all" ? "/shop" : `/shop/${item.value}`
+            return (
+              <CarouselItem key={item.value} className="basis-auto pe-2">
+                <Button
+                  size="sm"
+                  variant={isSelected ? "default" : "outline"}
+                  render={<Link href={href} />}
+                >
+                  {item.label}
+                </Button>
+              </CarouselItem>
+            )
+          })}
+        </CarouselContent>
+      </Carousel>
+
       <div className="flex flex-col gap-3 py-2 lg:flex-row lg:items-center">
         <div className="w-full lg:max-w-xs">
           <InputGroup>
@@ -281,7 +311,7 @@ export function ShopCatalog({
               <SheetHeader>
                 <SheetTitle>{locale === "ur" ? "فلٹرز" : "Filters"}</SheetTitle>
               </SheetHeader>
-              <div className="flex flex-1 flex-col gap-6 px-6">
+              <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-6">
                 <Field>
                   <FieldLabel>{t("brandLabel")}</FieldLabel>
                   <Select

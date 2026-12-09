@@ -10,7 +10,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ContactForm } from "@/components/contact-form"
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata } from "@/lib/seo"
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config"
@@ -55,13 +55,14 @@ export default async function ContactPage({
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <h1 className="text-[34px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[44px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {t("title")}
         </h1>
-        <div className="flex flex-wrap items-center gap-3">
+        <ActionGroup className="sm:justify-end">
           <Button
             size="lg"
+            fit="adaptive"
             render={
               <a
                 href={whatsAppHref}
@@ -77,8 +78,9 @@ export default async function ContactPage({
             label={tCommon("bookConsultation")}
             variant="outline"
             size="lg"
+            fit="adaptive"
           />
-        </div>
+        </ActionGroup>
       </div>
 
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
@@ -88,7 +90,7 @@ export default async function ContactPage({
 
         <div className="flex flex-col gap-10 lg:col-span-5 lg:border-s lg:border-border lg:ps-10">
           <section className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold tracking-tight">
+            <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground sm:text-xl rtl:font-medium rtl:tracking-normal">
               {typedLocale === "ur" ? "براہِ راست رابطہ" : "Direct Channels"}
             </h2>
             <div className="flex flex-col gap-3.5 text-[15px]">
@@ -143,13 +145,13 @@ export default async function ContactPage({
           </section>
 
           <section className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold tracking-tight">
+            <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground sm:text-xl rtl:font-medium rtl:tracking-normal">
               {t("officesTitle")}
             </h2>
             <div className="flex flex-col gap-7">
               {SITE_CONFIG.offices.map((office) => (
                 <div key={office.id} className="flex flex-col gap-2.5">
-                  <h3 className="text-base font-bold text-foreground">
+                  <h3 className="text-base font-medium text-foreground">
                     {typedLocale === "ur" ? office.cityUr : office.cityEn}
                   </h3>
                   <p className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">

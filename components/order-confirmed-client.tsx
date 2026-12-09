@@ -65,7 +65,7 @@ export function OrderConfirmedClient() {
           <CheckCircle2Icon className="size-6 text-foreground" />
           <Badge variant="secondary">{t("status")}</Badge>
         </div>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h1 className="text-[34px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[42px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {t("title")}
         </h1>
         <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">

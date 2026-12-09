@@ -33,7 +33,7 @@ export default async function BlogPage({
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+      <h1 className="text-[34px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[44px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
         {t("title")}
       </h1>
 

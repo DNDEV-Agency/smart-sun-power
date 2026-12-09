@@ -29,17 +29,24 @@ const buttonVariants = cva(
         xs: "h-7 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [&_svg:not([class*='size-'])]:size-3.5",
         sm: "h-9 gap-1.5 px-3.5 text-sm has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5",
         lg: "h-11 gap-2 px-5 text-[15px] font-medium has-data-[icon=inline-end]:pe-4 has-data-[icon=inline-start]:ps-4",
-        xl: "h-12 gap-2.5 px-6 text-base font-semibold has-data-[icon=inline-end]:pe-5 has-data-[icon=inline-start]:ps-5 [&_svg:not([class*='size-'])]:size-5",
+        xl: "h-12 gap-2.5 px-6 text-base font-medium has-data-[icon=inline-end]:pe-5 has-data-[icon=inline-start]:ps-5 [&_svg:not([class*='size-'])]:size-5",
         icon: "size-10",
         "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3.5",
         "icon-sm": "size-9",
         "icon-lg": "size-11",
         "icon-xl": "size-12 [&_svg:not([class*='size-'])]:size-5",
       },
+      fit: {
+        auto: "",
+        full: "w-full",
+        adaptive: "flex-1 min-w-fit @md/actions:flex-initial",
+        mobileFull: "w-full @sm/actions:w-auto",
+      },
     },
     defaultVariants: {
       variant: "default",
       size: "default",
+      fit: "auto",
     },
   }
 )
@@ -48,15 +55,32 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  fit = "auto",
   ...props
 }: React.ComponentProps<typeof ButtonPrimitive> &
   VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, fit, className }))}
       {...props}
     />
   )
 }
 
-export { Button, buttonVariants }
+function ActionGroup({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="action-group"
+      className={cn(
+        "@container/actions flex flex-wrap items-center gap-3",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { ActionGroup, Button, buttonVariants }

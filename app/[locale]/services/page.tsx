@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { StaggerItem } from "@/components/motion-primitives"
 import { ProductImage } from "@/components/product-image"
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import { getLocalized } from "@/data/catalog"
 import { SERVICES } from "@/data/services"
 import { Link } from "@/i18n/navigation"
@@ -53,15 +53,20 @@ export default async function ServicesPage({
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+        <h1 className="text-[34px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[44px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {t("title")}
         </h1>
-        <div className="flex flex-wrap items-center gap-3">
-          <CalBookingButton label={tCommon("bookConsultation")} size="lg" />
+        <ActionGroup className="sm:justify-end">
+          <CalBookingButton
+            label={tCommon("bookConsultation")}
+            size="lg"
+            fit="adaptive"
+          />
           <Button
             variant="outline"
             size="lg"
+            fit="adaptive"
             render={
               <a
                 href={whatsAppHref}
@@ -73,14 +78,14 @@ export default async function ServicesPage({
             <WhatsAppIcon data-icon="inline-start" />
             {tCommon("whatsappUs")}
           </Button>
-        </div>
+        </ActionGroup>
       </div>
 
       <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((service, idx) => (
           <StaggerItem key={service.slug} index={idx}>
-            <article className="group relative flex h-full flex-col gap-4">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+            <article className="group relative flex h-full min-w-0 flex-col gap-4">
+              <div className="ssp-card-surface relative aspect-[16/10] w-full overflow-hidden border border-transparent bg-muted">
                 <ProductImage
                   alt={getLocalized(service.title, typedLocale)}
                   kind="service"
@@ -91,7 +96,7 @@ export default async function ServicesPage({
 
               <div className="flex flex-1 flex-col gap-2.5">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium tabular-nums text-muted-foreground">
-                  <span className="font-bold text-foreground">
+                  <span className="font-semibold text-foreground">
                     {service.startingPricePkr === 0
                       ? tCommon("free")
                       : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
@@ -100,7 +105,7 @@ export default async function ServicesPage({
                   <span>{getLocalized(service.turnaround, typedLocale)}</span>
                 </div>
 
-                <h2 className="text-xl font-bold leading-snug tracking-tight text-foreground">
+                <h2 className="text-xl font-[450] leading-snug tracking-[-0.025em] text-foreground rtl:font-medium rtl:tracking-normal rtl:leading-[1.4]">
                   <Link
                     href={`/services/${service.slug}`}
                     className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
@@ -113,12 +118,12 @@ export default async function ServicesPage({
                   {getLocalized(service.summary, typedLocale)}
                 </p>
 
-                <div className="pt-2">
+                <ActionGroup className="relative z-10 pt-2">
                   <Button
                     variant="outline"
                     size="default"
+                    fit="mobileFull"
                     render={<Link href={`/services/${service.slug}`} />}
-                    className="relative z-10"
                   >
                     {tCommon("viewDetails")}
                     <ArrowRightIcon
@@ -127,7 +132,7 @@ export default async function ServicesPage({
                       aria-hidden="true"
                     />
                   </Button>
-                </div>
+                </ActionGroup>
               </div>
             </article>
           </StaggerItem>

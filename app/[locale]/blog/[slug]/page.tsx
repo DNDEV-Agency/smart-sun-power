@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { getLocalized } from "@/data/catalog"
 import { BLOG_POSTS, getBlogBySlug } from "@/data/content"
@@ -87,7 +87,7 @@ export default async function BlogDetailPage({
           <span aria-hidden="true">·</span>
           <span>{post.author}</span>
         </div>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h1 className="text-[30px] leading-[1.08] font-[450] tracking-[-0.04em] text-foreground sm:text-[40px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {title}
         </h1>
         <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -121,7 +121,7 @@ export default async function BlogDetailPage({
 
       <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex flex-col gap-1">
-          <h3 className="text-lg font-bold text-foreground">
+          <h3 className="text-lg font-[450] tracking-[-0.02em] text-foreground rtl:font-medium rtl:tracking-normal">
             {typedLocale === "ur"
               ? "اپنے گھر کا درست حساب لگائیں"
               : "Want exact PKR numbers for your roof?"}
@@ -132,16 +132,21 @@ export default async function BlogDetailPage({
               : "Try our sizing estimator or book a free 20-minute engineering call."}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2.5">
+        <ActionGroup className="w-full sm:w-auto sm:justify-end">
           <Button
             variant="outline"
             size="lg"
+            fit="adaptive"
             render={<Link href="/calculator" />}
           >
             {typedLocale === "ur" ? "کیلکولیٹر" : "Calculator"}
           </Button>
-          <CalBookingButton label={tCommon("bookConsultation")} size="lg" />
-        </div>
+          <CalBookingButton
+            label={tCommon("bookConsultation")}
+            size="lg"
+            fit="adaptive"
+          />
+        </ActionGroup>
       </div>
     </article>
   )

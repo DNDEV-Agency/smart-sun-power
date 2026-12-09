@@ -2,12 +2,21 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { RollingNumber } from "@kitlangton/rolling-number/react"
-import { ArrowRightIcon, ShoppingBagIcon, TagIcon } from "lucide-react"
+import {
+  ArrowRightIcon,
+  BanknoteIcon,
+  LandmarkIcon,
+  ShoppingBagIcon,
+  SmartphoneIcon,
+  TagIcon,
+  WalletIcon,
+} from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 
+import { WhatsAppIcon } from "@/components/brand-icons"
 import { useCart, type SavedOrder } from "@/components/cart-provider"
 import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
@@ -21,11 +30,14 @@ import {
 } from "@/components/ui/empty"
 import {
   Field,
+  FieldContent,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
   FieldSet,
+  FieldTitle,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
@@ -222,15 +234,26 @@ export function CheckoutClient() {
   }
 
   const paymentOptions = [
-    { value: "cod", label: t("payCod"), desc: t("payCodDesc") },
-    { value: "bank", label: t("payBank"), desc: t("payBankDesc") },
-    { value: "jazzcash", label: t("payJazzCash"), desc: t("payJazzCashDesc") },
+    { value: "cod", label: t("payCod"), desc: t("payCodDesc"), Icon: BanknoteIcon },
+    { value: "bank", label: t("payBank"), desc: t("payBankDesc"), Icon: LandmarkIcon },
+    {
+      value: "jazzcash",
+      label: t("payJazzCash"),
+      desc: t("payJazzCashDesc"),
+      Icon: SmartphoneIcon,
+    },
     {
       value: "easypaisa",
       label: t("payEasyPaisa"),
       desc: t("payEasyPaisaDesc"),
+      Icon: WalletIcon,
     },
-    { value: "whatsapp", label: t("payWhatsApp"), desc: t("payWhatsAppDesc") },
+    {
+      value: "whatsapp",
+      label: t("payWhatsApp"),
+      desc: t("payWhatsAppDesc"),
+      Icon: WhatsAppIcon,
+    },
   ] as const
 
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0)
@@ -238,7 +261,7 @@ export function CheckoutClient() {
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+      <h1 className="text-[32px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[42px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
         {t("title")}
       </h1>
 
@@ -250,7 +273,7 @@ export function CheckoutClient() {
         {/* Left: delivery + payment */}
         <div className="flex flex-col gap-10 lg:col-span-7">
           <section className="flex flex-col gap-4">
-            <h2 className="text-base font-semibold tracking-tight">
+            <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground rtl:font-medium rtl:tracking-normal">
               {t("contactHeading")}
             </h2>
             <FieldGroup>
@@ -375,7 +398,7 @@ export function CheckoutClient() {
           </section>
 
           <section className="flex flex-col gap-4">
-            <h2 className="text-base font-semibold tracking-tight">
+            <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground rtl:font-medium rtl:tracking-normal">
               {t("paymentHeading")}
             </h2>
             <Controller
@@ -392,29 +415,30 @@ export function CheckoutClient() {
                       feedback("tick")
                       field.onChange(val)
                     }}
-                    className="flex flex-col gap-2"
+                    className="grid gap-2.5"
                   >
-                    {paymentOptions.map((opt) => (
-                      <label
-                        key={opt.value}
-                        htmlFor={`pay-${opt.value}`}
-                        className="flex cursor-pointer items-start gap-3 px-2 py-2.5 transition-colors hover:bg-muted/40"
-                      >
-                        <RadioGroupItem
-                          id={`pay-${opt.value}`}
-                          value={opt.value}
-                          className="mt-0.5"
-                        />
-                        <div className="flex flex-col gap-0.5">
-                          <span className="text-sm font-medium text-foreground">
-                            {opt.label}
-                          </span>
-                          <span className="text-xs leading-relaxed text-muted-foreground">
-                            {opt.desc}
-                          </span>
-                        </div>
-                      </label>
-                    ))}
+                    {paymentOptions.map((opt) => {
+                      const Icon = opt.Icon
+                      return (
+                        <FieldLabel key={opt.value} htmlFor={`pay-${opt.value}`}>
+                          <Field orientation="horizontal" className="items-center">
+                            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-muted/50 text-foreground">
+                              <Icon className="size-4" aria-hidden="true" />
+                            </div>
+                            <FieldContent>
+                              <FieldTitle>{opt.label}</FieldTitle>
+                              <FieldDescription className="text-xs leading-relaxed">
+                                {opt.desc}
+                              </FieldDescription>
+                            </FieldContent>
+                            <RadioGroupItem
+                              id={`pay-${opt.value}`}
+                              value={opt.value}
+                            />
+                          </Field>
+                        </FieldLabel>
+                      )
+                    })}
                   </RadioGroup>
                 </FieldSet>
               )}
@@ -425,7 +449,7 @@ export function CheckoutClient() {
         {/* Right: clean hairline sticky order summary (no rounded-3xl box) */}
         <aside className="flex flex-col gap-5 pt-4 lg:sticky lg:top-24 lg:col-span-5 lg:border-s lg:border-border lg:ps-10 lg:pt-0">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-base font-semibold tracking-tight">
+            <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground rtl:font-medium rtl:tracking-normal">
               {t("summaryTitle")}
             </h2>
             <span className="text-xs tabular-nums text-muted-foreground">

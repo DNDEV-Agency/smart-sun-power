@@ -19,9 +19,9 @@
 .typeset h2,
 .typeset h3,
 .typeset h4 {
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.28;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
   color: var(--foreground);
 }
 
@@ -104,4 +104,12 @@
 
 [dir="rtl"] .typeset {
   --typeset-leading: 1.98;
+}
+
+[dir="rtl"] .typeset h1,
+[dir="rtl"] .typeset h2,
+[dir="rtl"] .typeset h3,
+[dir="rtl"] .typeset h4 {
+  letter-spacing: 0;
+  line-height: 1.42;
 }

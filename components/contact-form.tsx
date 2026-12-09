@@ -1,13 +1,13 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { SendIcon } from "lucide-react"
+import { ArrowRightIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import {
   Field,
   FieldError,
@@ -110,7 +110,9 @@ export function ContactForm() {
 
   return (
     <section className="flex flex-col gap-5">
-      <h2 className="text-xl font-bold tracking-tight">{t("formTitle")}</h2>
+      <h2 className="text-xl font-[450] tracking-[-0.025em] text-foreground sm:text-2xl rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
+        {t("formTitle")}
+      </h2>
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <FieldGroup>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -199,19 +201,24 @@ export function ContactForm() {
             <FieldError errors={[errors.message]} />
           </Field>
 
-          <Button
-            type="submit"
-            size="xl"
-            disabled={!isValid || sending}
-            className="w-fit"
-          >
-            {sending ? (
-              <Spinner data-icon="inline-start" />
-            ) : (
-              <SendIcon data-icon="inline-start" />
-            )}
-            {t("send")}
-          </Button>
+          <ActionGroup>
+            <Button
+              type="submit"
+              size="xl"
+              fit="mobileFull"
+              disabled={!isValid || sending}
+            >
+              {sending && <Spinner data-icon="inline-start" />}
+              <span>{t("send")}</span>
+              {!sending && (
+                <ArrowRightIcon
+                  data-icon="inline-end"
+                  className="rtl:rotate-180"
+                  aria-hidden="true"
+                />
+              )}
+            </Button>
+          </ActionGroup>
         </FieldGroup>
       </form>
     </section>

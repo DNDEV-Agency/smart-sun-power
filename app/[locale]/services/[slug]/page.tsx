@@ -23,7 +23,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import {
   Table,
   TableBody,
@@ -160,7 +160,7 @@ export default async function ServiceDetailPage({
             </Badge>
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h1 className="text-[30px] leading-[1.06] font-[450] tracking-[-0.04em] text-foreground sm:text-[40px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
             {title}
           </h1>
 
@@ -168,11 +168,12 @@ export default async function ServiceDetailPage({
             {getLocalized(service.description, typedLocale)}
           </p>
 
-          <div className="flex flex-wrap gap-3">
-            <CalBookingButton label={t("bookThis")} size="xl" />
+          <ActionGroup>
+            <CalBookingButton label={t("bookThis")} size="xl" fit="adaptive" />
             <Button
               size="xl"
               variant="outline"
+              fit="adaptive"
               render={
                 <a
                   href={whatsAppHref}
@@ -184,7 +185,7 @@ export default async function ServiceDetailPage({
               <WhatsAppIcon data-icon="inline-start" />
               {t("whatsappQuote")}
             </Button>
-          </div>
+          </ActionGroup>
 
           <div className="border-y border-border">
             <Table>
@@ -246,7 +247,7 @@ export default async function ServiceDetailPage({
                 <span className="text-xs font-semibold uppercase tracking-wider tabular-nums text-muted-foreground">
                   {typedLocale === "ur" ? `مرحلہ ${idx + 1}` : `Step ${idx + 1}`}
                 </span>
-                <h3 className="text-base font-bold text-foreground">
+                <h3 className="text-base font-[450] tracking-[-0.015em] text-foreground rtl:font-medium rtl:tracking-normal">
                   {getLocalized(step.title, typedLocale)}
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -280,7 +281,7 @@ export default async function ServiceDetailPage({
       {/* Other Services */}
       <section className="flex flex-col gap-4 pt-4">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-lg font-semibold tracking-tight">
+          <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground rtl:font-medium rtl:tracking-normal">
             {typedLocale === "ur" ? "دیگر سروسز" : "Other Engineering Services"}
           </h2>
           <Button variant="outline" size="sm" render={<Link href="/services" />}>

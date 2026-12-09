@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductCard } from "@/components/product-card"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Slider } from "@/components/ui/slider"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -101,7 +101,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               </FieldLabel>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground"
+                className="inline-flex items-baseline gap-1 text-lg font-semibold tabular-nums text-foreground"
               >
                 <span>{currencyPrefix}</span>
                 <RollingNumber
@@ -134,8 +134,8 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
             </div>
           </Field>
 
-          <Field>
-            <FieldLabel className="text-[15px] font-semibold">
+          <Field className="@container/toggle">
+            <FieldLabel className="text-[15px] font-medium">
               {t("systemType")}
             </FieldLabel>
             <ToggleGroup
@@ -148,19 +148,29 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                   setSystemType(val)
                 }
               }}
-              className="flex flex-wrap"
+              className="flex w-full flex-wrap"
             >
-              <ToggleGroupItem value="hybrid" variant="outline" size="lg">
+              <ToggleGroupItem
+                value="hybrid"
+                variant="outline"
+                size="lg"
+                className="min-w-fit flex-1 @md/toggle:flex-initial"
+              >
                 {t("typeHybrid")}
               </ToggleGroupItem>
-              <ToggleGroupItem value="ongrid" variant="outline" size="lg">
+              <ToggleGroupItem
+                value="ongrid"
+                variant="outline"
+                size="lg"
+                className="min-w-fit flex-1 @md/toggle:flex-initial"
+              >
                 {t("typeOngrid")}
               </ToggleGroupItem>
             </ToggleGroup>
           </Field>
 
-          <Field>
-            <FieldLabel className="text-[15px] font-semibold">
+          <Field className="@container/toggle">
+            <FieldLabel className="text-[15px] font-medium">
               {t("acCount")}
             </FieldLabel>
             <ToggleGroup
@@ -173,7 +183,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                   setAcCount(val)
                 }
               }}
-              className="flex flex-wrap"
+              className="flex w-full flex-wrap"
             >
               {["1", "2", "3", "4", "5"].map((count) => (
                 <ToggleGroupItem
@@ -181,7 +191,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                   value={count}
                   variant="outline"
                   size="lg"
-                  className="min-w-12"
+                  className="min-w-12 flex-1 @sm/toggle:flex-initial"
                 >
                   {count === "5" ? "5+" : count}
                 </ToggleGroupItem>
@@ -198,7 +208,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               </span>
               <p
                 dir="ltr"
-                className="inline-flex items-baseline gap-1.5 text-4xl font-bold tracking-tight tabular-nums text-foreground sm:text-5xl"
+                className="inline-flex items-baseline gap-1.5 text-4xl font-semibold tracking-[-0.03em] tabular-nums text-foreground sm:text-5xl"
               >
                 <RollingNumber value={recommendedKw} duration={300} />
                 <span>kW</span>
@@ -230,7 +240,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               </span>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground sm:text-xl"
+                className="inline-flex items-baseline gap-1 text-lg font-semibold tabular-nums text-foreground sm:text-xl"
               >
                 <span>{currencyPrefix}</span>
                 <RollingNumber
@@ -247,7 +257,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               </span>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground sm:text-xl"
+                className="inline-flex items-baseline gap-1 text-lg font-semibold tabular-nums text-foreground sm:text-xl"
               >
                 <span>{currencyPrefix}</span>
                 <RollingNumber
@@ -264,7 +274,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               </span>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground sm:text-xl"
+                className="inline-flex items-baseline gap-1 text-lg font-semibold tabular-nums text-foreground sm:text-xl"
               >
                 <span>{currencyPrefix}</span>
                 <RollingNumber
@@ -281,7 +291,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               </span>
               <span
                 dir="ltr"
-                className="inline-flex items-baseline gap-1 text-lg font-bold tabular-nums text-foreground sm:text-xl"
+                className="inline-flex items-baseline gap-1 text-lg font-semibold tabular-nums text-foreground sm:text-xl"
               >
                 <span>~</span>
                 <RollingNumber
@@ -295,9 +305,10 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <ActionGroup>
             <Button
               size="lg"
+              fit="adaptive"
               render={
                 <a
                   href={whatsAppHref}
@@ -313,14 +324,15 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               label={tCommon("bookConsultation")}
               variant="outline"
               size="lg"
+              fit="adaptive"
             />
-          </div>
+          </ActionGroup>
         </div>
       </div>
 
       {!compact && matchingPackage && (
         <div className="flex flex-col gap-6 pt-14">
-          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+          <h2 className="text-2xl font-[450] tracking-[-0.03em] text-foreground sm:text-[28px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
             {t("matchingPackage")}
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">

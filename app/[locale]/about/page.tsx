@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { Reveal } from "@/components/motion-primitives"
 import { ProductImage } from "@/components/product-image"
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
@@ -75,7 +75,7 @@ export default async function AboutPage({
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-14 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <Reveal>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+        <h1 className="text-[34px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[44px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {t("title")}
         </h1>
       </Reveal>
@@ -88,7 +88,7 @@ export default async function AboutPage({
 
       <Reveal>
         <section className="grid gap-6 md:grid-cols-12 md:gap-8">
-          <h2 className="text-xl font-bold tracking-tight text-foreground md:col-span-4 sm:text-2xl">
+          <h2 className="text-xl font-[450] tracking-[-0.025em] text-foreground sm:text-2xl md:col-span-4 rtl:font-medium rtl:tracking-normal">
             {t("missionTitle")}
           </h2>
           <p className="text-base leading-relaxed text-muted-foreground sm:text-lg md:col-span-8">
@@ -101,7 +101,7 @@ export default async function AboutPage({
 
       <Reveal>
         <section className="grid gap-6 md:grid-cols-12 md:gap-8">
-          <h2 className="text-xl font-bold tracking-tight text-foreground md:col-span-4 sm:text-2xl">
+          <h2 className="text-xl font-[450] tracking-[-0.025em] text-foreground sm:text-2xl md:col-span-4 rtl:font-medium rtl:tracking-normal">
             {t("standardsTitle")}
           </h2>
           <ul className="flex flex-col gap-4 md:col-span-8">
@@ -125,7 +125,7 @@ export default async function AboutPage({
 
       <Reveal>
         <section className="grid gap-6 md:grid-cols-12 md:gap-8">
-          <h2 className="text-xl font-bold tracking-tight text-foreground md:col-span-4 sm:text-2xl">
+          <h2 className="text-xl font-[450] tracking-[-0.025em] text-foreground sm:text-2xl md:col-span-4 rtl:font-medium rtl:tracking-normal">
             {t("brandsTitle")}
           </h2>
           <div
@@ -135,7 +135,7 @@ export default async function AboutPage({
             {PARTNER_BRANDS.map((brand) => (
               <span
                 key={brand}
-                className="text-base font-bold tracking-tight text-foreground sm:text-lg"
+                className="text-base font-medium tracking-[-0.015em] text-foreground sm:text-lg"
               >
                 {brand}
               </span>
@@ -147,8 +147,8 @@ export default async function AboutPage({
       <Separator />
 
       <Reveal>
-        <div className="flex flex-wrap items-center gap-3">
-          <Button size="xl" render={<Link href="/shop" />}>
+        <ActionGroup>
+          <Button size="xl" fit="adaptive" render={<Link href="/shop" />}>
             {typedLocale === "ur" ? "سولر شاپ دیکھیں" : "Browse Equipment"}
             <ArrowRightIcon
               data-icon="inline-end"
@@ -160,8 +160,9 @@ export default async function AboutPage({
             label={tCommon("bookConsultation")}
             variant="outline"
             size="xl"
+            fit="adaptive"
           />
-        </div>
+        </ActionGroup>
       </Reveal>
     </div>
   )

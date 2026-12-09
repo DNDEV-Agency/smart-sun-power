@@ -97,19 +97,31 @@ function CarouselPrevious({
   className,
   variant = "outline",
   size = "icon-sm",
+  placement = "outside",
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.CarouselPrevious> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size"> & {
+    placement?: "outside" | "inside" | "inline"
+  }) {
   const { orientation } = React.useContext(CarouselLayoutContext)
+
+  const positionClass =
+    placement === "inline"
+      ? "static"
+      : placement === "inside"
+        ? orientation === "horizontal"
+          ? "absolute inset-y-0 start-3 my-auto bg-background/85 backdrop-blur-xs"
+          : "absolute top-3 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90 bg-background/85 backdrop-blur-xs"
+        : orientation === "horizontal"
+          ? "absolute inset-y-0 -start-12 my-auto"
+          : "absolute -top-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90"
 
   return (
     <CarouselPrimitive.CarouselPrevious
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "absolute touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-50",
-        orientation === "horizontal"
-          ? "inset-y-0 -start-12 my-auto"
-          : "-top-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90",
+        "touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-40",
+        positionClass,
         className
       )}
       {...props}
@@ -124,19 +136,31 @@ function CarouselNext({
   className,
   variant = "outline",
   size = "icon-sm",
+  placement = "outside",
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.CarouselNext> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size"> & {
+    placement?: "outside" | "inside" | "inline"
+  }) {
   const { orientation } = React.useContext(CarouselLayoutContext)
+
+  const positionClass =
+    placement === "inline"
+      ? "static"
+      : placement === "inside"
+        ? orientation === "horizontal"
+          ? "absolute inset-y-0 end-3 my-auto bg-background/85 backdrop-blur-xs"
+          : "absolute bottom-3 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90 bg-background/85 backdrop-blur-xs"
+        : orientation === "horizontal"
+          ? "absolute inset-y-0 -end-12 my-auto"
+          : "absolute -bottom-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90"
 
   return (
     <CarouselPrimitive.CarouselNext
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "absolute touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-50",
-        orientation === "horizontal"
-          ? "inset-y-0 -end-12 my-auto"
-          : "-bottom-12 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 rotate-90",
+        "touch-manipulation rounded-full data-disabled:pointer-events-none data-disabled:opacity-40",
+        positionClass,
         className
       )}
       {...props}

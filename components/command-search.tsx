@@ -64,7 +64,7 @@ export function CommandSearch({
     >
       <Command>
         <CommandInput placeholder={tNav("searchPlaceholder")} />
-        <CommandList className="max-h-[60vh]">
+        <CommandList className="max-h-[min(56dvh,22rem)]">
           <CommandEmpty>No matching products, services, or guides.</CommandEmpty>
 
           <CommandGroup heading={tNav("shop")}>

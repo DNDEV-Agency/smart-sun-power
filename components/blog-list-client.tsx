@@ -7,7 +7,7 @@ import * as React from "react"
 
 import { ProductImage } from "@/components/product-image"
 import { ShowMore } from "@/components/show-more"
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
 import { getLocalized } from "@/data/catalog"
 import { BLOG_POSTS } from "@/data/content"
 import { Link } from "@/i18n/navigation"
@@ -49,7 +49,7 @@ export function BlogListClient() {
               }}
               className="group relative flex flex-col gap-4"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+              <div className="ssp-card-surface relative aspect-[16/10] w-full overflow-hidden border border-transparent bg-muted">
                 <ProductImage
                   alt={getLocalized(post.title, locale)}
                   kind="guide"
@@ -72,7 +72,7 @@ export function BlogListClient() {
                   </span>
                 </div>
 
-                <h2 className="text-xl font-bold leading-snug tracking-tight text-foreground">
+                <h2 className="text-xl font-[450] leading-snug tracking-[-0.025em] text-foreground rtl:font-medium rtl:tracking-normal rtl:leading-[1.4]">
                   <Link
                     href={`/blog/${post.slug}`}
                     className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
@@ -85,12 +85,12 @@ export function BlogListClient() {
                   {getLocalized(post.excerpt, locale)}
                 </p>
 
-                <div className="pt-2">
+                <ActionGroup className="relative z-10 pt-2">
                   <Button
                     variant="outline"
                     size="default"
+                    fit="mobileFull"
                     render={<Link href={`/blog/${post.slug}`} />}
-                    className="relative z-10"
                   >
                     {tCommon("readMore")}
                     <ArrowRightIcon
@@ -99,7 +99,7 @@ export function BlogListClient() {
                       aria-hidden="true"
                     />
                   </Button>
-                </div>
+                </ActionGroup>
               </div>
             </motion.article>
           )

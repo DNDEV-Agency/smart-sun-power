@@ -34,11 +34,13 @@ export function CalBookingButton({
   label,
   variant = "default",
   size = "default",
+  fit = "auto",
   className,
 }: {
   label: string
   variant?: VariantProps<typeof buttonVariants>["variant"]
   size?: VariantProps<typeof buttonVariants>["size"]
+  fit?: VariantProps<typeof buttonVariants>["fit"]
   className?: string
 }) {
   const feedback = useFeedback("open")
@@ -52,6 +54,7 @@ export function CalBookingButton({
       type="button"
       variant={variant}
       size={size}
+      fit={fit}
       className={className}
       data-cal-namespace={SITE_CONFIG.calNamespace}
       data-cal-link={SITE_CONFIG.calLink}

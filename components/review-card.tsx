@@ -39,7 +39,7 @@ export function ReviewCard({
   const formattedDate = formatReviewDate(review.date, locale)
 
   return (
-    <article className="flex h-full flex-col justify-between gap-6">
+    <article className="flex h-full min-w-0 flex-col justify-between gap-6">
       <div className="flex flex-col gap-3.5">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <div

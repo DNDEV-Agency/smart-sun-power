@@ -3,15 +3,13 @@
 import { RollingNumber } from "@kitlangton/rolling-number/react"
 import {
   CheckCircle2Icon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   MinusIcon,
   PlusIcon,
   ShieldCheckIcon,
   ShoppingBagIcon,
   TruckIcon,
 } from "lucide-react"
-import { AnimatePresence, motion } from "motion/react"
+import { motion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { ViewTransition } from "react"
@@ -30,7 +28,15 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
+import { ActionGroup, Button } from "@/components/ui/button"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  createCarouselController,
+} from "@/components/ui/carousel"
 import {
   Table,
   TableBody,
@@ -74,7 +80,9 @@ export function ProductDetailClient({
   const { items, addItem, updateQuantity, setDrawerOpen } = useCart()
   const feedback = useFeedback("pop")
 
-  const [selectedImage, setSelectedImage] = React.useState(0)
+  const [galleryPage, setGalleryPage] = React.useState(1)
+  const [relatedController] = React.useState(createCarouselController)
+  const selectedImage = galleryPage - 1
 
   const title = getLocalized(product.name, locale)
   const description = getLocalized(product.description, locale)
@@ -95,22 +103,6 @@ export function ProductDetailClient({
       })),
     [product.images, locale]
   )
-
-  const activeSlide = gallerySlides[selectedImage] ?? gallerySlides[0]
-
-  const prevSlide = () => {
-    feedback("tick")
-    setSelectedImage((idx) =>
-      idx === 0 ? gallerySlides.length - 1 : idx - 1
-    )
-  }
-
-  const nextSlide = () => {
-    feedback("tick")
-    setSelectedImage((idx) =>
-      idx === gallerySlides.length - 1 ? 0 : idx + 1
-    )
-  }
 
   const addPayload = {
     productId: product.id,
@@ -211,54 +203,47 @@ export function ProductDetailClient({
         </Breadcrumb>
 
         <div className="grid gap-8 md:grid-cols-12 md:items-start lg:gap-12">
-          {/* Interactive multi-image gallery */}
-          <div className="flex flex-col gap-3 md:sticky md:top-20 md:col-span-6 lg:col-span-7">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted lg:aspect-square lg:max-h-[540px]">
-              <ViewTransition name={`product-image-${product.slug}`}>
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.div
-                    key={selectedImage}
-                    initial={{ opacity: 0, filter: "blur(2px)" }}
-                    animate={{ opacity: 1, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, filter: "blur(2px)" }}
-                    transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-                    className="size-full"
-                  >
-                    <ProductImage
-                      src={activeSlide.src}
-                      alt={`${title} — ${activeSlide.label}`}
-                      kind={product.category}
-                      toneIndex={activeSlide.toneIndex}
-                      caption={`${selectedImage + 1} / ${gallerySlides.length} · ${activeSlide.label}`}
-                      className="size-full"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </ViewTransition>
-
-              <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 items-center justify-between">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-sm"
+          {/* Interactive multi-image gallery powered by shadcn Carousel */}
+          <div className="flex min-w-0 flex-col gap-3 md:sticky md:top-20 md:col-span-6 lg:col-span-7">
+            <ViewTransition name={`product-image-${product.slug}`}>
+              <Carousel
+                aria-label={`${title} gallery`}
+                page={galleryPage}
+                onPageChange={(next, details) => {
+                  if (details.reason !== "content-resize") {
+                    feedback("tick")
+                  }
+                  setGalleryPage(next)
+                }}
+                loop
+                className="w-full"
+              >
+                <CarouselContent>
+                  {gallerySlides.map((slide, idx) => (
+                    <CarouselItem key={slide.label}>
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted lg:aspect-square lg:max-h-[540px]">
+                        <ProductImage
+                          src={slide.src}
+                          alt={`${title} — ${slide.label}`}
+                          kind={product.category}
+                          toneIndex={slide.toneIndex}
+                          caption={`${idx + 1} / ${gallerySlides.length} · ${slide.label}`}
+                          className="size-full"
+                        />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious
+                  placement="inside"
                   aria-label="Previous product image"
-                  onClick={prevSlide}
-                  className="bg-background/85 backdrop-blur-xs"
-                >
-                  <ChevronLeftIcon className="rtl:rotate-180" aria-hidden="true" />
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-sm"
+                />
+                <CarouselNext
+                  placement="inside"
                   aria-label="Next product image"
-                  onClick={nextSlide}
-                  className="bg-background/85 backdrop-blur-xs"
-                >
-                  <ChevronRightIcon className="rtl:rotate-180" aria-hidden="true" />
-                </Button>
-              </div>
-            </div>
+                />
+              </Carousel>
+            </ViewTransition>
 
             <div className="grid grid-cols-4 gap-2.5">
               {gallerySlides.map((slide, idx) => {
@@ -271,7 +256,7 @@ export function ProductDetailClient({
                     aria-pressed={isSelected}
                     onClick={() => {
                       feedback("tick")
-                      setSelectedImage(idx)
+                      setGalleryPage(idx + 1)
                     }}
                     className={cn(
                       "relative aspect-square w-full overflow-hidden border transition-[opacity,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97]",
@@ -305,22 +290,22 @@ export function ProductDetailClient({
             </div>
           </div>
 
-          <div className="flex flex-col gap-6 md:col-span-6 lg:col-span-5">
+          <div className="flex min-w-0 flex-col gap-6 md:col-span-6 lg:col-span-5">
             <div className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 <span translate="no">{product.brand}</span>
                 <span aria-hidden="true">·</span>
                 <span>{product.capacityLabel}</span>
               </div>
               <ViewTransition name={`product-title-${product.slug}`}>
-                <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+                <h1 className="text-[28px] leading-[1.08] font-[450] tracking-[-0.035em] text-foreground sm:text-[34px] lg:text-[38px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
                   {title}
                 </h1>
               </ViewTransition>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-3xl font-bold tracking-tight tabular-nums text-foreground">
+              <span className="text-2xl font-semibold tracking-[-0.02em] tabular-nums text-foreground sm:text-3xl">
                 {formatPkr(product.pricePkr, locale)}
               </span>
               {product.compareAtPkr && (
@@ -354,7 +339,7 @@ export function ProductDetailClient({
                     <span className="text-xs font-medium text-muted-foreground">
                       {getLocalized(spec.label, locale)}
                     </span>
-                    <span className="text-sm font-semibold text-foreground sm:text-[15px]">
+                    <span className="text-sm font-medium text-foreground sm:text-[15px]">
                       {getLocalized(spec.value, locale)}
                     </span>
                   </div>
@@ -365,7 +350,7 @@ export function ProductDetailClient({
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-semibold text-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     {t("quantity")}
                   </span>
                   {cartQty > 0 && (
@@ -387,7 +372,7 @@ export function ProductDetailClient({
                   >
                     <MinusIcon aria-hidden="true" />
                   </Button>
-                  <span className="min-w-9 text-center text-base font-bold tabular-nums text-foreground">
+                  <span className="min-w-9 text-center text-base font-semibold tabular-nums text-foreground">
                     <RollingNumber value={cartQty} duration={220} />
                   </span>
                   <Button
@@ -403,11 +388,7 @@ export function ProductDetailClient({
               </div>
 
               <div className="flex flex-col gap-2.5">
-                <Button
-                  size="xl"
-                  onClick={handleAddToCart}
-                  className="w-full"
-                >
+                <Button size="xl" fit="full" onClick={handleAddToCart}>
                   <ShoppingBagIcon data-icon="inline-start" aria-hidden="true" />
                   <span className="inline-flex items-baseline gap-1.5 tabular-nums">
                     <span>
@@ -428,19 +409,19 @@ export function ProductDetailClient({
                     </span>
                   </span>
                 </Button>
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <ActionGroup>
                   <Button
                     size="lg"
                     variant="secondary"
+                    fit="adaptive"
                     onClick={handleBuyNow}
-                    className="w-full"
                   >
                     {tCommon("buyNow")}
                   </Button>
                   <Button
                     size="lg"
                     variant="outline"
-                    className="w-full"
+                    fit="adaptive"
                     render={
                       <a
                         href={whatsAppHref}
@@ -452,12 +433,12 @@ export function ProductDetailClient({
                     <WhatsAppIcon data-icon="inline-start" />
                     {tCommon("orderViaWhatsApp")}
                   </Button>
-                </div>
+                </ActionGroup>
                 <CalBookingButton
                   label={tCommon("bookConsultation")}
                   variant="outline"
                   size="lg"
-                  className="w-full"
+                  fit="full"
                 />
               </div>
             </div>
@@ -469,7 +450,7 @@ export function ProductDetailClient({
                   aria-hidden="true"
                 />
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-semibold text-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     {t("warranty")}
                   </span>
                   <span className="text-sm text-muted-foreground">
@@ -483,7 +464,7 @@ export function ProductDetailClient({
                   aria-hidden="true"
                 />
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-semibold text-foreground">
+                  <span className="text-sm font-medium text-foreground">
                     {t("delivery")}
                   </span>
                   <span className="text-sm leading-relaxed text-muted-foreground">
@@ -551,14 +532,41 @@ export function ProductDetailClient({
 
       {related.length > 0 && (
         <section className="flex flex-col gap-6 pt-4">
-          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            {t("relatedTitle")}
-          </h2>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
-            {related.map((item) => (
-              <ProductCard key={item.id} product={item} />
-            ))}
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-[450] tracking-[-0.03em] text-foreground sm:text-[28px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
+              {t("relatedTitle")}
+            </h2>
+            <div className="flex items-center gap-1.5 lg:hidden">
+              <CarouselPrevious
+                controller={relatedController}
+                placement="inline"
+                aria-label="Previous related product"
+              />
+              <CarouselNext
+                controller={relatedController}
+                placement="inline"
+                aria-label="Next related product"
+              />
+            </div>
           </div>
+          <Carousel
+            aria-label={t("relatedTitle")}
+            controller={relatedController}
+            align="start"
+            slidesPerPage={1}
+            className="w-full"
+          >
+            <CarouselContent>
+              {related.map((item) => (
+                <CarouselItem
+                  key={item.id}
+                  className="basis-[72%] sm:basis-1/2 md:basis-1/3 lg:basis-1/4"
+                >
+                  <ProductCard product={item} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
         </section>
       )}
     </div>

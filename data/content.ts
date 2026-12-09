@@ -228,7 +228,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-11-15",
     readTimeMin: 6,
-    author: "Engr. Salman Tariq · Smart Sun Power",
+    author: "Engr. Salman Tariq · Lead Solar Engineer",
     image: "/images/hero-residential-solar.jpg",
     sections: [
       {
@@ -284,7 +284,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-10-28",
     readTimeMin: 5,
-    author: "Smart Sun Power Engineering Team",
+    author: "Engineering Team",
     image: "/images/scene-solar-engineer.jpg",
     sections: [
       {
@@ -328,7 +328,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-10-05",
     readTimeMin: 5,
-    author: "Engr. Hamza Gillani · Smart Sun Power",
+    author: "Engr. Hamza Gillani · PV Systems Engineer",
     image: "/images/prod-pkg-10kw-hybrid-lithium.png",
     sections: [
       {
@@ -370,7 +370,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-09-12",
     readTimeMin: 4,
-    author: "Smart Sun Power Engineering Team",
+    author: "Engineering Team",
     image: "/images/scene-rooftop-install.jpg",
     sections: [
       {
@@ -400,7 +400,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-11-22",
     readTimeMin: 5,
-    author: "Engr. Salman Tariq · Smart Sun Power",
+    author: "Engr. Salman Tariq · Lead Solar Engineer",
     image: "/images/prod-battery-pylontech.png",
     sections: [
       {
@@ -430,7 +430,7 @@ export const BLOG_POSTS: BlogArticle[] = [
     },
     publishedAt: "2026-12-02",
     readTimeMin: 4,
-    author: "Smart Sun Power Engineering Team",
+    author: "Engineering Team",
     image: "/images/scene-rooftop-modern.jpg",
     sections: [
       {
