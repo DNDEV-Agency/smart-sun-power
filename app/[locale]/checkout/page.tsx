@@ -19,6 +19,7 @@ export async function generateMetadata({
         : "Complete your SmartSunPower solar order with COD, Bank Transfer, JazzCash, EasyPaisa, or WhatsApp confirmation.",
     path: "/checkout",
     locale: typedLocale,
+    noIndex: true,
   })
 }
 

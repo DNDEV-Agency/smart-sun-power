@@ -2,9 +2,18 @@ import { setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 import { ProductDetailClient } from "@/components/product-detail-client"
-import { getLocalized, getProductBySlug, PRODUCTS } from "@/data/catalog"
+import {
+  getCategoryBySlug,
+  getLocalized,
+  getProductBySlug,
+  PRODUCTS,
+} from "@/data/catalog"
 import type { AppLocale } from "@/i18n/routing"
-import { buildPageMetadata, buildProductJsonLd } from "@/lib/seo"
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildProductJsonLd,
+} from "@/lib/seo"
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }))
@@ -48,13 +57,37 @@ export default async function ProductPage({
     (p) => p.id !== product.id && (p.category === product.category || p.featured)
   ).slice(0, 4)
 
+  const category = getCategoryBySlug(product.category)
   const jsonLd = buildProductJsonLd(product, typedLocale)
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(
+    [
+      { name: typedLocale === "ur" ? "ہوم" : "Home", path: "/" },
+      { name: typedLocale === "ur" ? "شاپ" : "Shop", path: "/shop" },
+      ...(category
+        ? [
+            {
+              name: getLocalized(category.name, typedLocale),
+              path: `/shop/${category.slug}`,
+            },
+          ]
+        : []),
+      {
+        name: getLocalized(product.name, typedLocale),
+        path: `/products/${product.slug}`,
+      },
+    ],
+    typedLocale
+  )
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ProductDetailClient product={product} related={related} />
     </>

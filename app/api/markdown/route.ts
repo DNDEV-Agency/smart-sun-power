@@ -6,6 +6,10 @@ import {
   PRODUCTS,
 } from "@/data/catalog"
 import { BLOG_POSTS, getBlogBySlug, REVIEWS } from "@/data/content"
+import {
+  getSeedProductReviews,
+  getSeedProductStats,
+} from "@/data/product-reviews"
 import { getServiceBySlug, SERVICES } from "@/data/services"
 import { formatPkr, SITE_CONFIG } from "@/lib/site-config"
 
@@ -20,6 +24,8 @@ export function GET(request: NextRequest) {
   if (productMatch) {
     const product = getProductBySlug(productMatch[1])
     if (product) {
+      const stats = getSeedProductStats(product.id)
+      const productReviews = getSeedProductReviews(product.id)
       const md = [
         `# ${product.name.en}`,
         `Urdu: ${product.name.ur}`,
@@ -29,7 +35,11 @@ export function GET(request: NextRequest) {
         `- Capacity: ${product.capacityLabel}`,
         `- Warranty: ${product.warranty.en}`,
         `- Availability: ${product.inStock ? "In Stock" : "Out of Stock"}`,
-        `- Rating: ${product.rating}/5 (${product.reviewCount} reviews)`,
+        `- Rating: ${
+          stats.count > 0
+            ? `${stats.average}/5 (${stats.count} verified reviews)`
+            : "No reviews yet"
+        }`,
         "",
         `## Overview`,
         product.description.en,
@@ -39,9 +49,20 @@ export function GET(request: NextRequest) {
         "",
         `## Specifications`,
         ...product.specs.map((s) => `- **${s.label.en}**: ${s.value.en}`),
+        ...(productReviews.length > 0
+          ? [
+              "",
+              `## Verified Customer Reviews`,
+              ...productReviews.map(
+                (r) =>
+                  `- **${r.rating}/5 — ${r.title.en}** (${r.authorName}, ${r.city.en}, ${r.date}): ${r.comment.en}`
+              ),
+            ]
+          : []),
         "",
         `## Order or Consult`,
         `- Web Shop URL: ${SITE_CONFIG.url}/products/${product.slug}`,
+        `- Payment Methods: COD, Bank Transfer (IBFT), JazzCash, EasyPaisa`,
         `- Sales WhatsApp: ${SITE_CONFIG.phoneSales}`,
       ].join("\n")
 

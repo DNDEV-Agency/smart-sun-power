@@ -1,12 +1,21 @@
 "use client"
 
-import { SearchIcon, SlidersHorizontalIcon, XIcon } from "lucide-react"
+import {
+  HeartIcon,
+  SearchIcon,
+  SlidersHorizontalIcon,
+  StarIcon,
+  XIcon,
+} from "lucide-react"
 import { motion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
+import { useAuth } from "@/components/auth-provider"
 import { ProductCard } from "@/components/product-card"
+import { useProductReviews } from "@/components/reviews-provider"
 import { ShowMore } from "@/components/show-more"
+import { StarRating } from "@/components/star-rating"
 import { Button } from "@/components/ui/button"
 import {
   Carousel,
@@ -21,12 +30,19 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty"
-import { Field, FieldLabel } from "@/components/ui/field"
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/components/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import {
   Select,
   SelectContent,
@@ -35,6 +51,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Separator } from "@/components/ui/separator"
 import {
   Sheet,
   SheetContent,
@@ -44,6 +61,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { Slider } from "@/components/ui/slider"
+import { Switch } from "@/components/ui/switch"
 import {
   CATEGORIES,
   getLocalized,
@@ -69,9 +87,14 @@ export function ShopCatalog({
   const isRtl = isRtlLocale(locale)
   const router = useRouter()
   const feedback = useFeedback("tick")
+  const { getProductStats } = useProductReviews()
+  const { isWishlisted, wishlist } = useAuth()
 
   const [query, setQuery] = React.useState("")
   const [brand, setBrand] = React.useState("all")
+  const [minRating, setMinRating] = React.useState("0")
+  const [inStockOnly, setInStockOnly] = React.useState(false)
+  const [savedOnly, setSavedOnly] = React.useState(false)
   const [sort, setSort] = React.useState("featured")
   const [maxPrice, setMaxPrice] = React.useState<number[]>([MAX_CATALOG_PRICE])
   const [filtersOpen, setFiltersOpen] = React.useState(false)
@@ -100,9 +123,19 @@ export function ShopCatalog({
   const sortOptions = React.useMemo(
     () => [
       { value: "featured", label: t("sortFeatured") },
+      { value: "rating", label: t("sortRating") },
+      { value: "most-reviewed", label: t("sortMostReviewed") },
       { value: "price-asc", label: t("sortPriceAsc") },
       { value: "price-desc", label: t("sortPriceDesc") },
-      { value: "rating", label: t("sortRating") },
+    ],
+    [t]
+  )
+
+  const ratingFilterOptions = React.useMemo(
+    () => [
+      { value: "0", label: t("allRatings"), stars: 0 },
+      { value: "4", label: t("ratingAndUp", { rating: "4" }), stars: 4 },
+      { value: "3", label: t("ratingAndUp", { rating: "3" }), stars: 3 },
     ],
     [t]
   )
@@ -110,6 +143,7 @@ export function ShopCatalog({
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase()
     const priceCeiling = maxPrice[0] ?? MAX_CATALOG_PRICE
+    const ratingFloor = Number(minRating) || 0
 
     const list = PRODUCTS.filter((p) => {
       if (initialCategory && p.category !== initialCategory) {
@@ -120,6 +154,18 @@ export function ShopCatalog({
       }
       if (p.pricePkr > priceCeiling) {
         return false
+      }
+      if (inStockOnly && !p.inStock) {
+        return false
+      }
+      if (savedOnly && !isWishlisted(p.id)) {
+        return false
+      }
+      if (ratingFloor > 0) {
+        const stats = getProductStats(p.id)
+        if (stats.count === 0 || stats.average < ratingFloor) {
+          return false
+        }
       }
       if (q) {
         const hay =
@@ -138,12 +184,36 @@ export function ShopCatalog({
       return [...list].sort((a, b) => b.pricePkr - a.pricePkr)
     }
     if (sort === "rating") {
-      return [...list].sort((a, b) => b.rating - a.rating)
+      return [...list].sort((a, b) => {
+        const sa = getProductStats(a.id)
+        const sb = getProductStats(b.id)
+        if (sb.average !== sa.average) return sb.average - sa.average
+        return sb.count - sa.count
+      })
+    }
+    if (sort === "most-reviewed") {
+      return [...list].sort((a, b) => {
+        const sa = getProductStats(a.id)
+        const sb = getProductStats(b.id)
+        if (sb.count !== sa.count) return sb.count - sa.count
+        return sb.average - sa.average
+      })
     }
     return [...list].sort(
       (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
     )
-  }, [initialCategory, brand, query, maxPrice, sort])
+  }, [
+    initialCategory,
+    brand,
+    query,
+    maxPrice,
+    minRating,
+    inStockOnly,
+    savedOnly,
+    sort,
+    getProductStats,
+    isWishlisted,
+  ])
 
   const shownCount = Math.min(visibleCount, filtered.length)
   const visibleProducts = React.useMemo(
@@ -165,6 +235,9 @@ export function ShopCatalog({
     feedback("toggle")
     setQuery("")
     setBrand("all")
+    setMinRating("0")
+    setInStockOnly(false)
+    setSavedOnly(false)
     setSort("featured")
     setMaxPrice([MAX_CATALOG_PRICE])
     resetPagination()
@@ -175,7 +248,11 @@ export function ShopCatalog({
 
   const activeFilterCount =
     (brand !== "all" ? 1 : 0) +
+    (minRating !== "0" ? 1 : 0) +
+    (inStockOnly ? 1 : 0) +
+    (savedOnly ? 1 : 0) +
     ((maxPrice[0] ?? MAX_CATALOG_PRICE) < MAX_CATALOG_PRICE ? 1 : 0)
+
   const hasFilters =
     Boolean(query) || activeFilterCount > 0 || Boolean(initialCategory)
 
@@ -256,6 +333,33 @@ export function ShopCatalog({
             </SelectContent>
           </Select>
 
+          <Select
+            items={ratingFilterOptions}
+            value={minRating}
+            onValueChange={(val) => {
+              feedback("tick")
+              setMinRating(val ?? "0")
+              resetPagination()
+            }}
+            placeholder={t("allRatings")}
+          >
+            <SelectTrigger
+              aria-label={t("ratingLabel")}
+              className="w-full sm:w-fit"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="start">
+              <SelectGroup>
+                {ratingFilterOptions.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+
           <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
             <SheetTrigger
               render={
@@ -263,7 +367,7 @@ export function ShopCatalog({
                   type="button"
                   variant="outline"
                   size="default"
-                  className="w-full sm:w-auto"
+                  className="col-span-2 w-full sm:col-span-1 sm:w-auto"
                 />
               }
             >
@@ -280,61 +384,150 @@ export function ShopCatalog({
               <SheetHeader>
                 <SheetTitle>{locale === "ur" ? "فلٹرز" : "Filters"}</SheetTitle>
               </SheetHeader>
-              <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-6">
-                <Field>
-                  <FieldLabel>{t("brandLabel")}</FieldLabel>
-                  <Select
-                    items={brands}
-                    value={brand}
-                    onValueChange={(val) => {
-                      feedback("tick")
-                      setBrand(val ?? "all")
-                      resetPagination()
-                    }}
-                    placeholder={t("allBrands")}
-                  >
-                    <SelectTrigger
-                      aria-label={t("brandLabel")}
-                      className="w-full"
+              <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-6 py-2">
+                <FieldGroup>
+                  <Field>
+                    <FieldLabel>{t("brandLabel")}</FieldLabel>
+                    <Select
+                      items={brands}
+                      value={brand}
+                      onValueChange={(val) => {
+                        feedback("tick")
+                        setBrand(val ?? "all")
+                        resetPagination()
+                      }}
+                      placeholder={t("allBrands")}
                     >
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {brands.map((item) => (
-                          <SelectItem key={item.value} value={item.value}>
-                            {item.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                </Field>
+                      <SelectTrigger
+                        aria-label={t("brandLabel")}
+                        className="w-full"
+                      >
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectGroup>
+                          {brands.map((item) => (
+                            <SelectItem key={item.value} value={item.value}>
+                              {item.label}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
+                  </Field>
 
-                <Field>
-                  <div className="flex items-center justify-between gap-2">
-                    <FieldLabel>{t("maxPrice")}</FieldLabel>
-                    <span className="text-sm font-medium tabular-nums text-foreground">
-                      {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
-                    </span>
+                  <FieldSet>
+                    <FieldLegend variant="label">{t("ratingLabel")}</FieldLegend>
+                    <RadioGroup
+                      value={minRating}
+                      onValueChange={(val) => {
+                        feedback("tick")
+                        setMinRating(val ?? "0")
+                        resetPagination()
+                      }}
+                      className="flex flex-col gap-2"
+                    >
+                      {ratingFilterOptions.map((opt) => (
+                        <FieldLabel
+                          key={opt.value}
+                          htmlFor={`shop-rating-${opt.value}`}
+                        >
+                          <Field orientation="horizontal" className="items-center">
+                            <div className="flex flex-1 items-center gap-2.5">
+                              {opt.stars > 0 ? (
+                                <StarRating value={opt.stars} size="sm" />
+                              ) : (
+                                <StarIcon
+                                  className="size-4 text-muted-foreground"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span className="text-sm font-medium text-foreground">
+                                {opt.label}
+                              </span>
+                            </div>
+                            <RadioGroupItem
+                              id={`shop-rating-${opt.value}`}
+                              value={opt.value}
+                            />
+                          </Field>
+                        </FieldLabel>
+                      ))}
+                    </RadioGroup>
+                  </FieldSet>
+
+                  <Field>
+                    <div className="flex items-center justify-between gap-2">
+                      <FieldLabel>{t("maxPrice")}</FieldLabel>
+                      <span className="text-sm font-medium tabular-nums text-foreground">
+                        {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
+                      </span>
+                    </div>
+                    <Slider
+                      aria-label={t("maxPrice")}
+                      min={25000}
+                      max={MAX_CATALOG_PRICE}
+                      step={25000}
+                      value={maxPrice}
+                      onValueChange={(val) => {
+                        setMaxPrice(Array.isArray(val) ? val : [val])
+                        resetPagination()
+                      }}
+                      className="py-2"
+                    />
+                  </Field>
+
+                  <Separator />
+
+                  <div className="flex items-center justify-between gap-3">
+                    <FieldLabel
+                      htmlFor="filter-instock"
+                      className="cursor-pointer font-normal"
+                    >
+                      {t("inStockOnly")}
+                    </FieldLabel>
+                    <Switch
+                      id="filter-instock"
+                      checked={inStockOnly}
+                      onCheckedChange={(checked) => {
+                        feedback("toggle")
+                        setInStockOnly(Boolean(checked))
+                        resetPagination()
+                      }}
+                    />
                   </div>
-                  <Slider
-                    aria-label={t("maxPrice")}
-                    min={25000}
-                    max={MAX_CATALOG_PRICE}
-                    step={25000}
-                    value={maxPrice}
-                    onValueChange={(val) => {
-                      setMaxPrice(Array.isArray(val) ? val : [val])
-                      resetPagination()
-                    }}
-                    className="py-2"
-                  />
-                </Field>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <FieldLabel
+                      htmlFor="filter-saved"
+                      className="cursor-pointer font-normal"
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <HeartIcon className="size-4" aria-hidden="true" />
+                        <span>{t("savedOnly")}</span>
+                        {wishlist.length > 0 && (
+                          <span className="text-xs tabular-nums text-muted-foreground">
+                            ({wishlist.length})
+                          </span>
+                        )}
+                      </span>
+                    </FieldLabel>
+                    <Switch
+                      id="filter-saved"
+                      checked={savedOnly}
+                      onCheckedChange={(checked) => {
+                        feedback("toggle")
+                        setSavedOnly(Boolean(checked))
+                        resetPagination()
+                      }}
+                    />
+                  </div>
+                </FieldGroup>
               </div>
               <SheetFooter>
                 <Button
                   type="button"
+                  size="lg"
                   onClick={() => setFiltersOpen(false)}
                   className="w-full"
                 >
@@ -344,6 +537,7 @@ export function ShopCatalog({
                   <Button
                     type="button"
                     variant="outline"
+                    size="lg"
                     onClick={resetFilters}
                     className="w-full"
                   >
@@ -354,24 +548,99 @@ export function ShopCatalog({
             </SheetContent>
           </Sheet>
 
-          {hasFilters && (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={resetFilters}
-              className="col-span-2 sm:col-span-1"
-            >
-              <XIcon data-icon="inline-start" aria-hidden="true" />
-              {tCommon("clearFilters")}
-            </Button>
-          )}
-
           <span className="col-span-2 text-xs tabular-nums text-muted-foreground sm:ms-auto sm:text-sm">
             {t("resultsCount", { count: filtered.length })}
           </span>
         </div>
       </div>
+
+      {hasFilters && (
+        <div className="flex flex-wrap items-center gap-2">
+          {minRating !== "0" && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                feedback("toggle")
+                setMinRating("0")
+                resetPagination()
+              }}
+            >
+              {t("ratingAndUp", { rating: minRating })}
+              <XIcon data-icon="inline-end" aria-hidden="true" />
+            </Button>
+          )}
+          {brand !== "all" && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                feedback("toggle")
+                setBrand("all")
+                resetPagination()
+              }}
+            >
+              {brand}
+              <XIcon data-icon="inline-end" aria-hidden="true" />
+            </Button>
+          )}
+          {(maxPrice[0] ?? MAX_CATALOG_PRICE) < MAX_CATALOG_PRICE && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                feedback("toggle")
+                setMaxPrice([MAX_CATALOG_PRICE])
+                resetPagination()
+              }}
+            >
+              ≤ {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
+              <XIcon data-icon="inline-end" aria-hidden="true" />
+            </Button>
+          )}
+          {inStockOnly && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                feedback("toggle")
+                setInStockOnly(false)
+                resetPagination()
+              }}
+            >
+              {t("inStockOnly")}
+              <XIcon data-icon="inline-end" aria-hidden="true" />
+            </Button>
+          )}
+          {savedOnly && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                feedback("toggle")
+                setSavedOnly(false)
+                resetPagination()
+              }}
+            >
+              {t("savedOnly")}
+              <XIcon data-icon="inline-end" aria-hidden="true" />
+            </Button>
+          )}
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={resetFilters}
+          >
+            {tCommon("clearFilters")}
+          </Button>
+        </div>
+      )}
 
       {visibleProducts.length === 0 ? (
         <Empty>

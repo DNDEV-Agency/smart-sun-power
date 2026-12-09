@@ -174,6 +174,18 @@ export function SiteFooter() {
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-foreground/75">
               <Link
+                href="/track-order"
+                className="transition-colors hover:text-foreground"
+              >
+                {tNav("trackOrder")}
+              </Link>
+              <Link
+                href="/account"
+                className="transition-colors hover:text-foreground"
+              >
+                {tNav("account")}
+              </Link>
+              <Link
                 href="/about"
                 className="transition-colors hover:text-foreground"
               >

@@ -9,7 +9,7 @@ import {
   type ProductCategorySlug,
 } from "@/data/catalog"
 import type { AppLocale } from "@/i18n/routing"
-import { buildPageMetadata } from "@/lib/seo"
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo"
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ category: c.slug }))
@@ -47,10 +47,25 @@ export default async function CategoryShopPage({
     notFound()
   }
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(
+    [
+      { name: typedLocale === "ur" ? "ہوم" : "Home", path: "/" },
+      { name: typedLocale === "ur" ? "شاپ" : "Shop", path: "/shop" },
+      { name: getLocalized(cat.name, typedLocale), path: `/shop/${cat.slug}` },
+    ],
+    typedLocale
+  )
+
   return (
-    <div className="mx-auto flex max-w-7xl flex-col px-4 pb-16 sm:px-6 lg:px-8">
-      <h1 className="sr-only">{getLocalized(cat.name, typedLocale)}</h1>
-      <ShopCatalog initialCategory={cat.slug as ProductCategorySlug} />
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <div className="mx-auto flex max-w-7xl flex-col px-4 pb-16 sm:px-6 lg:px-8">
+        <h1 className="sr-only">{getLocalized(cat.name, typedLocale)}</h1>
+        <ShopCatalog initialCategory={cat.slug as ProductCategorySlug} />
+      </div>
+    </>
   )
 }

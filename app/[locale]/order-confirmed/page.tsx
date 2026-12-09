@@ -17,6 +17,7 @@ export async function generateMetadata({
     description: "SmartSunPower order confirmation and receipt.",
     path: "/order-confirmed",
     locale: typedLocale,
+    noIndex: true,
   })
 }
 

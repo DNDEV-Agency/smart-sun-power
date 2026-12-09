@@ -1,5 +1,9 @@
 import { CATEGORIES, PRODUCTS } from "@/data/catalog"
 import { BLOG_POSTS, REVIEWS } from "@/data/content"
+import {
+  getSeedProductReviews,
+  getSeedProductStats,
+} from "@/data/product-reviews"
 import { SERVICES } from "@/data/services"
 import { formatPkr, SITE_CONFIG } from "@/lib/site-config"
 
@@ -26,14 +30,31 @@ export function GET() {
     parts.push("", `### ${cat.name.en} (${SITE_CONFIG.url}/shop/${cat.slug})`)
     const items = PRODUCTS.filter((p) => p.category === cat.slug)
     for (const p of items) {
+      const stats = getSeedProductStats(p.id)
+      const productReviews = getSeedProductReviews(p.id)
+      const ratingText =
+        stats.count > 0
+          ? `${stats.average}/5 (${stats.count} verified reviews)`
+          : "New arrival (no reviews yet)"
       parts.push(
         `#### ${p.name.en} (${p.name.ur})`,
         `- URL: ${SITE_CONFIG.url}/products/${p.slug}`,
         `- Price: ${formatPkr(p.pricePkr)}${p.compareAtPkr ? ` (was ${formatPkr(p.compareAtPkr)})` : ""}`,
-        `- Brand: ${p.brand} | Capacity: ${p.capacityLabel} | Rating: ${p.rating}/5 (${p.reviewCount} reviews) | Stock: ${p.inStock ? "In Stock" : "Out of Stock"}`,
+        `- Brand: ${p.brand} | Capacity: ${p.capacityLabel} | Rating: ${ratingText} | Stock: ${p.inStock ? "In Stock" : "Out of Stock"}`,
         `- Warranty: ${p.warranty.en}`,
         `- Description: ${p.description.en}`,
-        ...p.specs.map((s) => `  - ${s.label.en}: ${s.value.en}`)
+        ...p.specs.map((s) => `  - ${s.label.en}: ${s.value.en}`),
+        ...(productReviews.length > 0
+          ? [
+              `- Top Buyer Reviews:`,
+              ...productReviews
+                .slice(0, 2)
+                .map(
+                  (r) =>
+                    `  - ${r.rating}/5 by ${r.authorName} (${r.city.en}): "${r.title.en}" — ${r.comment.en}`
+                ),
+            ]
+          : [])
       )
     }
   }

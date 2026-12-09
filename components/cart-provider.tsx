@@ -14,9 +14,16 @@ export interface CartItem {
   quantity: number
 }
 
+export type OrderStatus = "placed" | "confirmed" | "dispatched" | "delivered"
+
 export interface SavedOrder {
   id: string
   createdAt: string
+  status?: OrderStatus
+  estimatedDelivery?: string
+  trackingCarrier?: string
+  warrantyActive?: boolean
+  isDemo?: boolean
   items: CartItem[]
   subtotalPkr: number
   discountPkr: number
@@ -35,9 +42,98 @@ export interface SavedOrder {
   paymentMethod: "cod" | "bank" | "jazzcash" | "easypaisa" | "whatsapp"
 }
 
+export const DEMO_ORDERS: SavedOrder[] = [
+  {
+    id: "SSP-2026-4819",
+    createdAt: "2026-07-02T09:15:00.000Z",
+    status: "delivered",
+    estimatedDelivery: "Delivered · Jul 05, 2026",
+    trackingCarrier: "Smart Sun Power Fleet · Islamabad",
+    warrantyActive: true,
+    isDemo: true,
+    items: [
+      {
+        productId: "pkg-5kw-hybrid",
+        slug: "5kw-hybrid-home-solar-package",
+        nameEn: "5kW Hybrid Home Solar Package",
+        nameUr: "5 کلو واٹ ہائبرڈ ہوم سولر پیکج",
+        category: "packages",
+        pricePkr: 895000,
+        image: "/images/prod-pkg-5kw-hybrid.png",
+        quantity: 1,
+      },
+    ],
+    subtotalPkr: 895000,
+    discountPkr: 0,
+    shippingPkr: 0,
+    totalPkr: 895000,
+    customer: {
+      fullName: "Ali Raza",
+      phone: "+92 300 5551234",
+      email: "ali.raza@example.pk",
+      city: "Islamabad",
+      province: "Islamabad Capital Territory",
+      address: "House 14, Street 9, Sector F-10/3",
+      notes: "Roof installation completed with dual copper earthing.",
+    },
+    paymentMethod: "bank",
+  },
+  {
+    id: "SSP-2026-3902",
+    createdAt: "2026-07-26T14:30:00.000Z",
+    status: "dispatched",
+    estimatedDelivery: "Expected in 1–2 business days",
+    trackingCarrier: "Insured Solar Cargo · TCS Overland",
+    warrantyActive: false,
+    isDemo: true,
+    items: [
+      {
+        productId: "bat-pylontech-us5000",
+        slug: "pylontech-us5000-48v-lithium",
+        nameEn: "Pylontech US5000 48V 4.8kWh Lithium Battery",
+        nameUr: "پائلون ٹیک US5000 48V 4.8kWh لیتھیم بیٹری",
+        category: "batteries",
+        pricePkr: 245000,
+        image: "/images/prod-battery-pylontech.png",
+        quantity: 1,
+      },
+      {
+        productId: "acc-protection-db",
+        slug: "smart-ac-dc-solar-protection-db",
+        nameEn: "Smart AC/DC Solar Protection DB Box",
+        nameUr: "اسمارٹ اے سی / ڈی سی سولر پروٹیکشن ڈی بی باکس",
+        category: "accessories",
+        pricePkr: 34500,
+        image: "/images/prod-protection-db.png",
+        quantity: 1,
+      },
+    ],
+    subtotalPkr: 279500,
+    discountPkr: 13975,
+    shippingPkr: 0,
+    totalPkr: 265525,
+    promoCode: "SOLAR5",
+    customer: {
+      fullName: "Ali Raza",
+      phone: "+92 300 5551234",
+      email: "ali.raza@example.pk",
+      city: "Islamabad",
+      province: "Islamabad Capital Territory",
+      address: "House 14, Street 9, Sector F-10/3",
+    },
+    paymentMethod: "jazzcash",
+  },
+]
+
+function normalizePhoneDigits(phone?: string) {
+  if (!phone) return ""
+  return phone.replace(/\D/g, "").slice(-10)
+}
+
 interface CartContextValue {
   items: CartItem[]
   orders: SavedOrder[]
+  allTrackableOrders: SavedOrder[]
   isDrawerOpen: boolean
   setDrawerOpen: (open: boolean) => void
   itemCount: number
@@ -48,6 +144,8 @@ interface CartContextValue {
   clearCart: () => void
   saveOrder: (order: SavedOrder) => void
   getOrder: (id: string) => SavedOrder | undefined
+  findOrder: (id: string, phone?: string) => SavedOrder | undefined
+  hasPurchasedProduct: (productId: string, phone?: string) => boolean
 }
 
 const CART_STORAGE_KEY = "smart-sun-power:cart:v1"
@@ -148,6 +246,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   )
   const [isDrawerOpen, setDrawerOpen] = React.useState(false)
 
+  const allTrackableOrders = React.useMemo(() => {
+    const seen = new Set(orders.map((o) => o.id))
+    return [...orders, ...DEMO_ORDERS.filter((o) => !seen.has(o.id))]
+  }, [orders])
+
   const addItem = React.useCallback(
     (incoming: Omit<CartItem, "quantity">, quantity = 1) => {
       const prev = getCartSnapshot()
@@ -195,13 +298,54 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const saveOrder = React.useCallback((order: SavedOrder) => {
+    const enriched: SavedOrder = {
+      status: "confirmed",
+      estimatedDelivery: "2–4 business days (insured cargo)",
+      trackingCarrier: "Smart Sun Power Dispatch",
+      warrantyActive: true,
+      ...order,
+    }
     const prev = getOrdersSnapshot()
-    writeOrders([order, ...prev.slice(0, 19)])
+    writeOrders([enriched, ...prev.slice(0, 19)])
   }, [])
 
   const getOrder = React.useCallback(
-    (id: string) => orders.find((o) => o.id === id),
-    [orders]
+    (id: string) => {
+      const target = id.trim().toUpperCase()
+      return allTrackableOrders.find((o) => o.id.toUpperCase() === target)
+    },
+    [allTrackableOrders]
+  )
+
+  const findOrder = React.useCallback(
+    (id: string, phone?: string) => {
+      const target = id.trim().toUpperCase()
+      if (!target) return undefined
+      const match = allTrackableOrders.find(
+        (o) => o.id.toUpperCase() === target
+      )
+      if (!match) return undefined
+      const cleanPhone = normalizePhoneDigits(phone)
+      if (!cleanPhone) return match
+      const orderPhone = normalizePhoneDigits(match.customer.phone)
+      return orderPhone === cleanPhone ? match : undefined
+    },
+    [allTrackableOrders]
+  )
+
+  const hasPurchasedProduct = React.useCallback(
+    (productId: string, phone?: string) => {
+      const cleanPhone = normalizePhoneDigits(phone)
+      return allTrackableOrders.some((order) => {
+        const matchesProduct = order.items.some(
+          (item) => item.productId === productId
+        )
+        if (!matchesProduct) return false
+        if (!cleanPhone) return !order.isDemo
+        return normalizePhoneDigits(order.customer.phone) === cleanPhone
+      })
+    },
+    [allTrackableOrders]
   )
 
   const itemCount = React.useMemo(
@@ -218,6 +362,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     () => ({
       items,
       orders,
+      allTrackableOrders,
       isDrawerOpen,
       setDrawerOpen,
       itemCount,
@@ -228,10 +373,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       clearCart,
       saveOrder,
       getOrder,
+      findOrder,
+      hasPurchasedProduct,
     }),
     [
       items,
       orders,
+      allTrackableOrders,
       isDrawerOpen,
       itemCount,
       subtotalPkr,
@@ -241,6 +389,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       clearCart,
       saveOrder,
       getOrder,
+      findOrder,
+      hasPurchasedProduct,
     ]
   )
 

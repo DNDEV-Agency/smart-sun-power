@@ -6,9 +6,11 @@ import {
   ArrowRightIcon,
   BanknoteIcon,
   LandmarkIcon,
+  MapPinIcon,
   ShoppingBagIcon,
   SmartphoneIcon,
   TagIcon,
+  UserCheckIcon,
   WalletIcon,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
@@ -16,10 +18,14 @@ import * as React from "react"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 
+import { useAuth } from "@/components/auth-provider"
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { useCart, type SavedOrder } from "@/components/cart-provider"
 import { ProductImage } from "@/components/product-image"
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import {
   Empty,
   EmptyContent,
@@ -137,10 +143,28 @@ export function CheckoutClient() {
   const router = useRouter()
   const feedback = useFeedback("pop")
   const { items, subtotalPkr, saveOrder, clearCart } = useCart()
+  const {
+    user,
+    isAuthenticated,
+    addresses,
+    paymentMethods,
+    openAuthModal,
+    addAddress,
+  } = useAuth()
 
   const [promoInput, setPromoInput] = React.useState("")
   const [appliedPromo, setAppliedPromo] = React.useState<string | null>(null)
   const [submitting, setSubmitting] = React.useState(false)
+  const [selectedAddressId, setSelectedAddressId] = React.useState<
+    string | null
+  >(null)
+  const [saveAddressChecked, setSaveAddressChecked] = React.useState(true)
+  const hasHydratedUserRef = React.useRef(false)
+  const defaultSavedAddress =
+    addresses.find((a) => a.isDefault) ?? addresses[0] ?? null
+  const activeAddressId =
+    selectedAddressId ??
+    (isAuthenticated && defaultSavedAddress ? defaultSavedAddress.id : "new")
 
   const checkoutSchema = React.useMemo(
     () => createCheckoutSchema(locale),
@@ -167,6 +191,57 @@ export function CheckoutClient() {
   const shippingPkr = subtotalPkr >= 200000 || subtotalPkr === 0 ? 0 : 2500
   const totalPkr = Math.max(0, subtotalPkr - discountPkr + shippingPkr)
   const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
+
+  const applyAddress = (addrId: string) => {
+    setSelectedAddressId(addrId)
+    const chosen = addresses.find((a) => a.id === addrId)
+    if (!chosen) return
+    form.setValue("fullName", chosen.fullName, { shouldValidate: true })
+    form.setValue("phone", chosen.phone, { shouldValidate: true })
+    form.setValue("province", chosen.province, { shouldValidate: true })
+    form.setValue("city", chosen.city, { shouldValidate: true })
+    form.setValue("address", chosen.address, { shouldValidate: true })
+    if (user?.email) {
+      form.setValue("email", user.email, { shouldValidate: true })
+    }
+  }
+
+  React.useEffect(() => {
+    if (!isAuthenticated || !user || hasHydratedUserRef.current) return
+    hasHydratedUserRef.current = true
+    const defaultPayment =
+      paymentMethods.find((p) => p.isDefault) ?? paymentMethods[0]
+    if (defaultPayment) {
+      form.setValue("paymentMethod", defaultPayment.type)
+    }
+    const defaultAddr = addresses.find((a) => a.isDefault) ?? addresses[0]
+    if (defaultAddr) {
+      form.setValue("fullName", defaultAddr.fullName, { shouldValidate: true })
+      form.setValue("phone", defaultAddr.phone, { shouldValidate: true })
+      form.setValue("province", defaultAddr.province, { shouldValidate: true })
+      form.setValue("city", defaultAddr.city, { shouldValidate: true })
+      form.setValue("address", defaultAddr.address, { shouldValidate: true })
+      if (user.email) {
+        form.setValue("email", user.email, { shouldValidate: true })
+      }
+      return
+    }
+    if (!form.getValues("fullName") && user.fullName) {
+      form.setValue("fullName", user.fullName)
+    }
+    if (!form.getValues("phone") && user.phone) {
+      form.setValue("phone", user.phone)
+    }
+    if (!form.getValues("email") && user.email) {
+      form.setValue("email", user.email)
+    }
+    if (!form.getValues("city") && user.city) {
+      form.setValue("city", user.city)
+    }
+    if (user.province) {
+      form.setValue("province", user.province)
+    }
+  }, [isAuthenticated, user, addresses, paymentMethods, form])
 
   const handleApplyPromo = () => {
     if (promoInput.trim().toUpperCase() === "SOLAR5") {
@@ -204,6 +279,17 @@ export function CheckoutClient() {
         notes: values.notes,
       },
       paymentMethod: values.paymentMethod,
+    }
+
+    if (isAuthenticated && activeAddressId === "new" && saveAddressChecked) {
+      addAddress({
+        label: values.city,
+        fullName: values.fullName,
+        phone: values.phone,
+        province: values.province,
+        city: values.city,
+        address: values.address,
+      })
     }
 
     saveOrder(order)
@@ -272,6 +358,98 @@ export function CheckoutClient() {
       >
         {/* Left: delivery + payment */}
         <div className="flex flex-col gap-10 lg:col-span-7">
+          {!isAuthenticated && (
+            <Alert>
+              <UserCheckIcon aria-hidden="true" />
+              <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-medium text-foreground">
+                    {t("returningCustomer")}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {t("guestNote")}
+                  </span>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    feedback("open")
+                    openAuthModal({
+                      reason: t("returningCustomer"),
+                    })
+                  }}
+                >
+                  {locale === "ur" ? "سائن ان" : "Sign In"}
+                </Button>
+              </AlertDescription>
+            </Alert>
+          )}
+
+          {isAuthenticated && addresses.length > 0 && (
+            <section className="flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <MapPinIcon className="size-4 text-foreground" aria-hidden="true" />
+                <h2 className="text-sm font-semibold text-foreground">
+                  {t("savedAddressesTitle")}
+                </h2>
+              </div>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {addresses.map((addr) => {
+                  const active = activeAddressId === addr.id
+                  return (
+                    <button
+                      key={addr.id}
+                      type="button"
+                      onClick={() => {
+                        feedback("tick")
+                        applyAddress(addr.id)
+                      }}
+                      className={`flex flex-col items-start gap-1 rounded-2xl border p-3.5 text-start text-xs transition-colors ${
+                        active
+                          ? "border-foreground bg-secondary/70"
+                          : "border-border hover:bg-muted/60"
+                      }`}
+                    >
+                      <div className="flex w-full items-center justify-between gap-2">
+                        <span className="font-semibold text-foreground">
+                          {addr.label}
+                        </span>
+                        {addr.isDefault && (
+                          <Badge variant="outline" className="text-[10px]">
+                            {locale === "ur" ? "بنیادی" : "Default"}
+                          </Badge>
+                        )}
+                      </div>
+                      <span className="line-clamp-1 text-muted-foreground">
+                        {addr.address}
+                      </span>
+                      <span className="text-muted-foreground">
+                        {addr.city}, {addr.province}
+                      </span>
+                    </button>
+                  )
+                })}
+                <button
+                  type="button"
+                  onClick={() => {
+                    feedback("tick")
+                    setSelectedAddressId("new")
+                    form.setValue("address", "")
+                  }}
+                  className={`flex items-center justify-center rounded-2xl border border-dashed p-3.5 text-xs font-medium transition-colors ${
+                    activeAddressId === "new"
+                      ? "border-foreground bg-secondary/50 text-foreground"
+                      : "border-border text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  + {t("newAddressOption")}
+                </button>
+              </div>
+            </section>
+          )}
+
           <section className="flex flex-col gap-4">
             <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground rtl:font-medium rtl:tracking-normal">
               {t("contactHeading")}
@@ -394,6 +572,18 @@ export function CheckoutClient() {
                   {...form.register("notes")}
                 />
               </Field>
+
+              {isAuthenticated && activeAddressId === "new" && (
+                <label className="flex cursor-pointer items-center gap-2.5 pt-1 text-sm text-foreground">
+                  <Checkbox
+                    checked={saveAddressChecked}
+                    onCheckedChange={(checked) =>
+                      setSaveAddressChecked(Boolean(checked))
+                    }
+                  />
+                  <span>{t("saveAddressLabel")}</span>
+                </label>
+              )}
             </FieldGroup>
           </section>
 

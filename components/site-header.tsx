@@ -9,11 +9,14 @@ import {
   CalendarIcon,
   CheckIcon,
   GlobeIcon,
+  HeartIcon,
   HomeIcon,
   InfoIcon,
+  LogOutIcon,
   MailIcon,
   MonitorIcon,
   MoonIcon,
+  PackageIcon,
   PhoneIcon,
   SearchIcon,
   ShoppingBagIcon,
@@ -21,6 +24,8 @@ import {
   StoreIcon,
   SunIcon,
   TextAlignEndIcon,
+  TruckIcon,
+  UserIcon,
   Volume2Icon,
   VolumeXIcon,
   WrenchIcon,
@@ -30,6 +35,8 @@ import { useTheme } from "next-themes"
 import * as React from "react"
 
 import { AnnouncementBar } from "@/components/announcement-bar"
+import { AuthDialog } from "@/components/auth-dialog"
+import { getUserInitials, useAuth } from "@/components/auth-provider"
 import {
   FacebookIcon,
   InstagramIcon,
@@ -43,8 +50,10 @@ import { useCart } from "@/components/cart-provider"
 import { CommandSearch } from "@/components/command-search"
 import { ProductImage } from "@/components/product-image"
 import { useAppSound } from "@/components/sound-provider"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { toast } from "@/components/ui/toast"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -96,12 +105,14 @@ const SOCIAL_LINKS = [
 export function SiteHeader() {
   const t = useTranslations("nav")
   const tCommon = useTranslations("common")
+  const tAuth = useTranslations("auth")
   const locale = useLocale() as AppLocale
   const isRtl = isRtlLocale(locale)
   const pathname = usePathname()
   const { setTheme } = useTheme()
   const { enabled: soundEnabled, toggleEnabled } = useAppSound()
   const { itemCount, setDrawerOpen } = useCart()
+  const { user, isAuthenticated, wishlist, openAuthModal, signOut } = useAuth()
   const feedback = useFeedback("click")
 
   const [searchOpen, setSearchOpen] = React.useState(false)
@@ -119,6 +130,7 @@ export function SiteHeader() {
     { href: "/shop", label: t("shop"), icon: StoreIcon },
     { href: "/services", label: t("services"), icon: WrenchIcon },
     { href: "/calculator", label: t("calculator"), icon: CalculatorIcon },
+    { href: "/track-order", label: t("trackOrder"), icon: TruckIcon },
     { href: "/reviews", label: t("reviews"), icon: StarIcon },
     { href: "/blog", label: t("blog"), icon: BookOpenIcon },
     { href: "/about", label: t("about"), icon: InfoIcon },
@@ -178,6 +190,14 @@ export function SiteHeader() {
           </div>
 
           <div className="flex items-center gap-3.5">
+            <Link
+              href="/track-order"
+              className="inline-flex items-center gap-1.5 font-medium text-foreground transition-opacity hover:opacity-75"
+            >
+              <TruckIcon className="size-3.5" aria-hidden="true" />
+              <span>{t("trackOrder")}</span>
+            </Link>
+            <Separator orientation="vertical" className="h-3.5" />
             {SOCIAL_LINKS.map(({ href, label, Icon }) => (
               <Tooltip key={label}>
                 <TooltipTrigger
@@ -441,6 +461,11 @@ export function SiteHeader() {
               </TooltipContent>
             </Tooltip>
 
+            <Separator
+              orientation="vertical"
+              className="mx-0.5 hidden h-5 sm:block"
+            />
+
             <DropdownMenu>
               <Tooltip>
                 <TooltipTrigger
@@ -562,6 +587,138 @@ export function SiteHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
 
+            <Separator
+              orientation="vertical"
+              className="mx-0.5 hidden h-5 sm:block"
+            />
+
+            <DropdownMenu>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <DropdownMenuTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon-sm"
+                          className="hidden p-0 sm:inline-flex"
+                          aria-label={
+                            isAuthenticated && user
+                              ? `${t("account")} (${user.fullName})`
+                              : t("account")
+                          }
+                        />
+                      }
+                    />
+                  }
+                >
+                  {isAuthenticated && user ? (
+                    <Avatar size="sm">
+                      {user.avatar && (
+                        <AvatarImage src={user.avatar} alt={user.fullName} />
+                      )}
+                      <AvatarFallback>
+                        {getUserInitials(user.fullName)}
+                      </AvatarFallback>
+                    </Avatar>
+                  ) : (
+                    <UserIcon aria-hidden="true" />
+                  )}
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  {isAuthenticated && user ? user.fullName : t("account")}
+                </TooltipContent>
+              </Tooltip>
+              <DropdownMenuContent align="end" className="w-56">
+                {isAuthenticated && user ? (
+                  <>
+                    <DropdownMenuGroup>
+                      <DropdownMenuLabel className="flex flex-col gap-0.5">
+                        <span className="truncate font-semibold text-foreground">
+                          {user.fullName}
+                        </span>
+                        <span
+                          dir="ltr"
+                          className="truncate text-xs font-normal text-muted-foreground"
+                        >
+                          {user.phone || user.email}
+                        </span>
+                      </DropdownMenuLabel>
+                      <DropdownMenuItem render={<Link href="/account" />}>
+                        <UserIcon aria-hidden="true" />
+                        {t("account")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        render={<Link href="/account?tab=orders" />}
+                      >
+                        <PackageIcon aria-hidden="true" />
+                        {t("myOrders")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        render={<Link href="/account?tab=saved" />}
+                      >
+                        <HeartIcon aria-hidden="true" />
+                        <span className="flex-1">{t("savedItems")}</span>
+                        {wishlist.length > 0 && (
+                          <Badge variant="secondary" className="tabular-nums">
+                            {wishlist.length}
+                          </Badge>
+                        )}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem render={<Link href="/track-order" />}>
+                        <TruckIcon aria-hidden="true" />
+                        {t("trackOrder")}
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem
+                        onClick={() => {
+                          feedback("toggle")
+                          signOut()
+                          toast(tAuth("signedOut"))
+                        }}
+                      >
+                        <LogOutIcon aria-hidden="true" />
+                        {t("signOut")}
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </>
+                ) : (
+                  <>
+                    <DropdownMenuGroup>
+                      <DropdownMenuLabel>{t("account")}</DropdownMenuLabel>
+                      <DropdownMenuItem
+                        onClick={() => {
+                          feedback("open")
+                          openAuthModal()
+                        }}
+                      >
+                        <UserIcon aria-hidden="true" />
+                        {t("signIn")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem render={<Link href="/track-order" />}>
+                        <TruckIcon aria-hidden="true" />
+                        {t("trackOrder")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        render={<Link href="/account?tab=saved" />}
+                      >
+                        <HeartIcon aria-hidden="true" />
+                        <span className="flex-1">{t("savedItems")}</span>
+                        {wishlist.length > 0 && (
+                          <Badge variant="secondary" className="tabular-nums">
+                            {wishlist.length}
+                          </Badge>
+                        )}
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <Button
               type="button"
               variant="outline"
@@ -662,6 +819,67 @@ export function SiteHeader() {
                   aria-label="Mobile navigation"
                   className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 py-4"
                 >
+                  {isAuthenticated && user ? (
+                    <div className="mb-2 flex items-center justify-between gap-2 rounded-2xl border border-border bg-muted/40 p-3">
+                      <Link
+                        href="/account"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex min-w-0 flex-1 items-center gap-2.5"
+                      >
+                        <Avatar size="default">
+                          {user.avatar && (
+                            <AvatarImage
+                              src={user.avatar}
+                              alt={user.fullName}
+                            />
+                          )}
+                          <AvatarFallback>
+                            {getUserInitials(user.fullName)}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex min-w-0 flex-col">
+                          <span className="truncate text-sm font-semibold text-foreground">
+                            {user.fullName}
+                          </span>
+                          <span
+                            dir="ltr"
+                            className="truncate text-xs text-muted-foreground"
+                          >
+                            {user.phone || user.email}
+                          </span>
+                        </div>
+                      </Link>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-xs"
+                        aria-label={t("signOut")}
+                        onClick={() => {
+                          feedback("toggle")
+                          signOut()
+                          toast(tAuth("signedOut"))
+                        }}
+                      >
+                        <LogOutIcon aria-hidden="true" />
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="mb-2 flex items-center gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        fit="full"
+                        onClick={() => {
+                          setMobileMenuOpen(false)
+                          openAuthModal()
+                        }}
+                      >
+                        <UserIcon data-icon="inline-start" aria-hidden="true" />
+                        {t("signIn")}
+                      </Button>
+                    </div>
+                  )}
+
                   {drawerNav.map((item) => {
                     const Icon = item.icon
                     const active =
@@ -800,6 +1018,7 @@ export function SiteHeader() {
 
       <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
       <CartDrawer />
+      <AuthDialog />
 
       <div className="fixed end-5 bottom-5 z-30 hidden md:block">
         <Button
@@ -855,17 +1074,22 @@ export function SiteHeader() {
             <span>{t("calculator")}</span>
           </Link>
           <Link
-            href="/blog"
+            href="/account"
             className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
-              pathname.startsWith("/blog") && "font-semibold text-foreground"
+              "relative flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
+              pathname.startsWith("/account") && "font-semibold text-foreground"
             )}
           >
-            <BookOpenIcon
-              className="size-5 text-foreground"
-              aria-hidden="true"
-            />
-            <span>{t("blog")}</span>
+            <span className="relative">
+              <UserIcon className="size-5 text-foreground" aria-hidden="true" />
+              {isAuthenticated && (
+                <span
+                  className="absolute -end-0.5 -top-0.5 size-2 rounded-full bg-foreground ring-2 ring-background"
+                  aria-hidden="true"
+                />
+              )}
+            </span>
+            <span>{t("account")}</span>
           </Link>
           <a
             href={whatsAppHref}

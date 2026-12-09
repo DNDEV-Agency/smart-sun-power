@@ -1,14 +1,16 @@
 "use client"
 
 import { RollingNumber } from "@kitlangton/rolling-number/react"
-import { MinusIcon, PlusIcon } from "lucide-react"
+import { HeartIcon, MinusIcon, PlusIcon, StarIcon } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { ViewTransition } from "react"
 
+import { useAuth } from "@/components/auth-provider"
 import { useCart } from "@/components/cart-provider"
 import { ProductImage } from "@/components/product-image"
+import { useProductReviews } from "@/components/reviews-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
@@ -22,6 +24,7 @@ import { useFeedback } from "@/hooks/use-feedback"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { formatPkr } from "@/lib/site-config"
+import { cn } from "@/lib/utils"
 
 export function ProductCard({
   product,
@@ -30,11 +33,20 @@ export function ProductCard({
   priority?: boolean
 }) {
   const tCommon = useTranslations("common")
+  const tProduct = useTranslations("product")
   const locale = useLocale() as AppLocale
   const { items, addItem, updateQuantity, setDrawerOpen } = useCart()
+  const { isWishlisted, toggleWishlist } = useAuth()
+  const { getProductStats } = useProductReviews()
   const feedback = useFeedback("pop")
 
   const title = getLocalized(product.name, locale)
+  const saved = isWishlisted(product.id)
+  const stats = getProductStats(product.id)
+  const hasReviews = stats.count > 0
+  const ratingAvg = stats.average
+  const ratingCount = stats.count
+
   const cartQty =
     items.find((item) => item.productId === product.id)?.quantity ?? 0
   const discountPct =
@@ -44,6 +56,16 @@ export function ProductCard({
             100
         )
       : 0
+
+  const handleToggleWishlist = (event: React.MouseEvent) => {
+    event.preventDefault()
+    event.stopPropagation()
+    const added = toggleWishlist(product.id)
+    feedback(added ? "pop" : "toggle")
+    toast(added ? tProduct("addedToSaved") : tProduct("removedFromSaved"), {
+      description: title,
+    })
+  }
 
   const handleQuickAdd = (event: React.MouseEvent) => {
     event.preventDefault()
@@ -92,14 +114,13 @@ export function ProductCard({
             className="size-full"
           />
         </ViewTransition>
-        {(discountPct > 0 || product.badge) && (
-          <div className="pointer-events-none absolute inset-x-2.5 top-2.5 z-10 flex flex-wrap items-center justify-between gap-1.5">
-            {discountPct > 0 ? (
-              <Badge variant="default" className="tabular-nums">
+
+        <div className="pointer-events-none absolute inset-x-2.5 top-2.5 z-10 flex items-start justify-between gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {discountPct > 0 && (
+              <Badge variant="default" dir="ltr" className="tabular-nums">
                 -{discountPct}%
               </Badge>
-            ) : (
-              <span />
             )}
             {product.badge && (
               <Badge variant="secondary">
@@ -107,16 +128,74 @@ export function ProductCard({
               </Badge>
             )}
           </div>
-        )}
+
+          <div
+            className="pointer-events-auto relative z-10"
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+            }}
+          >
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon-xs"
+                    aria-label={
+                      saved
+                        ? `${tProduct("savedItem")} — ${title}`
+                        : `${tProduct("saveItem")} — ${title}`
+                    }
+                    aria-pressed={saved}
+                    className="rounded-full bg-background/85 backdrop-blur-xs hover:bg-background"
+                    onClick={handleToggleWishlist}
+                  />
+                }
+              >
+                <HeartIcon
+                  className={cn(
+                    "transition-transform duration-150",
+                    saved && "fill-foreground text-foreground scale-105"
+                  )}
+                  aria-hidden="true"
+                />
+              </TooltipTrigger>
+              <TooltipContent>
+                {saved ? tProduct("savedItem") : tProduct("saveItem")}
+              </TooltipContent>
+            </Tooltip>
+          </div>
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 pt-3.5 pb-2">
-        <span
-          className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground"
-          translate="no"
-        >
-          {product.brand}
-        </span>
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground"
+            translate="no"
+          >
+            {product.brand}
+          </span>
+          {hasReviews ? (
+            <span
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-medium tabular-nums text-foreground"
+              aria-label={`${ratingAvg.toFixed(1)} out of 5, ${ratingCount} reviews`}
+            >
+              <StarIcon
+                className="size-3 fill-foreground text-foreground"
+                aria-hidden="true"
+              />
+              <span>{ratingAvg.toFixed(1)}</span>
+              <span className="text-muted-foreground">({ratingCount})</span>
+            </span>
+          ) : (
+            <span className="shrink-0 text-xs text-muted-foreground">
+              {locale === "ur" ? "نیا" : "New"}
+            </span>
+          )}
+        </div>
 
         <ViewTransition name={`product-title-${product.slug}`}>
           <h3 className="line-clamp-2 text-[15px] font-medium leading-snug text-foreground sm:text-base">

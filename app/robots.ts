@@ -7,11 +7,27 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: [
+          "/api/",
+          "/account",
+          "/ur/account",
+          "/checkout",
+          "/ur/checkout",
+          "/order-confirmed",
+          "/ur/order-confirmed",
+        ],
       },
       {
         userAgent: ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"],
         allow: ["/", "/llms.txt", "/llms-full.txt"],
+        disallow: [
+          "/account",
+          "/ur/account",
+          "/checkout",
+          "/ur/checkout",
+          "/order-confirmed",
+          "/ur/order-confirmed",
+        ],
       },
     ],
     sitemap: `${SITE_CONFIG.url}/sitemap.xml`,

@@ -761,8 +761,8 @@ export const PRODUCTS: Product[] = [
       ur: "محفوظ LFP سیل ٹیکنالوجی اور بلٹ ان BMS کے ساتھ۔ دیوار، فرش یا 19 انچ ریک پر آسانی سے نصب ہوتی ہے اور ضرورت پڑنے پر 30 یونٹس تک توسیع ممکن ہے۔",
     },
     pricePkr: 248000,
-    rating: 4.9,
-    reviewCount: 34,
+    rating: 0,
+    reviewCount: 0,
     inStock: true,
     warranty: {
       en: "7 Year Official Warranty",

@@ -3,12 +3,17 @@
 import {
   BookOpenIcon,
   CalculatorIcon,
+  HeartIcon,
   PackageIcon,
+  StarIcon,
+  TruckIcon,
+  UserIcon,
   WrenchIcon,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
+import { useProductReviews } from "@/components/reviews-provider"
 import {
   Command,
   CommandDialog,
@@ -37,6 +42,7 @@ export function CommandSearch({
   const locale = useLocale() as AppLocale
   const router = useRouter()
   const feedback = useFeedback("click")
+  const { getProductStats } = useProductReviews()
 
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -68,23 +74,59 @@ export function CommandSearch({
           <CommandEmpty>No matching products, services, or guides.</CommandEmpty>
 
           <CommandGroup heading={tNav("shop")}>
-            {PRODUCTS.map((product) => (
-              <CommandItem
-                key={product.id}
-                value={`${product.name.en} ${product.name.ur} ${product.brand} ${product.capacityLabel}`}
-                onSelect={() => navigate(`/products/${product.slug}`)}
-              >
-                <PackageIcon className="shrink-0 text-foreground" />
-                <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
-                  <span className="truncate">
-                    {getLocalized(product.name, locale)}
-                  </span>
-                  <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                    {formatPkr(product.pricePkr, locale)}
-                  </span>
-                </div>
-              </CommandItem>
-            ))}
+            {PRODUCTS.map((product) => {
+              const stats = getProductStats(product.id)
+              return (
+                <CommandItem
+                  key={product.id}
+                  value={`${product.name.en} ${product.name.ur} ${product.brand} ${product.capacityLabel}`}
+                  onSelect={() => navigate(`/products/${product.slug}`)}
+                >
+                  <PackageIcon className="shrink-0 text-foreground" />
+                  <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+                    <span className="truncate">
+                      {getLocalized(product.name, locale)}
+                    </span>
+                    <div className="flex shrink-0 items-center gap-2.5 text-xs tabular-nums text-muted-foreground">
+                      {stats.count > 0 && (
+                        <span className="inline-flex items-center gap-0.5 text-foreground">
+                          <StarIcon
+                            className="size-3 fill-foreground text-foreground"
+                            aria-hidden="true"
+                          />
+                          {stats.average.toFixed(1)}
+                        </span>
+                      )}
+                      <span>{formatPkr(product.pricePkr, locale)}</span>
+                    </div>
+                  </div>
+                </CommandItem>
+              )
+            })}
+          </CommandGroup>
+
+          <CommandGroup heading={tNav("account")}>
+            <CommandItem
+              value="Track Order Delivery Status آرڈر ٹریک"
+              onSelect={() => navigate("/track-order")}
+            >
+              <TruckIcon className="shrink-0 text-foreground" />
+              <span>{tNav("trackOrder")}</span>
+            </CommandItem>
+            <CommandItem
+              value="My Account Orders Profile اکاؤنٹ"
+              onSelect={() => navigate("/account")}
+            >
+              <UserIcon className="shrink-0 text-foreground" />
+              <span>{tNav("account")}</span>
+            </CommandItem>
+            <CommandItem
+              value="Saved Items Wishlist محفوظ آلات"
+              onSelect={() => navigate("/account?tab=saved")}
+            >
+              <HeartIcon className="shrink-0 text-foreground" />
+              <span>{tNav("savedItems")}</span>
+            </CommandItem>
           </CommandGroup>
 
           <CommandGroup heading={tNav("services")}>

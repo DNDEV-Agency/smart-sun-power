@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/consultation",
     "/calculator",
     "/reviews",
+    "/track-order",
     "/blog",
     "/about",
     "/contact",

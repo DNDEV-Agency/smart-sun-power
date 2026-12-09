@@ -3,6 +3,7 @@
 import { RollingNumber } from "@kitlangton/rolling-number/react"
 import {
   CheckCircle2Icon,
+  HeartIcon,
   MinusIcon,
   PlusIcon,
   ShieldCheckIcon,
@@ -14,12 +15,16 @@ import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { ViewTransition } from "react"
 
+import { useAuth } from "@/components/auth-provider"
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { useCart } from "@/components/cart-provider"
 import { ProductCard } from "@/components/product-card"
 import { ProductImage } from "@/components/product-image"
+import { ProductReviewsSection } from "@/components/product-reviews-section"
 import { ResponsiveBreadcrumb } from "@/components/responsive-breadcrumb"
+import { useProductReviews } from "@/components/reviews-provider"
+import { StarRating } from "@/components/star-rating"
 import { Badge } from "@/components/ui/badge"
 import { ActionGroup, Button } from "@/components/ui/button"
 import {
@@ -76,6 +81,8 @@ export function ProductDetailClient({
   const locale = useLocale() as AppLocale
   const router = useRouter()
   const { items, addItem, updateQuantity, setDrawerOpen } = useCart()
+  const { isWishlisted, toggleWishlist } = useAuth()
+  const { getProductStats } = useProductReviews()
   const feedback = useFeedback("pop")
 
   const [galleryPage, setGalleryPage] = React.useState(1)
@@ -86,6 +93,11 @@ export function ProductDetailClient({
   const description = getLocalized(product.description, locale)
   const category = getCategoryBySlug(product.category)
   const topSpecs = product.specs.slice(0, 3)
+  const saved = isWishlisted(product.id)
+  const reviewStats = getProductStats(product.id)
+  const hasReviews = reviewStats.count > 0
+  const ratingAvg = reviewStats.average
+  const ratingCount = reviewStats.count
   const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
   const cartQty =
     items.find((item) => item.productId === product.id)?.quantity ?? 0
@@ -284,6 +296,51 @@ export function ProductDetailClient({
                   {title}
                 </h1>
               </ViewTransition>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <a
+                  href="#reviews"
+                  className="inline-flex items-center gap-2 text-sm text-foreground transition-opacity hover:opacity-75"
+                >
+                  {hasReviews ? (
+                    <>
+                      <StarRating value={ratingAvg} size="sm" />
+                      <span className="font-semibold tabular-nums">
+                        {ratingAvg.toFixed(1)}
+                      </span>
+                      <span className="text-muted-foreground underline underline-offset-4">
+                        {t("reviewsCount", { count: ratingCount })}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-muted-foreground underline underline-offset-4">
+                      {t("noReviewsYet")}
+                    </span>
+                  )}
+                </a>
+
+                <Button
+                  type="button"
+                  variant={saved ? "secondary" : "outline"}
+                  size="sm"
+                  aria-pressed={saved}
+                  onClick={() => {
+                    const added = toggleWishlist(product.id)
+                    feedback(added ? "pop" : "toggle")
+                    toast(
+                      added ? t("addedToSaved") : t("removedFromSaved"),
+                      { description: title }
+                    )
+                  }}
+                >
+                  <HeartIcon
+                    data-icon="inline-start"
+                    className={cn(saved && "fill-foreground text-foreground")}
+                    aria-hidden="true"
+                  />
+                  {saved ? t("savedItem") : t("saveItem")}
+                </Button>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -296,7 +353,7 @@ export function ProductDetailClient({
                 </span>
               )}
               {discountPct > 0 && (
-                <Badge variant="default" className="tabular-nums">
+                <Badge variant="default" dir="ltr" className="tabular-nums">
                   -{discountPct}%
                 </Badge>
               )}
@@ -534,6 +591,8 @@ export function ProductDetailClient({
           },
         ]}
       />
+
+      <ProductReviewsSection product={product} />
 
       {related.length > 0 && (
         <section className="flex flex-col gap-6 pt-4">
