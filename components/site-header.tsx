@@ -71,6 +71,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipShortcut,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { CATEGORIES, getLocalized } from "@/data/catalog"
 import { SERVICES } from "@/data/services"
 import { useFeedback } from "@/hooks/use-feedback"
@@ -173,16 +179,22 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-3.5">
             {SOCIAL_LINKS.map(({ href, label, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="text-foreground transition-transform duration-150 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:opacity-75"
-              >
-                <Icon className="size-4" />
-              </a>
+              <Tooltip key={label}>
+                <TooltipTrigger
+                  render={
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="text-foreground transition-opacity hover:opacity-75"
+                    />
+                  }
+                >
+                  <Icon className="size-4" />
+                </TooltipTrigger>
+                <TooltipContent side="bottom">{label}</TooltipContent>
+              </Tooltip>
             ))}
           </div>
         </div>
@@ -378,50 +390,79 @@ export function SiteHeader() {
           </NavigationMenu>
 
           <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="icon-sm"
-              data-command-trigger
-              aria-label={t("searchShort")}
-              className="xl:hidden"
-              onClick={() => {
-                feedback("open")
-                setSearchOpen(true)
-              }}
-            >
-              <SearchIcon aria-hidden="true" />
-            </Button>
-
-            <Button
-              type="button"
-              variant="outline"
-              size="default"
-              data-command-trigger
-              aria-label={t("searchShort")}
-              className="hidden xl:inline-flex"
-              onClick={() => {
-                feedback("open")
-                setSearchOpen(true)
-              }}
-            >
-              <SearchIcon data-icon="inline-start" aria-hidden="true" />
-              <span>{t("searchShort")}</span>
-            </Button>
-
-            <DropdownMenu>
-              <DropdownMenuTrigger
+            <Tooltip shortcut="mod+k">
+              <TooltipTrigger
                 render={
                   <Button
                     type="button"
                     variant="outline"
                     size="icon-sm"
-                    aria-label={locale === "ur" ? "زبان" : "Language"}
+                    data-command-trigger
+                    aria-label={t("searchShort")}
+                    className="xl:hidden"
+                    onClick={() => {
+                      feedback("open")
+                      setSearchOpen(true)
+                    }}
                   />
                 }
               >
-                <GlobeIcon aria-hidden="true" />
-              </DropdownMenuTrigger>
+                <SearchIcon aria-hidden="true" />
+              </TooltipTrigger>
+              <TooltipContent side="bottom">
+                <span>{t("searchShort")}</span>
+                <TooltipShortcut />
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip shortcut="mod+k">
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="default"
+                    data-command-trigger
+                    aria-label={t("searchShort")}
+                    className="hidden xl:inline-flex"
+                    onClick={() => {
+                      feedback("open")
+                      setSearchOpen(true)
+                    }}
+                  />
+                }
+              >
+                <SearchIcon data-icon="inline-start" aria-hidden="true" />
+                <span>{t("searchShort")}</span>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">
+                <span>{locale === "ur" ? "فوری تلاش" : "Quick search"}</span>
+                <TooltipShortcut />
+              </TooltipContent>
+            </Tooltip>
+
+            <DropdownMenu>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <DropdownMenuTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon-sm"
+                          aria-label={locale === "ur" ? "زبان" : "Language"}
+                        />
+                      }
+                    />
+                  }
+                >
+                  <GlobeIcon aria-hidden="true" />
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  {locale === "ur" ? "زبان تبدیل کریں" : "Language (EN / اردو)"}
+                </TooltipContent>
+              </Tooltip>
               <DropdownMenuContent align="end">
                 <DropdownMenuGroup>
                   <DropdownMenuLabel>
@@ -444,22 +485,33 @@ export function SiteHeader() {
             </DropdownMenu>
 
             <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-sm"
-                    className="hidden sm:inline-flex"
-                    aria-label={
-                      locale === "ur" ? "تھیم اور آواز" : "Appearance and audio"
-                    }
-                  />
-                }
-              >
-                <SunIcon className="dark:hidden" aria-hidden="true" />
-                <MoonIcon className="hidden dark:block" aria-hidden="true" />
-              </DropdownMenuTrigger>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <DropdownMenuTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon-sm"
+                          className="hidden sm:inline-flex"
+                          aria-label={
+                            locale === "ur"
+                              ? "تھیم اور آواز"
+                              : "Appearance and audio"
+                          }
+                        />
+                      }
+                    />
+                  }
+                >
+                  <SunIcon className="dark:hidden" aria-hidden="true" />
+                  <MoonIcon className="hidden dark:block" aria-hidden="true" />
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  {locale === "ur" ? "تھیم اور آواز" : "Theme & sound"}
+                </TooltipContent>
+              </Tooltip>
               <DropdownMenuContent align="end">
                 <DropdownMenuGroup>
                   <DropdownMenuLabel>
@@ -577,19 +629,29 @@ export function SiteHeader() {
             </Button>
 
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              <SheetTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-sm"
-                    className="lg:hidden"
-                    aria-label={t("menu")}
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <SheetTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon-sm"
+                          className="lg:hidden"
+                          aria-label={t("menu")}
+                        />
+                      }
+                    />
+                  }
+                >
+                  <TextAlignEndIcon
+                    className="rtl:scale-x-[-1]"
+                    aria-hidden="true"
                   />
-                }
-              >
-                <TextAlignEndIcon className="rtl:scale-x-[-1]" aria-hidden="true" />
-              </SheetTrigger>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">{t("menu")}</TooltipContent>
+              </Tooltip>
               <SheetContent side={isRtl ? "left" : "right"}>
                 <SheetHeader className="border-b border-border/60 pe-14">
                   <SheetTitle translate="no">

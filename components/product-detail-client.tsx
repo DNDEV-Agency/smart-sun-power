@@ -19,15 +19,8 @@ import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { useCart } from "@/components/cart-provider"
 import { ProductCard } from "@/components/product-card"
 import { ProductImage } from "@/components/product-image"
+import { ResponsiveBreadcrumb } from "@/components/responsive-breadcrumb"
 import { Badge } from "@/components/ui/badge"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { ActionGroup, Button } from "@/components/ui/button"
 import {
   Carousel,
@@ -43,6 +36,11 @@ import {
   TableCell,
   TableRow,
 } from "@/components/ui/table"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { UnderlineTabsCarousel } from "@/components/underline-tabs-carousel"
 import { toast } from "@/components/ui/toast"
 import {
@@ -51,7 +49,7 @@ import {
   type Product,
 } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
-import { Link, useRouter } from "@/i18n/navigation"
+import { useRouter } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl, formatPkr } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
@@ -170,37 +168,21 @@ export function ProductDetailClient({
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
       <div className="flex flex-col gap-6">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink render={<Link href="/" />}>
-                {tNav("home")}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink render={<Link href="/shop" />}>
-                {tNav("shop")}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            {category && (
-              <>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink
-                    render={<Link href={`/shop/${category.slug}`} />}
-                  >
-                    {getLocalized(category.name, locale)}
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-              </>
-            )}
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{title}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+        <ResponsiveBreadcrumb
+          items={[
+            { label: tNav("home"), href: "/" },
+            { label: tNav("shop"), href: "/shop" },
+            ...(category
+              ? [
+                  {
+                    label: getLocalized(category.name, locale),
+                    href: `/shop/${category.slug}`,
+                  },
+                ]
+              : []),
+            { label: title },
+          ]}
+        />
 
         <div className="grid gap-8 md:grid-cols-12 md:items-start lg:gap-12">
           {/* Interactive multi-image gallery powered by shadcn Carousel */}
@@ -362,28 +344,46 @@ export function ProductDetailClient({
                   )}
                 </div>
                 <div className="inline-flex h-10 items-center gap-1 rounded-4xl border border-foreground/25 bg-background px-1">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-sm"
-                    disabled={cartQty === 0}
-                    aria-label="Decrease product quantity"
-                    onClick={handleDecreaseQty}
-                  >
-                    <MinusIcon aria-hidden="true" />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          disabled={cartQty === 0}
+                          aria-label="Decrease product quantity"
+                          onClick={handleDecreaseQty}
+                        />
+                      }
+                    >
+                      <MinusIcon aria-hidden="true" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      {locale === "ur" ? "تعداد کم کریں" : "Decrease quantity"}
+                    </TooltipContent>
+                  </Tooltip>
                   <span className="min-w-9 text-center text-base font-semibold tabular-nums text-foreground">
                     <RollingNumber value={cartQty} duration={220} />
                   </span>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label="Increase product quantity"
-                    onClick={handleIncreaseQty}
-                  >
-                    <PlusIcon aria-hidden="true" />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label="Increase product quantity"
+                          onClick={handleIncreaseQty}
+                        />
+                      }
+                    >
+                      <PlusIcon aria-hidden="true" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      {locale === "ur" ? "تعداد بڑھائیں" : "Increase quantity"}
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
               </div>
 

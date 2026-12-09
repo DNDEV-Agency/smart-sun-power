@@ -1,6 +1,11 @@
 import { BadgeCheckIcon, StarIcon } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { getLocalized } from "@/data/catalog"
 import type { CustomerReview } from "@/data/content"
 import type { AppLocale } from "@/i18n/routing"
@@ -84,12 +89,20 @@ export function ReviewCard({
               {review.customerName}
             </p>
             {review.verified && (
-              <BadgeCheckIcon
-                className="size-4 shrink-0 text-foreground"
-                aria-label={
-                  locale === "ur" ? "تصدیق شدہ صارف" : "Verified customer"
-                }
-              />
+              <Tooltip toggleable>
+                <TooltipTrigger
+                  type="button"
+                  aria-label={
+                    locale === "ur" ? "تصدیق شدہ تنصیب" : "Verified installation"
+                  }
+                  className="inline-flex shrink-0 items-center justify-center rounded-full text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <BadgeCheckIcon className="size-4" aria-hidden="true" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  {locale === "ur" ? "تصدیق شدہ تنصیب" : "Verified installation"}
+                </TooltipContent>
+              </Tooltip>
             )}
           </div>
           <p className="truncate text-xs text-muted-foreground sm:text-sm">

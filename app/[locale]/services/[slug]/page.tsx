@@ -8,6 +8,7 @@ import {
   CalInlineEmbed,
 } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
+import { ResponsiveBreadcrumb } from "@/components/responsive-breadcrumb"
 import {
   Accordion,
   AccordionContent,
@@ -15,14 +16,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { ActionGroup, Button } from "@/components/ui/button"
 import {
   Table,
@@ -122,25 +115,13 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink render={<Link href="/" />}>
-              {tNav("home")}
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink render={<Link href="/services" />}>
-              {tNav("services")}
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{title}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <ResponsiveBreadcrumb
+        items={[
+          { label: tNav("home"), href: "/" },
+          { label: tNav("services"), href: "/services" },
+          { label: title },
+        ]}
+      />
 
       {/* Top Split — mirrors Product Detail Page language */}
       <div className="grid gap-8 md:grid-cols-12 md:items-start lg:gap-12">

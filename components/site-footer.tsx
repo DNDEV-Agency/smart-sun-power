@@ -11,6 +11,11 @@ import {
 } from "@/components/brand-icons"
 import { PaymentBadges } from "@/components/payment-badges"
 import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { CATEGORIES, getLocalized } from "@/data/catalog"
 import { SERVICES } from "@/data/services"
 import { Link } from "@/i18n/navigation"
@@ -37,8 +42,8 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="border-t bg-background pb-20 md:pb-14">
-      <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-14 pb-10 sm:px-6 lg:px-8 lg:pt-16 lg:pb-10">
+    <footer className="border-t bg-background pb-[calc(4rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-12 pb-6 sm:px-6 lg:px-8 lg:pt-14 lg:pb-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="flex flex-col gap-5 md:col-span-4">
             <div className="flex flex-col gap-1.5">
@@ -59,21 +64,27 @@ export function SiteFooter() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {socials.map(({ href, label, Icon }) => (
-                <Button
-                  key={label}
-                  variant="outline-invert"
-                  size="icon-sm"
-                  aria-label={label}
-                  render={
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  }
-                >
-                  <Icon />
-                </Button>
+                <Tooltip key={label}>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="outline-invert"
+                        size="icon-sm"
+                        aria-label={label}
+                        render={
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          />
+                        }
+                      />
+                    }
+                  >
+                    <Icon />
+                  </TooltipTrigger>
+                  <TooltipContent>{label}</TooltipContent>
+                </Tooltip>
               ))}
             </div>
           </div>

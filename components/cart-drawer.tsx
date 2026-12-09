@@ -32,6 +32,11 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet"
 import { toast } from "@/components/ui/toast"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { useFeedback } from "@/hooks/use-feedback"
 import { Link } from "@/i18n/navigation"
 import { isRtlLocale, type AppLocale } from "@/i18n/routing"
@@ -139,56 +144,81 @@ export function CartDrawer() {
 
                         <div className="mt-auto flex items-center justify-between gap-2 pt-1">
                           <div className="flex items-center gap-1.5">
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="icon-xs"
-                              aria-label={`Decrease quantity for ${title}`}
-                              onClick={() => {
-                                feedback("tick")
-                                updateQuantity(
-                                  item.productId,
-                                  item.quantity - 1
-                                )
-                              }}
-                            >
-                              <MinusIcon />
-                            </Button>
+                            <Tooltip>
+                              <TooltipTrigger
+                                render={
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="icon-xs"
+                                    aria-label={`Decrease quantity for ${title}`}
+                                    onClick={() => {
+                                      feedback("tick")
+                                      updateQuantity(
+                                        item.productId,
+                                        item.quantity - 1
+                                      )
+                                    }}
+                                  />
+                                }
+                              >
+                                <MinusIcon />
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                {locale === "ur" ? "کم کریں" : "Decrease"}
+                              </TooltipContent>
+                            </Tooltip>
                             <span className="min-w-6 text-center text-sm font-medium tabular-nums">
                               <RollingNumber
                                 value={item.quantity}
                                 duration={220}
                               />
                             </span>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="icon-xs"
-                              aria-label={`Increase quantity for ${title}`}
-                              onClick={() => {
-                                feedback("tick")
-                                updateQuantity(
-                                  item.productId,
-                                  item.quantity + 1
-                                )
-                              }}
-                            >
-                              <PlusIcon />
-                            </Button>
+                            <Tooltip>
+                              <TooltipTrigger
+                                render={
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="icon-xs"
+                                    aria-label={`Increase quantity for ${title}`}
+                                    onClick={() => {
+                                      feedback("tick")
+                                      updateQuantity(
+                                        item.productId,
+                                        item.quantity + 1
+                                      )
+                                    }}
+                                  />
+                                }
+                              >
+                                <PlusIcon />
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                {locale === "ur" ? "بڑھائیں" : "Increase"}
+                              </TooltipContent>
+                            </Tooltip>
                           </div>
 
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="icon-xs"
-                            aria-label={`${t("remove")} ${title}`}
-                            onClick={() => {
-                              feedback("toggle")
-                              removeItem(item.productId)
-                            }}
-                          >
-                            <Trash2Icon />
-                          </Button>
+                          <Tooltip>
+                            <TooltipTrigger
+                              render={
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="icon-xs"
+                                  aria-label={`${t("remove")} ${title}`}
+                                  onClick={() => {
+                                    feedback("toggle")
+                                    removeItem(item.productId)
+                                  }}
+                                />
+                              }
+                            >
+                              <Trash2Icon />
+                            </TooltipTrigger>
+                            <TooltipContent>{t("remove")}</TooltipContent>
+                          </Tooltip>
                         </div>
                       </div>
                     </div>

@@ -5,6 +5,11 @@ import { useLocale } from "next-intl"
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { useFeedback } from "@/hooks/use-feedback"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
@@ -114,16 +119,27 @@ export function AnnouncementBar() {
           </div>
         </div>
 
-        <Button
-          type="button"
-          variant="ghost-inverse"
-          size="icon-xs"
-          aria-label={locale === "ur" ? "آفر بار بند کریں" : "Dismiss offer bar"}
-          onClick={handleDismiss}
-          className="shrink-0"
-        >
-          <XIcon aria-hidden="true" />
-        </Button>
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                variant="ghost-inverse"
+                size="icon-xs"
+                aria-label={
+                  locale === "ur" ? "آفر بار بند کریں" : "Dismiss offer bar"
+                }
+                onClick={handleDismiss}
+                className="shrink-0"
+              />
+            }
+          >
+            <XIcon aria-hidden="true" />
+          </TooltipTrigger>
+          <TooltipContent side="bottom">
+            {locale === "ur" ? "بند کریں" : "Dismiss"}
+          </TooltipContent>
+        </Tooltip>
       </div>
     </div>
   )

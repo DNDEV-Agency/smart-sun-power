@@ -12,6 +12,11 @@ import { ProductImage } from "@/components/product-image"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { getLocalized, type Product } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
 import { Link } from "@/i18n/navigation"
@@ -152,15 +157,22 @@ export function ProductCard({
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
                 >
-                  <Button
-                    type="button"
-                    variant="outline-invert"
-                    size="icon-sm"
-                    aria-label={`${tCommon("addToCart")} ${title}`}
-                    onClick={handleQuickAdd}
-                  >
-                    <PlusIcon aria-hidden="true" />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="outline-invert"
+                          size="icon-sm"
+                          aria-label={`${tCommon("addToCart")} ${title}`}
+                          onClick={handleQuickAdd}
+                        />
+                      }
+                    >
+                      <PlusIcon aria-hidden="true" />
+                    </TooltipTrigger>
+                    <TooltipContent>{tCommon("addToCart")}</TooltipContent>
+                  </Tooltip>
                 </motion.div>
               ) : (
                 <motion.div
@@ -171,27 +183,45 @@ export function ProductCard({
                   transition={{ type: "spring", duration: 0.24, bounce: 0.12 }}
                   className="inline-flex h-9 items-center gap-0.5 rounded-4xl border border-foreground/25 bg-background px-1 text-foreground"
                 >
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-xs"
-                    aria-label={`Decrease quantity for ${title}`}
-                    onClick={handleDecrement}
-                  >
-                    <MinusIcon aria-hidden="true" />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-xs"
+                          aria-label={`Decrease quantity for ${title}`}
+                          onClick={handleDecrement}
+                        />
+                      }
+                    >
+                      <MinusIcon aria-hidden="true" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      {locale === "ur" ? "کم کریں" : "Decrease"}
+                    </TooltipContent>
+                  </Tooltip>
                   <span className="min-w-6 text-center text-sm font-semibold tabular-nums">
                     <RollingNumber value={cartQty} duration={200} />
                   </span>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-xs"
-                    aria-label={`Increase quantity for ${title}`}
-                    onClick={handleIncrement}
-                  >
-                    <PlusIcon aria-hidden="true" />
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-xs"
+                          aria-label={`Increase quantity for ${title}`}
+                          onClick={handleIncrement}
+                        />
+                      }
+                    >
+                      <PlusIcon aria-hidden="true" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      {locale === "ur" ? "بڑھائیں" : "Increase"}
+                    </TooltipContent>
+                  </Tooltip>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -5,7 +5,7 @@ import * as TooltipPrimitive from "@ui-sdk/react/tooltip"
 import { cn } from "cn"
 
 function Tooltip({
-  delay = 0,
+  delay = 250,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Tooltip>) {
   return <TooltipPrimitive.Tooltip delay={delay} {...props} />
@@ -49,4 +49,20 @@ function TooltipContent({
   )
 }
 
-export { Tooltip, TooltipContent, TooltipTrigger }
+function TooltipShortcut({
+  className,
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive.TooltipShortcut>) {
+  return (
+    <TooltipPrimitive.TooltipShortcut
+      data-slot="kbd"
+      className={cn(
+        "ms-1 inline-flex items-center rounded-md bg-background/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-background/90",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger }

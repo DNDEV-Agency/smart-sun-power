@@ -206,7 +206,7 @@ export function ShopCatalog({
         </CarouselContent>
       </Carousel>
 
-      <div className="flex flex-col gap-3 py-2 lg:flex-row lg:items-center">
+      <div className="flex flex-col gap-3 py-1 lg:flex-row lg:items-center">
         <div className="w-full lg:max-w-xs">
           <InputGroup>
             <InputGroupInput
@@ -230,37 +230,6 @@ export function ShopCatalog({
 
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center lg:flex-1">
           <Select
-            items={categoryItems}
-            value={initialCategory ?? "all"}
-            onValueChange={(val) => {
-              feedback("tick")
-              resetPagination()
-              if (!val || val === "all") {
-                router.push("/shop")
-              } else {
-                router.push(`/shop/${val}`)
-              }
-            }}
-            placeholder={t("allCategories")}
-          >
-            <SelectTrigger
-              aria-label={t("allCategories")}
-              className="w-full sm:w-fit"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent align="start">
-              <SelectGroup>
-                {categoryItems.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-
-          <Select
             items={sortOptions}
             value={sort}
             onValueChange={(val) => {
@@ -276,7 +245,7 @@ export function ShopCatalog({
             >
               <SelectValue />
             </SelectTrigger>
-            <SelectContent align="end">
+            <SelectContent align="start">
               <SelectGroup>
                 {sortOptions.map((item) => (
                   <SelectItem key={item.value} value={item.value}>
@@ -294,7 +263,7 @@ export function ShopCatalog({
                   type="button"
                   variant="outline"
                   size="default"
-                  className="col-span-2 sm:col-span-1"
+                  className="w-full sm:w-auto"
                 />
               }
             >
@@ -398,7 +367,7 @@ export function ShopCatalog({
             </Button>
           )}
 
-          <span className="ms-auto hidden text-sm tabular-nums text-muted-foreground lg:inline">
+          <span className="col-span-2 text-xs tabular-nums text-muted-foreground sm:ms-auto sm:text-sm">
             {t("resultsCount", { count: filtered.length })}
           </span>
         </div>

@@ -16,6 +16,11 @@ import {
   CarouselPrevious,
   createCarouselController,
 } from "@/components/ui/carousel"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { getLocalized } from "@/data/catalog"
 import { SERVICES } from "@/data/services"
 import { Link } from "@/i18n/navigation"
@@ -41,16 +46,34 @@ export function ServicesCarousel({
 
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1.5 lg:hidden">
-              <CarouselPrevious
-                controller={controller}
-                placement="inline"
-                aria-label="Previous service"
-              />
-              <CarouselNext
-                controller={controller}
-                placement="inline"
-                aria-label="Next service"
-              />
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <CarouselPrevious
+                      controller={controller}
+                      placement="inline"
+                      aria-label={locale === "ur" ? "پچھلی سروس" : "Previous service"}
+                    />
+                  }
+                />
+                <TooltipContent>
+                  {locale === "ur" ? "پچھلا" : "Previous"}
+                </TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <CarouselNext
+                      controller={controller}
+                      placement="inline"
+                      aria-label={locale === "ur" ? "اگلی سروس" : "Next service"}
+                    />
+                  }
+                />
+                <TooltipContent>
+                  {locale === "ur" ? "اگلا" : "Next"}
+                </TooltipContent>
+              </Tooltip>
             </div>
 
             <div className="hidden items-center gap-2.5 sm:flex">
