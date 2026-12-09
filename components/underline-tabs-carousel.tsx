@@ -49,8 +49,8 @@ export function UnderlineTabsCarousel({
       }}
       className={cn("w-full", className)}
     >
-      <div className="border-b border-border/70 pb-1">
-        <TabsList variant="line" aria-label={ariaLabel} className="gap-2 p-0">
+      <div className="border-b border-border/70">
+        <TabsList variant="line" aria-label={ariaLabel} className="gap-5 p-0">
           {items.map((item) => (
             <TabsTrigger
               key={item.value}

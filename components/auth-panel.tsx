@@ -1,12 +1,13 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { RollingNumber } from "@kitlangton/rolling-number/react"
 import {
   ArrowLeftIcon,
   MailIcon,
   ShieldCheckIcon,
   SmartphoneIcon,
-  SparklesIcon,
+  UserCheckIcon,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
@@ -73,14 +74,7 @@ function createEmailSchema(locale: AppLocale) {
           ? "درست ای میل ایڈریس درج کریں"
           : "Enter a valid email address"
       ),
-    password: z
-      .string()
-      .min(
-        6,
-        locale === "ur"
-          ? "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے"
-          : "Password must be at least 6 characters"
-      ),
+    fullName: z.string().trim().optional(),
   })
 }
 
@@ -102,7 +96,11 @@ export function AuthPanel({
   const [tab, setTab] = React.useState<"phone" | "email">(
     options?.defaultTab ?? "phone"
   )
-  const [otpStep, setOtpStep] = React.useState(false)
+  const [otpChannel, setOtpChannel] = React.useState<"phone" | "email" | null>(
+    null
+  )
+  const [otpTarget, setOtpTarget] = React.useState("")
+  const [otpName, setOtpName] = React.useState("")
   const [otpCode, setOtpCode] = React.useState("")
   const [resendTimer, setResendTimer] = React.useState(0)
   const [submitting, setSubmitting] = React.useState(false)
@@ -126,7 +124,7 @@ export function AuthPanel({
     mode: "all",
     defaultValues: {
       email: "",
-      password: "",
+      fullName: options?.defaultName ?? "",
     },
   })
 
@@ -136,49 +134,55 @@ export function AuthPanel({
     return () => window.clearTimeout(id)
   }, [resendTimer])
 
-  const activePhoneValue = phoneForm.getValues("phone")
-  const formattedPhone = formatPakistaniPhone(activePhoneValue)
-
-  const handleSendOtp = async () => {
+  const startOtpFlow = async (
+    channel: "phone" | "email",
+    target: string,
+    fullName?: string
+  ) => {
     setSubmitting(true)
     feedback("tick")
-    await new Promise((r) => setTimeout(r, 300))
+    await new Promise((r) => setTimeout(r, 280))
     setSubmitting(false)
-    setOtpStep(true)
+    setOtpChannel(channel)
+    setOtpTarget(
+      channel === "phone" ? formatPakistaniPhone(target) : target.trim()
+    )
+    setOtpName(fullName?.trim() ?? "")
     setOtpCode("")
     setResendTimer(30)
   }
 
-  const completePhoneVerify = React.useCallback(
+  const completeVerify = React.useCallback(
     async (code: string) => {
-      if (code.length < 6) return
+      if (code.length < 6 || !otpChannel) return
       setSubmitting(true)
-      await new Promise((r) => setTimeout(r, 300))
-      const values = phoneForm.getValues()
-      const profile = signInWithPhone({
-        phone: values.phone,
-        fullName: values.fullName || undefined,
-      })
+      await new Promise((r) => setTimeout(r, 280))
+      const profile =
+        otpChannel === "phone"
+          ? signInWithPhone({
+              phone: otpTarget,
+              fullName: otpName || undefined,
+            })
+          : signInWithEmail({
+              email: otpTarget,
+              fullName: otpName || undefined,
+            })
       setSubmitting(false)
       feedback("pop")
       toast.success(t("welcomeBack", { name: profile.fullName }))
       onSignedIn?.(profile)
     },
-    [phoneForm, signInWithPhone, feedback, t, onSignedIn]
+    [
+      otpChannel,
+      otpTarget,
+      otpName,
+      signInWithPhone,
+      signInWithEmail,
+      feedback,
+      t,
+      onSignedIn,
+    ]
   )
-
-  const handleEmailSubmit = async (values: EmailValues) => {
-    setSubmitting(true)
-    await new Promise((r) => setTimeout(r, 300))
-    const profile = signInWithEmail({
-      email: values.email,
-      fullName: options?.defaultName || undefined,
-    })
-    setSubmitting(false)
-    feedback("pop")
-    toast.success(t("welcomeBack", { name: profile.fullName }))
-    onSignedIn?.(profile)
-  }
 
   const handleDemoLogin = () => {
     feedback("pop")
@@ -201,30 +205,154 @@ export function AuthPanel({
         </Alert>
       )}
 
-      <Tabs
-        value={tab}
-        onValueChange={(next) => {
-          if (!next) return
-          feedback("tick")
-          setTab(next as "phone" | "email")
-          setOtpStep(false)
-        }}
-      >
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="phone">
-            <SmartphoneIcon data-icon="inline-start" aria-hidden="true" />
-            {t("tabPhone")}
-          </TabsTrigger>
-          <TabsTrigger value="email">
-            <MailIcon data-icon="inline-start" aria-hidden="true" />
-            {t("tabEmail")}
-          </TabsTrigger>
-        </TabsList>
+      {otpChannel ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            void completeVerify(otpCode)
+          }}
+          noValidate
+          className="flex flex-col gap-5"
+        >
+          <div className="flex flex-col gap-2">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="-ms-2 w-fit text-muted-foreground"
+              onClick={() => {
+                feedback("tick")
+                setOtpChannel(null)
+                setOtpCode("")
+              }}
+            >
+              <ArrowLeftIcon
+                data-icon="inline-start"
+                className="rtl:rotate-180"
+                aria-hidden="true"
+              />
+              {t("backToPhone")}
+            </Button>
 
-        <TabsContent value="phone" className="pt-4">
-          {!otpStep ? (
+            <div className="flex flex-col gap-0.5 text-sm">
+              <p className="text-muted-foreground">
+                {otpChannel === "phone" ? t("otpSentPhone") : t("otpSentEmail")}
+              </p>
+              <span
+                dir="ltr"
+                className="w-fit font-mono text-base font-semibold tabular-nums text-foreground"
+              >
+                {otpTarget}
+              </span>
+            </div>
+          </div>
+
+          <Field>
+            <div dir="ltr" className="flex justify-center py-1">
+              <InputOTP
+                maxLength={6}
+                pattern="digits"
+                value={otpCode}
+                onValueChange={setOtpCode}
+                onValueCommit={(val) => {
+                  void completeVerify(val)
+                }}
+                aria-label="6-digit verification code"
+              >
+                <InputOTPGroup>
+                  <InputOTPSlot index={0} />
+                  <InputOTPSlot index={1} />
+                  <InputOTPSlot index={2} />
+                </InputOTPGroup>
+                <InputOTPSeparator />
+                <InputOTPGroup>
+                  <InputOTPSlot index={3} />
+                  <InputOTPSlot index={4} />
+                  <InputOTPSlot index={5} />
+                </InputOTPGroup>
+              </InputOTP>
+            </div>
+            <FieldDescription className="text-center text-xs">
+              {t("otpDemoHint")}
+            </FieldDescription>
+          </Field>
+
+          <Button
+            type="submit"
+            size="lg"
+            fit="full"
+            disabled={submitting || otpCode.length < 6}
+          >
+            {submitting && (
+              <Spinner data-icon="inline-start" aria-hidden="true" />
+            )}
+            {t("verifyOtp")}
+          </Button>
+
+          <div className="flex justify-center">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              disabled={resendTimer > 0}
+              onClick={() => {
+                feedback("tick")
+                setResendTimer(30)
+                toast(
+                  locale === "ur"
+                    ? "نیا کوڈ بھیج دیا گیا (123456)"
+                    : "New verification code sent (123456)"
+                )
+              }}
+            >
+              {resendTimer > 0 ? (
+                <span className="inline-flex items-baseline gap-1 tabular-nums">
+                  {locale === "ur" ? (
+                    <>
+                      <RollingNumber value={resendTimer} duration={220} />
+                      <span>سیکنڈ میں دوبارہ بھیجیں</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Resend in</span>
+                      <span dir="ltr" className="inline-flex items-baseline">
+                        <RollingNumber value={resendTimer} duration={220} />
+                        <span>s</span>
+                      </span>
+                    </>
+                  )}
+                </span>
+              ) : (
+                t("resendCode")
+              )}
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <Tabs
+          value={tab}
+          onValueChange={(next) => {
+            if (!next) return
+            feedback("tick")
+            setTab(next as "phone" | "email")
+          }}
+        >
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="phone">
+              <SmartphoneIcon data-icon="inline-start" aria-hidden="true" />
+              {t("tabPhone")}
+            </TabsTrigger>
+            <TabsTrigger value="email">
+              <MailIcon data-icon="inline-start" aria-hidden="true" />
+              {t("tabEmail")}
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="phone" className="pt-4">
             <form
-              onSubmit={phoneForm.handleSubmit(handleSendOtp)}
+              onSubmit={phoneForm.handleSubmit((values) =>
+                startOtpFlow("phone", values.phone, values.fullName)
+              )}
               noValidate
               className="flex flex-col gap-4"
             >
@@ -253,9 +381,11 @@ export function AuthPanel({
                 </Field>
 
                 <Field>
-                  <FieldLabel htmlFor="auth-name">{t("nameLabel")}</FieldLabel>
+                  <FieldLabel htmlFor="auth-phone-name">
+                    {t("nameLabel")}
+                  </FieldLabel>
                   <Input
-                    id="auth-name"
+                    id="auth-phone-name"
                     autoComplete="name"
                     placeholder={t("namePlaceholder")}
                     {...phoneForm.register("fullName")}
@@ -275,164 +405,61 @@ export function AuthPanel({
                 {t("sendOtp")}
               </Button>
             </form>
-          ) : (
+          </TabsContent>
+
+          <TabsContent value="email" className="pt-4">
             <form
-              onSubmit={(e) => {
-                e.preventDefault()
-                void completePhoneVerify(otpCode)
-              }}
+              onSubmit={emailForm.handleSubmit((values) =>
+                startOtpFlow("email", values.email, values.fullName)
+              )}
               noValidate
-              className="flex flex-col gap-5"
+              className="flex flex-col gap-4"
             >
-              <div className="flex flex-col gap-2">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="-ms-2 w-fit text-muted-foreground"
-                  onClick={() => {
-                    feedback("tick")
-                    setOtpStep(false)
-                    setOtpCode("")
-                  }}
-                >
-                  <ArrowLeftIcon
-                    data-icon="inline-start"
-                    className="rtl:rotate-180"
-                    aria-hidden="true"
-                  />
-                  {t("backToPhone")}
-                </Button>
-
-                <div className="flex flex-col gap-0.5 text-sm">
-                  <p className="text-muted-foreground">{t("otpSentTo")}</p>
-                  <span
+              <FieldGroup>
+                <Field data-invalid={!!emailErrors.email}>
+                  <FieldLabel htmlFor="auth-email">
+                    {t("emailLabel")}
+                  </FieldLabel>
+                  <Input
+                    id="auth-email"
+                    type="email"
                     dir="ltr"
-                    className="w-fit font-mono text-base font-semibold tabular-nums text-foreground"
-                  >
-                    {formattedPhone}
-                  </span>
-                </div>
-              </div>
+                    autoComplete="email"
+                    aria-invalid={!!emailErrors.email}
+                    placeholder={t("emailPlaceholder")}
+                    {...emailForm.register("email")}
+                  />
+                  <FieldError errors={[emailErrors.email]} />
+                </Field>
 
-              <Field>
-                <div dir="ltr" className="flex justify-center py-1">
-                  <InputOTP
-                    maxLength={6}
-                    pattern="digits"
-                    value={otpCode}
-                    onValueChange={setOtpCode}
-                    onValueCommit={(val) => {
-                      void completePhoneVerify(val)
-                    }}
-                    aria-label="6-digit verification code"
-                  >
-                    <InputOTPGroup>
-                      <InputOTPSlot index={0} />
-                      <InputOTPSlot index={1} />
-                      <InputOTPSlot index={2} />
-                    </InputOTPGroup>
-                    <InputOTPSeparator />
-                    <InputOTPGroup>
-                      <InputOTPSlot index={3} />
-                      <InputOTPSlot index={4} />
-                      <InputOTPSlot index={5} />
-                    </InputOTPGroup>
-                  </InputOTP>
-                </div>
-                <FieldDescription className="text-center text-xs">
-                  {t("otpDemoHint")}
-                </FieldDescription>
-              </Field>
+                <Field>
+                  <FieldLabel htmlFor="auth-email-name">
+                    {t("nameLabel")}
+                  </FieldLabel>
+                  <Input
+                    id="auth-email-name"
+                    autoComplete="name"
+                    placeholder={t("namePlaceholder")}
+                    {...emailForm.register("fullName")}
+                  />
+                </Field>
+              </FieldGroup>
 
               <Button
                 type="submit"
                 size="lg"
                 fit="full"
-                disabled={submitting || otpCode.length < 6}
+                disabled={!emailValid || submitting}
               >
                 {submitting && (
                   <Spinner data-icon="inline-start" aria-hidden="true" />
                 )}
-                {t("verifyOtp")}
+                {t("sendOtp")}
               </Button>
-
-              <div className="flex justify-center">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  disabled={resendTimer > 0}
-                  onClick={() => {
-                    feedback("tick")
-                    setResendTimer(30)
-                    toast(
-                      locale === "ur"
-                        ? "نیا کوڈ بھیج دیا گیا (123456)"
-                        : "New verification code sent (123456)"
-                    )
-                  }}
-                >
-                  {resendTimer > 0
-                    ? t("resendIn", { seconds: resendTimer })
-                    : t("resendCode")}
-                </Button>
-              </div>
             </form>
-          )}
-        </TabsContent>
-
-        <TabsContent value="email" className="pt-4">
-          <form
-            onSubmit={emailForm.handleSubmit(handleEmailSubmit)}
-            noValidate
-            className="flex flex-col gap-4"
-          >
-            <FieldGroup>
-              <Field data-invalid={!!emailErrors.email}>
-                <FieldLabel htmlFor="auth-email">{t("emailLabel")}</FieldLabel>
-                <Input
-                  id="auth-email"
-                  type="email"
-                  dir="ltr"
-                  autoComplete="email"
-                  aria-invalid={!!emailErrors.email}
-                  placeholder={t("emailPlaceholder")}
-                  {...emailForm.register("email")}
-                />
-                <FieldError errors={[emailErrors.email]} />
-              </Field>
-
-              <Field data-invalid={!!emailErrors.password}>
-                <FieldLabel htmlFor="auth-password">
-                  {t("passwordLabel")}
-                </FieldLabel>
-                <Input
-                  id="auth-password"
-                  type="password"
-                  autoComplete="current-password"
-                  aria-invalid={!!emailErrors.password}
-                  placeholder={t("passwordPlaceholder")}
-                  {...emailForm.register("password")}
-                />
-                <FieldError errors={[emailErrors.password]} />
-              </Field>
-            </FieldGroup>
-
-            <Button
-              type="submit"
-              size="lg"
-              fit="full"
-              disabled={!emailValid || submitting}
-            >
-              {submitting && (
-                <Spinner data-icon="inline-start" aria-hidden="true" />
-              )}
-              {t("continueEmail")}
-            </Button>
-          </form>
-        </TabsContent>
-      </Tabs>
+          </TabsContent>
+        </Tabs>
+      )}
 
       <div className="flex items-center gap-3">
         <Separator className="flex-1" />
@@ -447,13 +474,9 @@ export function AuthPanel({
         fit="full"
         onClick={handleDemoLogin}
       >
-        <SparklesIcon data-icon="inline-start" aria-hidden="true" />
+        <UserCheckIcon data-icon="inline-start" aria-hidden="true" />
         {t("demoLogin")}
       </Button>
-
-      <p className="text-center text-xs leading-relaxed text-muted-foreground">
-        {t("prototypeNote")}
-      </p>
     </div>
   )
 }

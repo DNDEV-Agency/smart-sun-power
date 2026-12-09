@@ -148,12 +148,34 @@ export default async function ContactPage({
             <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground sm:text-xl rtl:font-medium rtl:tracking-normal">
               {t("officesTitle")}
             </h2>
-            <div className="flex flex-col gap-7">
+            <div className="flex flex-col divide-y divide-border/70">
               {SITE_CONFIG.offices.map((office) => (
-                <div key={office.id} className="flex flex-col gap-2.5">
-                  <h3 className="text-base font-medium text-foreground">
-                    {typedLocale === "ur" ? office.cityUr : office.cityEn}
-                  </h3>
+                <div
+                  key={office.id}
+                  className="flex flex-col gap-2.5 py-5 first:pt-0 last:pb-0"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-base font-medium text-foreground">
+                      {typedLocale === "ur" ? office.cityUr : office.cityEn}
+                    </h3>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      render={
+                        <a
+                          href={office.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        />
+                      }
+                    >
+                      {t("openMap")}
+                      <ExternalLinkIcon
+                        data-icon="inline-end"
+                        aria-hidden="true"
+                      />
+                    </Button>
+                  </div>
                   <p className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
                     <MapPinIcon
                       className="mt-0.5 size-4 shrink-0 text-foreground"
@@ -174,37 +196,18 @@ export default async function ContactPage({
                       {typedLocale === "ur" ? office.hoursUr : office.hoursEn}
                     </span>
                   </p>
-                  <div className="flex items-center justify-between gap-3 pt-1">
-                    <a
-                      href={`tel:${office.phone.replace(/\s+/g, "")}`}
-                      className="inline-flex items-center gap-2.5 text-sm font-semibold text-foreground hover:underline underline-offset-4"
-                    >
-                      <PhoneIcon
-                        className="size-4 shrink-0 text-foreground"
-                        aria-hidden="true"
-                      />
-                      <span dir="ltr" className="tabular-nums">
-                        {office.phone}
-                      </span>
-                    </a>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      render={
-                        <a
-                          href={office.mapUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        />
-                      }
-                    >
-                      {t("openMap")}
-                      <ExternalLinkIcon
-                        data-icon="inline-end"
-                        aria-hidden="true"
-                      />
-                    </Button>
-                  </div>
+                  <a
+                    href={`tel:${office.phone.replace(/\s+/g, "")}`}
+                    className="inline-flex w-fit items-center gap-2.5 pt-0.5 text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+                  >
+                    <PhoneIcon
+                      className="size-4 shrink-0 text-foreground"
+                      aria-hidden="true"
+                    />
+                    <span dir="ltr" className="tabular-nums">
+                      {office.phone}
+                    </span>
+                  </a>
                 </div>
               ))}
             </div>

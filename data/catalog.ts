@@ -32,6 +32,7 @@ export interface Product {
   name: LocalizedText
   shortDescription: LocalizedText
   description: LocalizedText
+  descriptionMarkdown?: LocalizedText
   pricePkr: number
   compareAtPkr?: number
   rating: number
@@ -925,4 +926,40 @@ export function getProductsByCategory(
   category: ProductCategorySlug
 ): Product[] {
   return PRODUCTS.filter((p) => p.category === category)
+}
+
+export function getProductDescriptionMarkdown(
+  product: Product,
+  locale: AppLocale
+): string {
+  if (product.descriptionMarkdown) {
+    return getLocalized(product.descriptionMarkdown, locale)
+  }
+
+  const title = getLocalized(product.name, locale)
+  const overview = getLocalized(product.description, locale)
+  const warranty = getLocalized(product.warranty, locale)
+  const highlights = product.highlights.map((h) => `- **${getLocalized(h, locale)}**`)
+
+  if (locale === "ur") {
+    return [
+      overview,
+      "",
+      "### اہم خصوصیات",
+      ...highlights,
+      "",
+      "### اصالت اور وارنٹی",
+      `اسمارٹ سن پاور پر **${title}** مکمل فیکٹری سیریل تصدیق اور **${warranty}** کے ساتھ فراہم کی جاتی ہے۔ اسلام آباد اور کراچی میں اسی دن ترسیل اور ملک بھر میں محفوظ کارگو دستیاب ہے۔`,
+    ].join("\n")
+  }
+
+  return [
+    overview,
+    "",
+    "### Key Features",
+    ...highlights,
+    "",
+    "### Authenticity & Warranty",
+    `Get authentic **${product.brand}** equipment in Pakistan with **Smart Sun Power**. Every **${title}** ships with factory serial verification and **${warranty}**, backed by same-day dispatch in Islamabad and Karachi plus insured nationwide cargo.`,
+  ].join("\n")
 }

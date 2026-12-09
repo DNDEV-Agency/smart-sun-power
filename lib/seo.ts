@@ -122,7 +122,7 @@ export function buildOrganizationJsonLd() {
     },
     department: SITE_CONFIG.offices.map((office) => ({
       "@type": "LocalBusiness",
-      name: `${SITE_CONFIG.name} — ${office.cityEn}`,
+      name: `${SITE_CONFIG.name} (${office.cityEn})`,
       telephone: office.phone,
       address: {
         "@type": "PostalAddress",

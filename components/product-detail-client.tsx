@@ -2,7 +2,6 @@
 
 import { RollingNumber } from "@kitlangton/rolling-number/react"
 import {
-  CheckCircle2Icon,
   HeartIcon,
   MinusIcon,
   PlusIcon,
@@ -19,11 +18,13 @@ import { useAuth } from "@/components/auth-provider"
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { useCart } from "@/components/cart-provider"
+import { MarkdownProse } from "@/components/markdown-prose"
 import { ProductCard } from "@/components/product-card"
 import { ProductImage } from "@/components/product-image"
 import { ProductReviewsSection } from "@/components/product-reviews-section"
 import { ResponsiveBreadcrumb } from "@/components/responsive-breadcrumb"
 import { useProductReviews } from "@/components/reviews-provider"
+import { ShareButton } from "@/components/share-button"
 import { StarRating } from "@/components/star-rating"
 import { Badge } from "@/components/ui/badge"
 import { ActionGroup, Button } from "@/components/ui/button"
@@ -51,6 +52,7 @@ import { toast } from "@/components/ui/toast"
 import {
   getCategoryBySlug,
   getLocalized,
+  getProductDescriptionMarkdown,
   type Product,
 } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
@@ -81,7 +83,7 @@ export function ProductDetailClient({
   const locale = useLocale() as AppLocale
   const router = useRouter()
   const { items, addItem, updateQuantity, setDrawerOpen } = useCart()
-  const { isWishlisted, toggleWishlist } = useAuth()
+  const { isAuthenticated, isWishlisted, toggleWishlist } = useAuth()
   const { getProductStats } = useProductReviews()
   const feedback = useFeedback("pop")
 
@@ -91,6 +93,10 @@ export function ProductDetailClient({
 
   const title = getLocalized(product.name, locale)
   const description = getLocalized(product.description, locale)
+  const markdownDescription = React.useMemo(
+    () => getProductDescriptionMarkdown(product, locale),
+    [product, locale]
+  )
   const category = getCategoryBySlug(product.category)
   const topSpecs = product.specs.slice(0, 3)
   const saved = isWishlisted(product.id)
@@ -218,7 +224,7 @@ export function ProductDetailClient({
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted lg:aspect-square lg:max-h-[540px]">
                         <ProductImage
                           src={slide.src}
-                          alt={`${title} — ${slide.label}`}
+                          alt={`${title}: ${slide.label}`}
                           kind={product.category}
                           toneIndex={slide.toneIndex}
                           caption={`${idx + 1} / ${gallerySlides.length} · ${slide.label}`}
@@ -285,62 +291,86 @@ export function ProductDetailClient({
           </div>
 
           <div className="flex min-w-0 flex-col gap-6 md:col-span-6 lg:col-span-5">
-            <div className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                <span translate="no">{product.brand}</span>
-                <span aria-hidden="true">·</span>
-                <span>{product.capacityLabel}</span>
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <span translate="no">{product.brand}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{product.capacityLabel}</span>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1.5">
+                  {isAuthenticated && (
+                    <Tooltip>
+                      <TooltipTrigger
+                        render={
+                          <Button
+                            type="button"
+                            variant={saved ? "secondary" : "outline"}
+                            size="icon-sm"
+                            aria-label={saved ? t("savedItem") : t("saveItem")}
+                            aria-pressed={saved}
+                            onClick={() => {
+                              const added = toggleWishlist(product.id)
+                              feedback(added ? "pop" : "toggle")
+                              toast(
+                                added
+                                  ? t("addedToSaved")
+                                  : t("removedFromSaved"),
+                                { description: title }
+                              )
+                            }}
+                          />
+                        }
+                      >
+                        <HeartIcon
+                          className={cn(
+                            saved && "fill-foreground text-foreground"
+                          )}
+                          aria-hidden="true"
+                        />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        {saved ? t("savedItem") : t("saveItem")}
+                      </TooltipContent>
+                    </Tooltip>
+                  )}
+
+                  <ShareButton
+                    title={title}
+                    text={getLocalized(product.shortDescription, locale)}
+                    size="icon-sm"
+                    variant="outline"
+                  />
+                </div>
               </div>
+
               <ViewTransition name={`product-title-${product.slug}`}>
                 <h1 className="text-[28px] leading-[1.08] font-[450] tracking-[-0.035em] text-foreground sm:text-[34px] lg:text-[38px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
                   {title}
                 </h1>
               </ViewTransition>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <a
-                  href="#reviews"
-                  className="inline-flex items-center gap-2 text-sm text-foreground transition-opacity hover:opacity-75"
-                >
-                  {hasReviews ? (
-                    <>
-                      <StarRating value={ratingAvg} size="sm" />
-                      <span className="font-semibold tabular-nums">
-                        {ratingAvg.toFixed(1)}
-                      </span>
-                      <span className="text-muted-foreground underline underline-offset-4">
-                        {t("reviewsCount", { count: ratingCount })}
-                      </span>
-                    </>
-                  ) : (
-                    <span className="text-muted-foreground underline underline-offset-4">
-                      {t("noReviewsYet")}
+              <a
+                href="#reviews"
+                className="inline-flex w-fit items-center gap-2 pt-0.5 text-sm text-foreground transition-opacity hover:opacity-75"
+              >
+                {hasReviews ? (
+                  <>
+                    <StarRating value={ratingAvg} size="sm" />
+                    <span className="font-semibold tabular-nums">
+                      {ratingAvg.toFixed(1)}
                     </span>
-                  )}
-                </a>
-
-                <Button
-                  type="button"
-                  variant={saved ? "secondary" : "outline"}
-                  size="sm"
-                  aria-pressed={saved}
-                  onClick={() => {
-                    const added = toggleWishlist(product.id)
-                    feedback(added ? "pop" : "toggle")
-                    toast(
-                      added ? t("addedToSaved") : t("removedFromSaved"),
-                      { description: title }
-                    )
-                  }}
-                >
-                  <HeartIcon
-                    data-icon="inline-start"
-                    className={cn(saved && "fill-foreground text-foreground")}
-                    aria-hidden="true"
-                  />
-                  {saved ? t("savedItem") : t("saveItem")}
-                </Button>
-              </div>
+                    <span className="text-muted-foreground underline underline-offset-4">
+                      {t("reviewsCount", { count: ratingCount })}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-muted-foreground underline underline-offset-4">
+                    {t("noReviewsYet")}
+                  </span>
+                )}
+              </a>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -535,8 +565,13 @@ export function ProductDetailClient({
       </div>
 
       <UnderlineTabsCarousel
-        ariaLabel={t("specifications")}
+        ariaLabel={t("description")}
         items={[
+          {
+            value: "description",
+            label: t("description"),
+            content: <MarkdownProse content={markdownDescription} />,
+          },
           {
             value: "specs",
             label: t("specifications"),
@@ -564,28 +599,6 @@ export function ProductDetailClient({
                     </TableRow>
                   </TableBody>
                 </Table>
-              </div>
-            ),
-          },
-          {
-            value: "highlights",
-            label: t("highlights"),
-            content: (
-              <div className="flex max-w-2xl flex-col gap-3.5">
-                {product.highlights.map((item) => (
-                  <div
-                    key={item.en}
-                    className="flex items-start gap-3 text-sm sm:text-base"
-                  >
-                    <CheckCircle2Icon
-                      className="mt-1 size-4 shrink-0 text-foreground"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed text-foreground">
-                      {getLocalized(item, locale)}
-                    </span>
-                  </div>
-                ))}
               </div>
             ),
           },

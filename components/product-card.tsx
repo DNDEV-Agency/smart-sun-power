@@ -36,7 +36,7 @@ export function ProductCard({
   const tProduct = useTranslations("product")
   const locale = useLocale() as AppLocale
   const { items, addItem, updateQuantity, setDrawerOpen } = useCart()
-  const { isWishlisted, toggleWishlist } = useAuth()
+  const { isAuthenticated, isWishlisted, toggleWishlist } = useAuth()
   const { getProductStats } = useProductReviews()
   const feedback = useFeedback("pop")
 
@@ -129,44 +129,46 @@ export function ProductCard({
             )}
           </div>
 
-          <div
-            className="pointer-events-auto relative z-10"
-            onClick={(e) => {
-              e.preventDefault()
-              e.stopPropagation()
-            }}
-          >
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="icon-xs"
-                    aria-label={
-                      saved
-                        ? `${tProduct("savedItem")} — ${title}`
-                        : `${tProduct("saveItem")} — ${title}`
-                    }
-                    aria-pressed={saved}
-                    className="rounded-full bg-background/85 backdrop-blur-xs hover:bg-background"
-                    onClick={handleToggleWishlist}
+          {isAuthenticated && (
+            <div
+              className="pointer-events-auto relative z-10"
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+              }}
+            >
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="icon-xs"
+                      aria-label={
+                        saved
+                          ? `${tProduct("savedItem")}: ${title}`
+                          : `${tProduct("saveItem")}: ${title}`
+                      }
+                      aria-pressed={saved}
+                      className="rounded-full bg-background/85 backdrop-blur-xs hover:bg-background"
+                      onClick={handleToggleWishlist}
+                    />
+                  }
+                >
+                  <HeartIcon
+                    className={cn(
+                      "transition-transform duration-150",
+                      saved && "fill-foreground text-foreground scale-105"
+                    )}
+                    aria-hidden="true"
                   />
-                }
-              >
-                <HeartIcon
-                  className={cn(
-                    "transition-transform duration-150",
-                    saved && "fill-foreground text-foreground scale-105"
-                  )}
-                  aria-hidden="true"
-                />
-              </TooltipTrigger>
-              <TooltipContent>
-                {saved ? tProduct("savedItem") : tProduct("saveItem")}
-              </TooltipContent>
-            </Tooltip>
-          </div>
+                </TooltipTrigger>
+                <TooltipContent>
+                  {saved ? tProduct("savedItem") : tProduct("saveItem")}
+                </TooltipContent>
+              </Tooltip>
+            </div>
+          )}
         </div>
       </div>
 

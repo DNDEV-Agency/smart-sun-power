@@ -111,8 +111,8 @@ export function ServicesCarousel({
               key={service.slug}
               className="basis-[82%] pe-5 sm:basis-[46%] md:basis-[34%] lg:basis-1/5"
             >
-              <article className="group relative flex h-full min-w-0 flex-col gap-3.5">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+              <article className="group relative flex h-full min-w-0 flex-col">
+                <div className="relative aspect-square w-full overflow-hidden bg-muted">
                   <ProductImage
                     alt={getLocalized(service.title, locale)}
                     kind="service"
@@ -120,8 +120,11 @@ export function ServicesCarousel({
                     className="size-full"
                   />
                 </div>
-                <div className="flex flex-1 flex-col gap-2">
-                  <h3 className="text-base leading-6 font-[450] tracking-[-0.02em] text-foreground rtl:font-medium rtl:tracking-normal rtl:leading-[1.4]">
+                <div className="flex flex-1 flex-col gap-1.5 pt-3.5 pb-2">
+                  <span className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    {getLocalized(service.turnaround, locale)}
+                  </span>
+                  <h3 className="line-clamp-2 text-[15px] font-medium leading-snug text-foreground sm:text-base">
                     <Link
                       href={`/services/${service.slug}`}
                       className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
@@ -129,10 +132,10 @@ export function ServicesCarousel({
                       {getLocalized(service.shortTitle, locale)}
                     </Link>
                   </h3>
-                  <p className="line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                     {getLocalized(service.summary, locale)}
                   </p>
-                  <div className="inline-flex w-fit items-center gap-1.5 pt-1 text-sm font-medium tabular-nums text-foreground">
+                  <div className="mt-auto inline-flex w-fit items-center gap-1.5 pt-2 text-base font-semibold tracking-[-0.015em] tabular-nums text-foreground sm:text-lg">
                     <span>
                       {service.startingPricePkr === 0
                         ? tCommon("free")

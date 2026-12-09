@@ -2,6 +2,7 @@ import { ArrowRightIcon } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { CalBookingButton } from "@/components/cal-booking-trigger"
+import { HomeEquipmentBar } from "@/components/home-equipment-bar"
 import { Reveal, StaggerItem } from "@/components/motion-primitives"
 import { ProductCard } from "@/components/product-card"
 import { ProductImage } from "@/components/product-image"
@@ -9,7 +10,7 @@ import { ReviewCard } from "@/components/review-card"
 import { ServicesCarousel } from "@/components/services-carousel"
 import { SolarCalculator } from "@/components/solar-calculator"
 import { ActionGroup, Button } from "@/components/ui/button"
-import { CATEGORIES, getLocalized, PRODUCTS } from "@/data/catalog"
+import { getLocalized, PRODUCTS } from "@/data/catalog"
 import { BLOG_POSTS, REVIEWS } from "@/data/content"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
@@ -163,26 +164,12 @@ export default async function HomePage({
       </section>
 
       {/* Featured Catalog */}
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <h2 className="text-[26px] leading-[1.08] font-[450] tracking-[-0.035em] text-foreground sm:text-[32px] lg:text-[36px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
-                {t("featuredTitle")}
-              </h2>
-              <div className="hidden flex-wrap items-center gap-1 md:flex">
-                {CATEGORIES.map((cat) => (
-                  <Button
-                    key={cat.slug}
-                    variant="ghost"
-                    size="sm"
-                    render={<Link href={`/shop/${cat.slug}`} />}
-                  >
-                    {getLocalized(cat.name, typedLocale)}
-                  </Button>
-                ))}
-              </div>
-            </div>
+            <h2 className="text-[26px] leading-[1.08] font-[450] tracking-[-0.035em] text-foreground sm:text-[32px] lg:text-[36px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
+              {t("featuredTitle")}
+            </h2>
             <Button
               variant="outline"
               size="default"
@@ -198,6 +185,8 @@ export default async function HomePage({
             </Button>
           </div>
         </Reveal>
+
+        <HomeEquipmentBar />
 
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
           {catalogProducts.map((product, idx) => (
@@ -223,7 +212,7 @@ export default async function HomePage({
         </Button>
       </section>
 
-      {/* Engineering Services — Swipeable Carousel on mobile/tablet */}
+      {/* Engineering Services: Swipeable Carousel on mobile/tablet */}
       <ServicesCarousel heading={t("servicesTitle")} />
 
       {/* Solar Calculator */}
@@ -269,7 +258,7 @@ export default async function HomePage({
         </Button>
       </section>
 
-      {/* Verified Customer Reviews — horizontal dividers on mobile, vertical column dividers on desktop */}
+      {/* Verified Customer Reviews: horizontal dividers on mobile, vertical column dividers on desktop */}
       <section className="mx-auto flex w-full max-w-7xl flex-col gap-7 px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4">

@@ -13,6 +13,7 @@ import {
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
+import { useAuth } from "@/components/auth-provider"
 import { useProductReviews } from "@/components/reviews-provider"
 import {
   Command,
@@ -42,6 +43,7 @@ export function CommandSearch({
   const locale = useLocale() as AppLocale
   const router = useRouter()
   const feedback = useFeedback("click")
+  const { isAuthenticated } = useAuth()
   const { getProductStats } = useProductReviews()
 
   React.useEffect(() => {
@@ -120,13 +122,15 @@ export function CommandSearch({
               <UserIcon className="shrink-0 text-foreground" />
               <span>{tNav("account")}</span>
             </CommandItem>
-            <CommandItem
-              value="Saved Items Wishlist محفوظ آلات"
-              onSelect={() => navigate("/account?tab=saved")}
-            >
-              <HeartIcon className="shrink-0 text-foreground" />
-              <span>{tNav("savedItems")}</span>
-            </CommandItem>
+            {isAuthenticated && (
+              <CommandItem
+                value="Saved Items Wishlist محفوظ آلات"
+                onSelect={() => navigate("/account?tab=saved")}
+              >
+                <HeartIcon className="shrink-0 text-foreground" />
+                <span>{tNav("savedItems")}</span>
+              </CommandItem>
+            )}
           </CommandGroup>
 
           <CommandGroup heading={tNav("services")}>

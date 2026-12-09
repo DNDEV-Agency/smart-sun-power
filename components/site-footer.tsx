@@ -42,7 +42,7 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="border-t bg-background pb-[calc(4rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+    <footer className="border-t bg-background pb-[env(safe-area-inset-bottom,0px)]">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-12 pb-6 sm:px-6 lg:px-8 lg:pt-14 lg:pb-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="flex flex-col gap-5 md:col-span-4">

@@ -55,7 +55,7 @@ export function GET(request: NextRequest) {
               `## Verified Customer Reviews`,
               ...productReviews.map(
                 (r) =>
-                  `- **${r.rating}/5 — ${r.title.en}** (${r.authorName}, ${r.city.en}, ${r.date}): ${r.comment.en}`
+                  `- **${r.rating}/5: ${r.title.en}** (${r.authorName}, ${r.city.en}, ${r.date}): ${r.comment.en}`
               ),
             ]
           : []),

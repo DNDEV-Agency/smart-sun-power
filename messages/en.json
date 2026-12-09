@@ -68,7 +68,8 @@
     "blogTitle": "Solar Buying Guides",
     "blogSubtitle": "Practical notes on PKR pricing, net metering, and hardware selection.",
     "ctaBannerTitle": "Need help sizing your system?",
-    "ctaBannerSubtitle": "Book a free 20-minute engineering call or share your electricity bill on WhatsApp."
+    "ctaBannerSubtitle": "Book a free 20-minute engineering call or share your electricity bill on WhatsApp.",
+    "searchPrompt": "Search panels, inverters, 10kW packages, or services…"
   },
   "shop": {
     "title": "Solar Equipment & Systems",
@@ -94,8 +95,11 @@
     "emptyDescription": "Broaden your price limit, clear the search box, or switch categories."
   },
   "product": {
+    "description": "Description",
     "specifications": "Specifications",
     "highlights": "Key Details",
+    "share": "Share",
+    "linkCopied": "Product link copied",
     "warranty": "Warranty",
     "delivery": "Delivery & Installation",
     "deliveryNote": "Same-day dispatch in Islamabad and Karachi. Insured 2 to 4 day nationwide cargo. Turnkey installation available.",
@@ -185,7 +189,7 @@
     "placingOrder": "Confirming Order…",
     "prototypeNotice": "Preview checkout: no real payment is processed. Submitting shows a live order confirmation immediately.",
     "returningCustomer": "Have an account? Sign in to auto-fill saved addresses & track warranty.",
-    "guestNote": "Guest checkout is always available — no account required.",
+    "guestNote": "Guest checkout is always available, no account required.",
     "savedAddressesTitle": "Saved Delivery Addresses",
     "newAddressOption": "Enter a different address",
     "saveAddressLabel": "Save this address to my account for faster checkout"
@@ -270,7 +274,7 @@
     "standardsTitle": "Engineering Standards"
   },
   "contact": {
-    "title": "Contact Us",
+    "title": "Request a Quote or Ask a Question",
     "subtitle": "Visit our Islamabad or Bahria Town Karachi office, call our sales desk, or leave your details below.",
     "formTitle": "Request a Quote or Ask a Question",
     "name": "Full Name",
@@ -295,15 +299,16 @@
   "auth": {
     "title": "Sign in to Smart Sun Power",
     "subtitle": "Track orders, access warranty records, save delivery addresses, and post verified reviews.",
-    "tabPhone": "Phone OTP",
+    "tabPhone": "Phone",
     "tabEmail": "Email",
     "phoneLabel": "Pakistani Mobile Number",
     "phonePlaceholder": "300 1234567",
     "nameLabel": "Full Name (Optional)",
     "namePlaceholder": "Ali Raza",
     "sendOtp": "Send Verification Code",
-    "otpSentTo": "Enter the 6-digit code sent via SMS / WhatsApp to",
-    "otpDemoHint": "Preview mode: enter 123456 or any 6 digits to verify instantly.",
+    "otpSentPhone": "Enter the 6-digit code sent via SMS / WhatsApp to",
+    "otpSentEmail": "Enter the 6-digit code sent to your email",
+    "otpDemoHint": "Enter 123456 or any 6 digits to verify.",
     "verifyOtp": "Verify & Continue",
     "changeNumber": "Edit",
     "backToPhone": "Back",
@@ -311,13 +316,8 @@
     "resendIn": "Resend in {seconds}s",
     "emailLabel": "Email Address",
     "emailPlaceholder": "you@example.pk",
-    "passwordLabel": "Password",
-    "passwordPlaceholder": "Enter password",
-    "continueEmail": "Continue with Email",
-    "orDivider": "or try preview account",
+    "orDivider": "or",
     "demoLogin": "Continue as Demo User (Ali Raza)",
-    "demoLoginDesc": "Pre-loaded with orders, saved addresses & wishlist",
-    "prototypeNote": "Prototype preview: authentication is simulated locally in your browser.",
     "welcomeBack": "Signed in as {name}",
     "signedOut": "You have been signed out."
   },
@@ -370,7 +370,7 @@
   },
   "trackOrder": {
     "title": "Track Your Order",
-    "subtitle": "Check real-time dispatch, cargo, and warranty status with your Order Reference — no login required.",
+    "subtitle": "Check live dispatch, cargo, and warranty status with your Order Reference. No login required.",
     "orderIdLabel": "Order Reference",
     "orderIdPlaceholder": "e.g. SSP-2026-4819",
     "phoneLabel": "Phone Number (Optional)",

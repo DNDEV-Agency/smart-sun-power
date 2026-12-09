@@ -93,8 +93,8 @@ export function StarRatingInput({
               aria-checked={value === star}
               aria-label={
                 locale === "ur"
-                  ? `${star} اسٹار — ${RATING_LABELS[star].ur}`
-                  : `${star} star${star > 1 ? "s" : ""} — ${RATING_LABELS[star].en}`
+                  ? `${star} اسٹار: ${RATING_LABELS[star].ur}`
+                  : `${star} star${star > 1 ? "s" : ""}: ${RATING_LABELS[star].en}`
               }
               onMouseEnter={() => setHovered(star)}
               onClick={() => {

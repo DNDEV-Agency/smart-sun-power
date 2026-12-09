@@ -17,6 +17,7 @@ import {
   useCart,
   type SavedOrder,
 } from "@/components/cart-provider"
+import { MaskedValue } from "@/components/masked-value"
 import { OrderItemRow } from "@/components/order-item-row"
 import { OrderStatusTimeline } from "@/components/order-status-timeline"
 import { ResponsiveBreadcrumb } from "@/components/responsive-breadcrumb"
@@ -325,12 +326,11 @@ export function TrackOrderClient() {
                   {foundOrder.customer.address}, {foundOrder.customer.city},{" "}
                   {foundOrder.customer.province}
                 </span>
-                <span
-                  dir="ltr"
-                  className="w-fit text-xs tabular-nums text-muted-foreground"
-                >
-                  {foundOrder.customer.phone}
-                </span>
+                <MaskedValue
+                  value={foundOrder.customer.phone}
+                  kind="phone"
+                  className="w-fit text-xs text-muted-foreground"
+                />
               </div>
 
               <Separator />

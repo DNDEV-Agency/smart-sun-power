@@ -153,7 +153,7 @@ const RAW_SEED_PRODUCT_REVIEWS: ProductReview[] = [
       ur: "کے الیکٹرک کی لوڈشیڈنگ سے مکمل نجات",
     },
     comment: {
-      en: "Switchover is instant — my home office PCs and Wi-Fi never restart. The 10kWh lithium bank easily carries 1 AC plus fans and lights all night.",
+      en: "Switchover is instant, so my home office PCs and Wi-Fi never restart. The 10kWh lithium bank easily carries 1 AC plus fans and lights all night.",
       ur: "بجلی جانے پر سوئچ اوور فوراً ہوتا ہے، کمپیوٹر اور انٹرنیٹ بند نہیں ہوتے۔ 10 کلو واٹ آور لیتھیم بیٹری پوری رات ایک اے سی اور پنکھے چلا لیتی ہے۔",
     },
     date: "2026-07-19",
@@ -375,7 +375,7 @@ const RAW_SEED_PRODUCT_REVIEWS: ProductReview[] = [
     city: { en: "Karachi (DHA Phase 6)", ur: "کراچی (ڈی ایچ اے فیز 6)" },
     rating: 5,
     title: {
-      en: "Silent fanless IP65 body — runs cool indoors",
+      en: "Silent fanless IP65 body that runs cool indoors",
       ur: "خاموش IP65 باڈی، گھر کے اندر کوئی شور نہیں",
     },
     comment: {
@@ -415,7 +415,7 @@ const RAW_SEED_PRODUCT_REVIEWS: ProductReview[] = [
       ur: "انورٹر لاجواب ہے، موبائل ایپ تھوڑی تیز ہو سکتی ہے",
     },
     comment: {
-      en: "Hardware itself is rock solid — zero overheating in July. The Solarman app refreshes every 5 minutes which is normal, though live Bluetooth view is handy.",
+      en: "Hardware itself is rock solid with zero overheating in July. The Solarman app refreshes every 5 minutes which is normal, though live Bluetooth view is handy.",
       ur: "انورٹر کی کارکردگی جولائی کی گرمی میں بھی بہترین ہے۔ ایپ 5 منٹ بعد اپڈیٹ ہوتی ہے جو معمول کی بات ہے۔",
     },
     date: "2026-05-12",
@@ -525,8 +525,8 @@ const RAW_SEED_PRODUCT_REVIEWS: ProductReview[] = [
     city: { en: "Islamabad (Bahria Enclave)", ur: "اسلام آباد (بحریہ انکلیو)" },
     rating: 5,
     title: {
-      en: "Replaced 4 tubular batteries — night and day difference",
-      ur: "4 ٹیوبلر بیٹریوں کی جگہ لی — زمین آسمان کا فرق ہے",
+      en: "Replaced 4 tubular batteries, night and day difference",
+      ur: "4 ٹیوبلر بیٹریوں کی جگہ لی، زمین آسمان کا فرق ہے",
     },
     comment: {
       en: "No acid smell, no distilled water top-ups, charges back to 100% in under 2 hours on solar. Works seamlessly with our Inverex Nitrox.",
@@ -587,7 +587,7 @@ const RAW_SEED_PRODUCT_REVIEWS: ProductReview[] = [
       ur: "حقیقی 14 گیج ہاٹ ڈپ گیلوانائزڈ اسٹیل",
     },
     comment: {
-      en: "Checked thickness with a vernier caliper — exactly 14G as promised. Stainless steel nuts/bolts and rawl bolts were included in the kit.",
+      en: "Checked thickness with a vernier caliper, and it is true 14G as promised. Stainless steel nuts, bolts, and rawl bolts were included in the kit.",
       ur: "گیج چیک کیا تو وعدے کے مطابق بالکل 14 گیج نکلا۔ اسٹین لیس اسٹیل نٹ بولٹ بھی کٹ میں شامل تھے۔",
     },
     date: "2026-06-25",

@@ -51,7 +51,7 @@ export function GET() {
                 .slice(0, 2)
                 .map(
                   (r) =>
-                    `  - ${r.rating}/5 by ${r.authorName} (${r.city.en}): "${r.title.en}" — ${r.comment.en}`
+                    `  - ${r.rating}/5 by ${r.authorName} (${r.city.en}): "${r.title.en}". ${r.comment.en}`
                 ),
             ]
           : [])

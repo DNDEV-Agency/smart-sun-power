@@ -14,20 +14,37 @@ function Progress({
   className,
   children,
   value,
+  max = 100,
+  size = "default",
+  delayMs = 0,
   ...props
 }: Omit<React.ComponentProps<typeof ProgressRoot>, "children"> & {
   children?: React.ReactNode
+  size?: "default" | "sm"
+  delayMs?: number
 }) {
+  const ratio =
+    typeof value === "number" && max > 0
+      ? Math.max(0, Math.min(1, value / max))
+      : 0
+
   return (
     <ProgressRoot
       value={value}
+      max={max}
       data-slot="progress"
+      data-size={size}
       className={cn("flex flex-wrap gap-3", className)}
       {...props}
     >
       {children}
-      <ProgressTrack>
-        <ProgressIndicator />
+      <ProgressTrack size={size}>
+        <ProgressIndicator
+          style={{
+            transform: `scaleX(${ratio})`,
+            transitionDelay: delayMs > 0 ? `${delayMs}ms` : undefined,
+          }}
+        />
       </ProgressTrack>
     </ProgressRoot>
   )
@@ -35,12 +52,16 @@ function Progress({
 
 function ProgressTrack({
   className,
+  size = "default",
   ...props
-}: React.ComponentProps<typeof ProgressTrackPrimitive>) {
+}: React.ComponentProps<typeof ProgressTrackPrimitive> & {
+  size?: "default" | "sm"
+}) {
   return (
     <ProgressTrackPrimitive
+      data-size={size}
       className={cn(
-        "relative flex h-3 w-full items-center overflow-x-hidden rounded-full bg-muted",
+        "relative flex h-3 w-full items-center overflow-hidden rounded-full bg-muted data-[size=sm]:h-2",
         className
       )}
       data-slot="progress-track"
@@ -55,7 +76,10 @@ function ProgressIndicator({
 }: React.ComponentProps<typeof ProgressIndicatorPrimitive>) {
   return (
     <ProgressIndicatorPrimitive
-      className={cn("h-full bg-primary transition-all", className)}
+      className={cn(
+        "h-full w-full! origin-left rounded-full bg-primary transition-transform duration-500 ease-[var(--ease-out)] will-change-transform motion-reduce:transition-none rtl:origin-right",
+        className
+      )}
       {...props}
     />
   )

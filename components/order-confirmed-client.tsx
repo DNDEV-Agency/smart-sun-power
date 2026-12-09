@@ -13,6 +13,7 @@ import { useAuth } from "@/components/auth-provider"
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { useCart } from "@/components/cart-provider"
+import { MaskedValue } from "@/components/masked-value"
 import { OrderItemRow } from "@/components/order-item-row"
 import { OrderStatusTimeline } from "@/components/order-status-timeline"
 import { Badge } from "@/components/ui/badge"
@@ -135,12 +136,11 @@ export function OrderConfirmedClient() {
                 {order.customer.address}, {order.customer.city},{" "}
                 {order.customer.province}
               </span>
-              <span
-                dir="ltr"
-                className="w-fit text-sm tabular-nums text-muted-foreground"
-              >
-                {order.customer.phone}
-              </span>
+              <MaskedValue
+                value={order.customer.phone}
+                kind="phone"
+                className="w-fit text-sm text-muted-foreground"
+              />
             </div>
 
             <Separator />
@@ -152,9 +152,13 @@ export function OrderConfirmedClient() {
               <span className="font-medium uppercase text-foreground">
                 {order.paymentMethod}
               </span>
-              <span className="text-muted-foreground">
-                {order.customer.email}
-              </span>
+              {order.customer.email && (
+                <MaskedValue
+                  value={order.customer.email}
+                  kind="email"
+                  className="w-fit text-muted-foreground"
+                />
+              )}
             </div>
           </div>
 

@@ -48,6 +48,7 @@ import {
 import { CartDrawer } from "@/components/cart-drawer"
 import { useCart } from "@/components/cart-provider"
 import { CommandSearch } from "@/components/command-search"
+import { MaskedValue } from "@/components/masked-value"
 import { ProductImage } from "@/components/product-image"
 import { useAppSound } from "@/components/sound-provider"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -61,6 +62,9 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
@@ -117,6 +121,14 @@ export function SiteHeader() {
 
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+
+  React.useEffect(() => {
+    const openSearch = () => setSearchOpen(true)
+    window.addEventListener("smart-sun-power:open-search", openSearch)
+    return () => {
+      window.removeEventListener("smart-sun-power:open-search", openSearch)
+    }
+  }, [])
 
   const directNav = [
     { href: "/calculator", label: t("calculator") },
@@ -197,7 +209,7 @@ export function SiteHeader() {
               <TruckIcon className="size-3.5" aria-hidden="true" />
               <span>{t("trackOrder")}</span>
             </Link>
-            <Separator orientation="vertical" className="h-3.5" />
+            <Separator orientation="vertical" size="sm" />
             {SOCIAL_LINKS.map(({ href, label, Icon }) => (
               <Tooltip key={label}>
                 <TooltipTrigger
@@ -409,14 +421,14 @@ export function SiteHeader() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="ms-auto flex shrink-0 items-center gap-2">
             <Tooltip shortcut="mod+k">
               <TooltipTrigger
                 render={
                   <Button
                     type="button"
                     variant="outline"
-                    size="icon-sm"
+                    size="icon"
                     data-command-trigger
                     aria-label={t("searchShort")}
                     className="xl:hidden"
@@ -463,266 +475,14 @@ export function SiteHeader() {
 
             <Separator
               orientation="vertical"
-              className="mx-0.5 hidden h-5 sm:block"
+              size="md"
+              className="mx-0.5 hidden sm:block"
             />
-
-            <DropdownMenu>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <DropdownMenuTrigger
-                      render={
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon-sm"
-                          aria-label={locale === "ur" ? "زبان" : "Language"}
-                        />
-                      }
-                    />
-                  }
-                >
-                  <GlobeIcon aria-hidden="true" />
-                </TooltipTrigger>
-                <TooltipContent side="bottom">
-                  {locale === "ur" ? "زبان تبدیل کریں" : "Language (EN / اردو)"}
-                </TooltipContent>
-              </Tooltip>
-              <DropdownMenuContent align="end">
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel>
-                    {locale === "ur" ? "زبان" : "Language"}
-                  </DropdownMenuLabel>
-                  <DropdownMenuItem onClick={() => selectLocale("en")}>
-                    <span className="flex-1">English</span>
-                    {locale === "en" && (
-                      <CheckIcon className="ms-auto" aria-hidden="true" />
-                    )}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => selectLocale("ur")}>
-                    <span className="flex-1">اردو</span>
-                    {locale === "ur" && (
-                      <CheckIcon className="ms-auto" aria-hidden="true" />
-                    )}
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            <DropdownMenu>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <DropdownMenuTrigger
-                      render={
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon-sm"
-                          className="hidden sm:inline-flex"
-                          aria-label={
-                            locale === "ur"
-                              ? "تھیم اور آواز"
-                              : "Appearance and audio"
-                          }
-                        />
-                      }
-                    />
-                  }
-                >
-                  <SunIcon className="dark:hidden" aria-hidden="true" />
-                  <MoonIcon className="hidden dark:block" aria-hidden="true" />
-                </TooltipTrigger>
-                <TooltipContent side="bottom">
-                  {locale === "ur" ? "تھیم اور آواز" : "Theme & sound"}
-                </TooltipContent>
-              </Tooltip>
-              <DropdownMenuContent align="end">
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel>
-                    {locale === "ur" ? "تھیم" : "Appearance"}
-                  </DropdownMenuLabel>
-                  <DropdownMenuItem
-                    onClick={() => {
-                      feedback("toggle")
-                      setTheme("system")
-                    }}
-                  >
-                    <MonitorIcon aria-hidden="true" />
-                    {t("themeSystem")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => {
-                      feedback("toggle")
-                      setTheme("light")
-                    }}
-                  >
-                    <SunIcon aria-hidden="true" />
-                    {t("themeLight")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => {
-                      feedback("toggle")
-                      setTheme("dark")
-                    }}
-                  >
-                    <MoonIcon aria-hidden="true" />
-                    {t("themeDark")}
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuItem
-                    data-sound="custom"
-                    onClick={toggleEnabled}
-                  >
-                    {soundEnabled ? (
-                      <Volume2Icon aria-hidden="true" />
-                    ) : (
-                      <VolumeXIcon aria-hidden="true" />
-                    )}
-                    {soundEnabled ? t("soundOn") : t("soundMuted")}
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            <Separator
-              orientation="vertical"
-              className="mx-0.5 hidden h-5 sm:block"
-            />
-
-            <DropdownMenu>
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <DropdownMenuTrigger
-                      render={
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon-sm"
-                          className="hidden p-0 sm:inline-flex"
-                          aria-label={
-                            isAuthenticated && user
-                              ? `${t("account")} (${user.fullName})`
-                              : t("account")
-                          }
-                        />
-                      }
-                    />
-                  }
-                >
-                  {isAuthenticated && user ? (
-                    <Avatar size="sm">
-                      {user.avatar && (
-                        <AvatarImage src={user.avatar} alt={user.fullName} />
-                      )}
-                      <AvatarFallback>
-                        {getUserInitials(user.fullName)}
-                      </AvatarFallback>
-                    </Avatar>
-                  ) : (
-                    <UserIcon aria-hidden="true" />
-                  )}
-                </TooltipTrigger>
-                <TooltipContent side="bottom">
-                  {isAuthenticated && user ? user.fullName : t("account")}
-                </TooltipContent>
-              </Tooltip>
-              <DropdownMenuContent align="end" className="w-56">
-                {isAuthenticated && user ? (
-                  <>
-                    <DropdownMenuGroup>
-                      <DropdownMenuLabel className="flex flex-col gap-0.5">
-                        <span className="truncate font-semibold text-foreground">
-                          {user.fullName}
-                        </span>
-                        <span
-                          dir="ltr"
-                          className="truncate text-xs font-normal text-muted-foreground"
-                        >
-                          {user.phone || user.email}
-                        </span>
-                      </DropdownMenuLabel>
-                      <DropdownMenuItem render={<Link href="/account" />}>
-                        <UserIcon aria-hidden="true" />
-                        {t("account")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        render={<Link href="/account?tab=orders" />}
-                      >
-                        <PackageIcon aria-hidden="true" />
-                        {t("myOrders")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        render={<Link href="/account?tab=saved" />}
-                      >
-                        <HeartIcon aria-hidden="true" />
-                        <span className="flex-1">{t("savedItems")}</span>
-                        {wishlist.length > 0 && (
-                          <Badge variant="secondary" className="tabular-nums">
-                            {wishlist.length}
-                          </Badge>
-                        )}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem render={<Link href="/track-order" />}>
-                        <TruckIcon aria-hidden="true" />
-                        {t("trackOrder")}
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuGroup>
-                      <DropdownMenuItem
-                        onClick={() => {
-                          feedback("toggle")
-                          signOut()
-                          toast(tAuth("signedOut"))
-                        }}
-                      >
-                        <LogOutIcon aria-hidden="true" />
-                        {t("signOut")}
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
-                  </>
-                ) : (
-                  <>
-                    <DropdownMenuGroup>
-                      <DropdownMenuLabel>{t("account")}</DropdownMenuLabel>
-                      <DropdownMenuItem
-                        onClick={() => {
-                          feedback("open")
-                          openAuthModal()
-                        }}
-                      >
-                        <UserIcon aria-hidden="true" />
-                        {t("signIn")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem render={<Link href="/track-order" />}>
-                        <TruckIcon aria-hidden="true" />
-                        {t("trackOrder")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        render={<Link href="/account?tab=saved" />}
-                      >
-                        <HeartIcon aria-hidden="true" />
-                        <span className="flex-1">{t("savedItems")}</span>
-                        {wishlist.length > 0 && (
-                          <Badge variant="secondary" className="tabular-nums">
-                            {wishlist.length}
-                          </Badge>
-                        )}
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
-                  </>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
 
             <Button
               type="button"
               variant="outline"
-              size={itemCount > 0 ? "sm" : "icon-sm"}
+              size={itemCount > 0 ? "default" : "icon"}
               className="sm:hidden"
               aria-label={
                 itemCount > 0 ? `${t("cart")} (${itemCount})` : t("cart")
@@ -785,6 +545,213 @@ export function SiteHeader() {
               {t("consultation")}
             </Button>
 
+            <Separator
+              orientation="vertical"
+              size="md"
+              className="mx-0.5 hidden sm:block"
+            />
+
+            <DropdownMenu>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <DropdownMenuTrigger
+                      render={
+                        isAuthenticated && user ? (
+                          <button
+                            type="button"
+                            className="inline-flex shrink-0 rounded-full outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-ring"
+                            aria-label={`${t("account")} (${user.fullName})`}
+                          />
+                        ) : (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            aria-label={t("account")}
+                          />
+                        )
+                      }
+                    />
+                  }
+                >
+                  {isAuthenticated && user ? (
+                    <Avatar size="lg">
+                      {user.avatar && (
+                        <AvatarImage src={user.avatar} alt={user.fullName} />
+                      )}
+                      <AvatarFallback>
+                        {getUserInitials(user.fullName)}
+                      </AvatarFallback>
+                    </Avatar>
+                  ) : (
+                    <UserIcon aria-hidden="true" />
+                  )}
+                </TooltipTrigger>
+                <TooltipContent side="bottom">
+                  {isAuthenticated && user ? user.fullName : t("account")}
+                </TooltipContent>
+              </Tooltip>
+              <DropdownMenuContent align="end" className="w-60">
+                {isAuthenticated && user ? (
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel className="flex flex-col gap-0.5">
+                      <span className="truncate font-semibold text-foreground">
+                        {user.fullName}
+                      </span>
+                      {(user.phone || user.email) && (
+                        <MaskedValue
+                          value={user.phone || user.email}
+                          className="text-xs font-normal text-muted-foreground"
+                        />
+                      )}
+                    </DropdownMenuLabel>
+                    <DropdownMenuItem render={<Link href="/account" />}>
+                      <UserIcon aria-hidden="true" />
+                      {t("account")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      render={<Link href="/account?tab=orders" />}
+                    >
+                      <PackageIcon aria-hidden="true" />
+                      {t("myOrders")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      render={<Link href="/account?tab=saved" />}
+                    >
+                      <HeartIcon aria-hidden="true" />
+                      <span className="flex-1">{t("savedItems")}</span>
+                      {wishlist.length > 0 && (
+                        <Badge variant="secondary" className="tabular-nums">
+                          {wishlist.length}
+                        </Badge>
+                      )}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem render={<Link href="/track-order" />}>
+                      <TruckIcon aria-hidden="true" />
+                      {t("trackOrder")}
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                ) : (
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel>{t("account")}</DropdownMenuLabel>
+                    <DropdownMenuItem
+                      onClick={() => {
+                        feedback("open")
+                        openAuthModal()
+                      }}
+                    >
+                      <UserIcon aria-hidden="true" />
+                      {t("signIn")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem render={<Link href="/track-order" />}>
+                      <TruckIcon aria-hidden="true" />
+                      {t("trackOrder")}
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                )}
+
+                <DropdownMenuSeparator />
+
+                <DropdownMenuGroup>
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger>
+                      <GlobeIcon aria-hidden="true" />
+                      <span className="flex-1">
+                        {locale === "ur" ? "زبان" : "Language"}
+                      </span>
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent>
+                      <DropdownMenuItem onClick={() => selectLocale("en")}>
+                        <span className="flex-1">English</span>
+                        {locale === "en" && (
+                          <CheckIcon className="ms-auto" aria-hidden="true" />
+                        )}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => selectLocale("ur")}>
+                        <span className="flex-1">اردو</span>
+                        {locale === "ur" && (
+                          <CheckIcon className="ms-auto" aria-hidden="true" />
+                        )}
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+
+                  <DropdownMenuSub>
+                    <DropdownMenuSubTrigger>
+                      <SunIcon className="dark:hidden" aria-hidden="true" />
+                      <MoonIcon
+                        className="hidden dark:block"
+                        aria-hidden="true"
+                      />
+                      <span className="flex-1">
+                        {locale === "ur" ? "تھیم" : "Appearance"}
+                      </span>
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent>
+                      <DropdownMenuItem
+                        onClick={() => {
+                          feedback("toggle")
+                          setTheme("system")
+                        }}
+                      >
+                        <MonitorIcon aria-hidden="true" />
+                        {t("themeSystem")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => {
+                          feedback("toggle")
+                          setTheme("light")
+                        }}
+                      >
+                        <SunIcon aria-hidden="true" />
+                        {t("themeLight")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => {
+                          feedback("toggle")
+                          setTheme("dark")
+                        }}
+                      >
+                        <MoonIcon aria-hidden="true" />
+                        {t("themeDark")}
+                      </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+
+                  <DropdownMenuItem
+                    data-sound="custom"
+                    onClick={toggleEnabled}
+                  >
+                    {soundEnabled ? (
+                      <Volume2Icon aria-hidden="true" />
+                    ) : (
+                      <VolumeXIcon aria-hidden="true" />
+                    )}
+                    {soundEnabled ? t("soundOn") : t("soundMuted")}
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+
+                {isAuthenticated && (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem
+                        onClick={() => {
+                          feedback("toggle")
+                          signOut()
+                          toast(tAuth("signedOut"))
+                        }}
+                      >
+                        <LogOutIcon aria-hidden="true" />
+                        {t("signOut")}
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <Tooltip>
                 <TooltipTrigger
@@ -794,7 +761,7 @@ export function SiteHeader() {
                         <Button
                           type="button"
                           variant="outline"
-                          size="icon-sm"
+                          size="icon"
                           className="lg:hidden"
                           aria-label={t("menu")}
                         />
@@ -841,12 +808,12 @@ export function SiteHeader() {
                           <span className="truncate text-sm font-semibold text-foreground">
                             {user.fullName}
                           </span>
-                          <span
-                            dir="ltr"
-                            className="truncate text-xs text-muted-foreground"
-                          >
-                            {user.phone || user.email}
-                          </span>
+                          {(user.phone || user.email) && (
+                            <MaskedValue
+                              value={user.phone || user.email}
+                              className="text-xs text-muted-foreground"
+                            />
+                          )}
                         </div>
                       </Link>
                       <Button
@@ -1020,11 +987,22 @@ export function SiteHeader() {
       <CartDrawer />
       <AuthDialog />
 
-      <div className="fixed end-5 bottom-5 z-30 hidden md:block">
+      <div className="fixed end-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-30 md:end-5 md:bottom-5">
+        <Button
+          variant="default"
+          size="icon-xl"
+          aria-label={tCommon("whatsappUs")}
+          className="shadow-sm md:hidden"
+          render={
+            <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" />
+          }
+        >
+          <WhatsAppIcon />
+        </Button>
         <Button
           variant="default"
           size="lg"
-          className="shadow-sm hover:-translate-y-0.5"
+          className="hidden shadow-sm hover:-translate-y-0.5 md:inline-flex"
           render={
             <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" />
           }
@@ -1033,75 +1011,6 @@ export function SiteHeader() {
           {tCommon("whatsappUs")}
         </Button>
       </div>
-
-      <nav
-        aria-label="Mobile quick actions"
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-sm md:hidden"
-      >
-        <div className="grid h-16 grid-cols-5 items-center px-1">
-          <Link
-            href="/shop"
-            className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
-              pathname.startsWith("/shop") && "font-semibold text-foreground"
-            )}
-          >
-            <StoreIcon className="size-5 text-foreground" aria-hidden="true" />
-            <span>{t("shop")}</span>
-          </Link>
-          <Link
-            href="/services"
-            className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
-              pathname.startsWith("/services") && "font-semibold text-foreground"
-            )}
-          >
-            <WrenchIcon className="size-5 text-foreground" aria-hidden="true" />
-            <span>{t("services")}</span>
-          </Link>
-          <Link
-            href="/calculator"
-            className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
-              pathname.startsWith("/calculator") &&
-                "font-semibold text-foreground"
-            )}
-          >
-            <CalculatorIcon
-              className="size-5 text-foreground"
-              aria-hidden="true"
-            />
-            <span>{t("calculator")}</span>
-          </Link>
-          <Link
-            href="/account"
-            className={cn(
-              "relative flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/70 transition-colors",
-              pathname.startsWith("/account") && "font-semibold text-foreground"
-            )}
-          >
-            <span className="relative">
-              <UserIcon className="size-5 text-foreground" aria-hidden="true" />
-              {isAuthenticated && (
-                <span
-                  className="absolute -end-0.5 -top-0.5 size-2 rounded-full bg-foreground ring-2 ring-background"
-                  aria-hidden="true"
-                />
-              )}
-            </span>
-            <span>{t("account")}</span>
-          </Link>
-          <a
-            href={whatsAppHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center gap-1 py-1 text-xs font-medium text-foreground/80 transition-colors hover:text-foreground"
-          >
-            <WhatsAppIcon className="size-5 text-foreground" />
-            <span>{tCommon("whatsappUs")}</span>
-          </a>
-        </div>
-      </nav>
     </>
   )
 }

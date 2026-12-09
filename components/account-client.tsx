@@ -39,6 +39,7 @@ import {
   useCart,
   type SavedOrder,
 } from "@/components/cart-provider"
+import { MaskedValue } from "@/components/masked-value"
 import { OrderItemRow } from "@/components/order-item-row"
 import { OrderStatusTimeline } from "@/components/order-status-timeline"
 import { ProductCard } from "@/components/product-card"
@@ -517,13 +518,9 @@ function AccountDashboard({
                 <Badge variant="secondary">Demo</Badge>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-muted-foreground">
-              {user.phone && (
-                <span dir="ltr" className="tabular-nums">
-                  {user.phone}
-                </span>
-              )}
-              {user.email && <span>{user.email}</span>}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+              {user.phone && <MaskedValue value={user.phone} kind="phone" />}
+              {user.email && <MaskedValue value={user.email} kind="email" />}
               {user.city && <span>{user.city}</span>}
             </div>
           </div>
@@ -808,12 +805,11 @@ function AccountDashboard({
                     <span className="text-muted-foreground">
                       {addr.city}, {addr.province}
                     </span>
-                    <span
-                      dir="ltr"
-                      className="w-fit text-xs tabular-nums text-muted-foreground"
-                    >
-                      {addr.phone}
-                    </span>
+                    <MaskedValue
+                      value={addr.phone}
+                      kind="phone"
+                      className="w-fit text-xs text-muted-foreground"
+                    />
                   </div>
 
                   <div className="flex items-center gap-2 border-t border-border/70 pt-4">
@@ -907,12 +903,20 @@ function AccountDashboard({
                           <span className="text-sm font-semibold text-foreground">
                             {pm.label}
                           </span>
-                          <span
-                            dir="ltr"
-                            className="w-fit text-xs tabular-nums text-muted-foreground"
-                          >
-                            {pm.detail}
-                          </span>
+                          {pm.type === "jazzcash" || pm.type === "easypaisa" ? (
+                            <MaskedValue
+                              value={pm.detail}
+                              kind="phone"
+                              className="w-fit text-xs text-muted-foreground"
+                            />
+                          ) : (
+                            <span
+                              dir="ltr"
+                              className="w-fit text-xs tabular-nums text-muted-foreground"
+                            >
+                              {pm.detail}
+                            </span>
+                          )}
                         </div>
                       </div>
                       {pm.isDefault && (

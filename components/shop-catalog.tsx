@@ -88,7 +88,7 @@ export function ShopCatalog({
   const router = useRouter()
   const feedback = useFeedback("tick")
   const { getProductStats } = useProductReviews()
-  const { isWishlisted, wishlist } = useAuth()
+  const { isAuthenticated, isWishlisted, wishlist } = useAuth()
 
   const [query, setQuery] = React.useState("")
   const [brand, setBrand] = React.useState("all")
@@ -158,7 +158,7 @@ export function ShopCatalog({
       if (inStockOnly && !p.inStock) {
         return false
       }
-      if (savedOnly && !isWishlisted(p.id)) {
+      if (isAuthenticated && savedOnly && !isWishlisted(p.id)) {
         return false
       }
       if (ratingFloor > 0) {
@@ -209,6 +209,7 @@ export function ShopCatalog({
     maxPrice,
     minRating,
     inStockOnly,
+    isAuthenticated,
     savedOnly,
     sort,
     getProductStats,
@@ -246,11 +247,13 @@ export function ShopCatalog({
     }
   }
 
+  const effectiveSavedOnly = isAuthenticated && savedOnly
+
   const activeFilterCount =
     (brand !== "all" ? 1 : 0) +
     (minRating !== "0" ? 1 : 0) +
     (inStockOnly ? 1 : 0) +
-    (savedOnly ? 1 : 0) +
+    (effectiveSavedOnly ? 1 : 0) +
     ((maxPrice[0] ?? MAX_CATALOG_PRICE) < MAX_CATALOG_PRICE ? 1 : 0)
 
   const hasFilters =
@@ -497,31 +500,33 @@ export function ShopCatalog({
                     />
                   </div>
 
-                  <div className="flex items-center justify-between gap-3">
-                    <FieldLabel
-                      htmlFor="filter-saved"
-                      className="cursor-pointer font-normal"
-                    >
-                      <span className="inline-flex items-center gap-1.5">
-                        <HeartIcon className="size-4" aria-hidden="true" />
-                        <span>{t("savedOnly")}</span>
-                        {wishlist.length > 0 && (
-                          <span className="text-xs tabular-nums text-muted-foreground">
-                            ({wishlist.length})
-                          </span>
-                        )}
-                      </span>
-                    </FieldLabel>
-                    <Switch
-                      id="filter-saved"
-                      checked={savedOnly}
-                      onCheckedChange={(checked) => {
-                        feedback("toggle")
-                        setSavedOnly(Boolean(checked))
-                        resetPagination()
-                      }}
-                    />
-                  </div>
+                  {isAuthenticated && (
+                    <div className="flex items-center justify-between gap-3">
+                      <FieldLabel
+                        htmlFor="filter-saved"
+                        className="cursor-pointer font-normal"
+                      >
+                        <span className="inline-flex items-center gap-1.5">
+                          <HeartIcon className="size-4" aria-hidden="true" />
+                          <span>{t("savedOnly")}</span>
+                          {wishlist.length > 0 && (
+                            <span className="text-xs tabular-nums text-muted-foreground">
+                              ({wishlist.length})
+                            </span>
+                          )}
+                        </span>
+                      </FieldLabel>
+                      <Switch
+                        id="filter-saved"
+                        checked={savedOnly}
+                        onCheckedChange={(checked) => {
+                          feedback("toggle")
+                          setSavedOnly(Boolean(checked))
+                          resetPagination()
+                        }}
+                      />
+                    </div>
+                  )}
                 </FieldGroup>
               </div>
               <SheetFooter>
@@ -616,7 +621,7 @@ export function ShopCatalog({
               <XIcon data-icon="inline-end" aria-hidden="true" />
             </Button>
           )}
-          {savedOnly && (
+          {effectiveSavedOnly && (
             <Button
               type="button"
               variant="secondary"

@@ -1,6 +1,7 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { RollingNumber } from "@kitlangton/rolling-number/react"
 import {
   BadgeCheckIcon,
   LockIcon,
@@ -10,6 +11,7 @@ import {
   Trash2Icon,
   XIcon,
 } from "lucide-react"
+import { useInView, useReducedMotion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
@@ -64,6 +66,10 @@ import type { AppLocale } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
 
 const PAGE_SIZE = 4
+const RATING_FORMAT: Intl.NumberFormatOptions = {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+}
 
 function formatReviewDate(isoDate: string, locale: AppLocale) {
   const parsed = new Date(`${isoDate}T00:00:00Z`)
@@ -145,6 +151,11 @@ export function ProductReviewsSection({ product }: { product: Product }) {
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE)
   const [dialogOpen, setDialogOpen] = React.useState(false)
   const [ratingValue, setRatingValue] = React.useState<1 | 2 | 3 | 4 | 5>(5)
+
+  const summaryRef = React.useRef<HTMLElement | null>(null)
+  const summaryInView = useInView(summaryRef, { once: true, amount: 0.35 })
+  const prefersReducedMotion = useReducedMotion()
+  const animateSummary = Boolean(prefersReducedMotion || summaryInView)
 
   const schema = React.useMemo(
     () => createProductReviewSchema(locale),
@@ -316,10 +327,20 @@ export function ProductReviewsSection({ product }: { product: Product }) {
       ) : (
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Editorial hairline summary column (matching checkout aside language) */}
-          <aside className="flex flex-col gap-5 lg:sticky lg:top-24 lg:col-span-4 lg:border-e lg:border-border lg:pe-10">
+          <aside
+            ref={summaryRef}
+            className="flex flex-col gap-5 lg:sticky lg:top-24 lg:col-span-4 lg:border-e lg:border-border lg:pe-10"
+          >
             <div className="flex items-center gap-4">
-              <span className="text-4xl font-semibold tracking-[-0.03em] tabular-nums text-foreground">
-                {stats.average.toFixed(1)}
+              <span
+                dir="ltr"
+                className="text-4xl font-semibold tracking-[-0.03em] tabular-nums text-foreground"
+              >
+                <RollingNumber
+                  value={animateSummary ? stats.average : 0}
+                  format={RATING_FORMAT}
+                  duration={560}
+                />
               </span>
               <div className="flex flex-col gap-1">
                 <StarRating value={stats.average} size="md" />
@@ -332,7 +353,7 @@ export function ProductReviewsSection({ product }: { product: Product }) {
             <Separator />
 
             <div className="flex flex-col gap-1.5">
-              {([5, 4, 3, 2, 1] as const).map((star) => {
+              {([5, 4, 3, 2, 1] as const).map((star, rowIdx) => {
                 const count = stats.distribution[star]
                 const pct =
                   stats.count > 0 ? Math.round((count / stats.count) * 100) : 0
@@ -362,9 +383,11 @@ export function ProductReviewsSection({ product }: { product: Product }) {
                     </span>
                     <div className="flex-1">
                       <Progress
-                        value={pct}
+                        size="sm"
+                        value={animateSummary ? pct : 0}
+                        delayMs={prefersReducedMotion ? 0 : rowIdx * 45}
                         aria-label={`${star} star reviews: ${pct}%`}
-                        className="gap-0 [&_[data-slot=progress-track]]:h-2"
+                        className="gap-0"
                       />
                     </div>
                     <span className="w-8 shrink-0 text-end text-xs tabular-nums text-muted-foreground">

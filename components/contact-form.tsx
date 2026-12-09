@@ -110,9 +110,6 @@ export function ContactForm() {
 
   return (
     <section className="flex flex-col gap-5">
-      <h2 className="text-xl font-[450] tracking-[-0.025em] text-foreground sm:text-2xl rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
-        {t("formTitle")}
-      </h2>
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <FieldGroup>
           <div className="grid gap-4 sm:grid-cols-2">
