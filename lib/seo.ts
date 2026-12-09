@@ -253,6 +253,35 @@ export function buildServiceJsonLd(service: SolarService, locale: AppLocale) {
   }
 }
 
+export function buildHomeSolutionsJsonLd(
+  services: SolarService[],
+  locale: AppLocale
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name:
+      locale === "ur"
+        ? "اسمارٹ سن پاور سولر سولوشنز"
+        : "Smart Sun Power Solar Solutions",
+    itemListElement: services.map((service, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "Service",
+        name: getLocalized(service.title, locale),
+        description: getLocalized(service.summary, locale),
+        url: buildLocaleUrl(`/services/${service.slug}`, locale),
+        provider: {
+          "@type": "LocalBusiness",
+          name: SITE_CONFIG.name,
+        },
+        areaServed: "Pakistan",
+      },
+    })),
+  }
+}
+
 export function buildArticleJsonLd(article: BlogArticle, locale: AppLocale) {
   return {
     "@context": "https://schema.org",

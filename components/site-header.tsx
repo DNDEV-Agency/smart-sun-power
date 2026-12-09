@@ -34,7 +34,6 @@ import { useLocale, useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import * as React from "react"
 
-import { AnnouncementBar } from "@/components/announcement-bar"
 import { AuthDialog } from "@/components/auth-dialog"
 import { getUserInitials, useAuth } from "@/components/auth-provider"
 import {
@@ -54,7 +53,6 @@ import { useAppSound } from "@/components/sound-provider"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { toast } from "@/components/ui/toast"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -84,6 +82,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { toast } from "@/components/ui/toast"
 import {
   Tooltip,
   TooltipContent,
@@ -91,17 +90,21 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { CATEGORIES, getLocalized } from "@/data/catalog"
-import { SERVICES } from "@/data/services"
+import { SERVICES, SOLUTION_SERVICES } from "@/data/services"
 import { useFeedback } from "@/hooks/use-feedback"
 import { Link, usePathname } from "@/i18n/navigation"
 import { isRtlLocale, type AppLocale } from "@/i18n/routing"
-import { buildWhatsAppUrl, formatPkr, SITE_CONFIG } from "@/lib/site-config"
+import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
 
 const SOCIAL_LINKS = [
   { href: SITE_CONFIG.socials.facebook, label: "Facebook", Icon: FacebookIcon },
   { href: SITE_CONFIG.socials.x, label: "X", Icon: XTwitterIcon },
-  { href: SITE_CONFIG.socials.instagram, label: "Instagram", Icon: InstagramIcon },
+  {
+    href: SITE_CONFIG.socials.instagram,
+    label: "Instagram",
+    Icon: InstagramIcon,
+  },
   { href: SITE_CONFIG.socials.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
   { href: SITE_CONFIG.socials.youtube, label: "YouTube", Icon: YouTubeIcon },
 ] as const
@@ -132,21 +135,21 @@ export function SiteHeader() {
 
   const directNav = [
     { href: "/calculator", label: t("calculator") },
-    { href: "/reviews", label: t("reviews") },
+    { href: "/about", label: t("about") },
     { href: "/blog", label: t("blog") },
     { href: "/contact", label: t("contact") },
   ]
 
   const drawerNav = [
     { href: "/", label: t("home"), icon: HomeIcon },
-    { href: "/shop", label: t("shop"), icon: StoreIcon },
     { href: "/services", label: t("services"), icon: WrenchIcon },
+    { href: "/shop", label: t("shop"), icon: StoreIcon },
     { href: "/calculator", label: t("calculator"), icon: CalculatorIcon },
-    { href: "/track-order", label: t("trackOrder"), icon: TruckIcon },
     { href: "/reviews", label: t("reviews"), icon: StarIcon },
     { href: "/blog", label: t("blog"), icon: BookOpenIcon },
     { href: "/about", label: t("about"), icon: InfoIcon },
     { href: "/contact", label: t("contact"), icon: PhoneIcon },
+    { href: "/track-order", label: t("trackOrder"), icon: TruckIcon },
   ]
 
   const selectLocale = (nextLocale: AppLocale) => {
@@ -166,48 +169,45 @@ export function SiteHeader() {
   const whatsAppHref = buildWhatsAppUrl(
     locale === "ur"
       ? "السلام علیکم اسمارٹ سن پاور، مجھے سولر سسٹم کے بارے میں معلومات درکار ہیں۔"
-      : "Assalam-o-Alaikum Smart Sun Power, I would like information about solar equipment or installation."
+      : "Assalam-o-Alaikum Smart Sun Power, I would like information about solar solutions or installation."
   )
 
   return (
     <>
-      <AnnouncementBar />
-
-      <div className="hidden border-b bg-muted/40 text-xs text-foreground md:block">
-        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6">
+      <div className="hidden border-b bg-muted/35 text-xs text-muted-foreground md:block">
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-5">
             <a
               href={`tel:${SITE_CONFIG.phoneKarachi.replace(/\s+/g, "")}`}
               dir="ltr"
-              className="flex items-center gap-1.5 font-semibold tabular-nums text-foreground transition-opacity hover:opacity-75"
+              className="flex items-center gap-1.5 font-medium tabular-nums text-foreground transition-opacity hover:opacity-75"
             >
-              <WhatsAppIcon className="size-4 text-foreground" />
+              <WhatsAppIcon className="size-3.5 text-foreground" />
               <span>Khi: {SITE_CONFIG.phoneKarachi}</span>
             </a>
             <a
               href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`}
               dir="ltr"
-              className="flex items-center gap-1.5 font-semibold tabular-nums text-foreground transition-opacity hover:opacity-75"
+              className="flex items-center gap-1.5 font-medium tabular-nums text-foreground transition-opacity hover:opacity-75"
             >
-              <WhatsAppIcon className="size-4 text-foreground" />
+              <WhatsAppIcon className="size-3.5 text-foreground" />
               <span>Isl: {SITE_CONFIG.phoneSales}</span>
             </a>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="hidden items-center gap-1.5 font-medium text-foreground transition-opacity hover:opacity-75 lg:flex"
+              className="hidden items-center gap-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground lg:flex"
             >
-              <MailIcon className="size-4 text-foreground" aria-hidden="true" />
+              <MailIcon className="size-3.5" aria-hidden="true" />
               <span>{SITE_CONFIG.email}</span>
             </a>
           </div>
 
           <div className="flex items-center gap-3.5">
             <Link
-              href="/track-order"
-              className="inline-flex items-center gap-1.5 font-medium text-foreground transition-opacity hover:opacity-75"
+              href="/reviews"
+              className="font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              <TruckIcon className="size-3.5" aria-hidden="true" />
-              <span>{t("trackOrder")}</span>
+              {t("reviews")}
             </Link>
             <Separator orientation="vertical" size="sm" />
             {SOCIAL_LINKS.map(({ href, label, Icon }) => (
@@ -219,11 +219,11 @@ export function SiteHeader() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="text-foreground transition-opacity hover:opacity-75"
+                      className="text-muted-foreground transition-colors hover:text-foreground"
                     />
                   }
                 >
-                  <Icon className="size-4" />
+                  <Icon className="size-3.5" />
                 </TooltipTrigger>
                 <TooltipContent side="bottom">{label}</TooltipContent>
               </Tooltip>
@@ -232,8 +232,8 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 w-full border-b bg-background/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-4 lg:px-8">
+      <header className="sticky top-0 z-40 w-full border-b bg-background pt-[env(safe-area-inset-top,0px)]">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-6 lg:px-8">
           <Link
             href="/"
             className="shrink-0 whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] text-foreground transition-opacity hover:opacity-80 sm:text-base lg:text-[17px]"
@@ -248,6 +248,85 @@ export function SiteHeader() {
             className="hidden lg:flex"
           >
             <NavigationMenuList className="gap-0.5">
+              <NavigationMenuItem value="services">
+                <NavigationMenuTrigger
+                  className={cn(
+                    pathname.startsWith("/services") &&
+                      "bg-secondary text-secondary-foreground"
+                  )}
+                >
+                  {t("services")}
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="w-[580px] max-w-[calc(100vw-2rem)] p-3">
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {SERVICES.map((service) => (
+                      <NavigationMenuLink
+                        key={service.slug}
+                        render={<Link href={`/services/${service.slug}`} />}
+                        current={pathname === `/services/${service.slug}`}
+                        className="group/navitem items-center gap-3 rounded-2xl p-2"
+                      >
+                        <div className="size-11 shrink-0 overflow-hidden bg-muted">
+                          <ProductImage
+                            src={service.image}
+                            alt={getLocalized(service.title, locale)}
+                            kind="service"
+                            fit="cover"
+                            sizes="44px"
+                            className="size-full"
+                          />
+                        </div>
+                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <span className="flex items-center justify-between gap-1 text-sm font-medium text-foreground">
+                            <span className="truncate">
+                              {getLocalized(service.shortTitle, locale)}
+                            </span>
+                            <ArrowRightIcon
+                              className="size-3.5 shrink-0 opacity-0 transition-[opacity,transform] duration-150 group-hover/navitem:translate-x-0.5 group-hover/navitem:opacity-75 rtl:rotate-180 rtl:group-hover/navitem:-translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="line-clamp-1 text-xs text-muted-foreground">
+                            {getLocalized(service.summary, locale)}
+                          </span>
+                        </div>
+                      </NavigationMenuLink>
+                    ))}
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border/70 pt-2.5">
+                    <NavigationMenuLink
+                      variant="ghost"
+                      size="sm"
+                      render={<Link href="/services" />}
+                      current={pathname === "/services"}
+                      className="flex-1 justify-between"
+                    >
+                      <span>
+                        {locale === "ur"
+                          ? "تمام سولر سولوشنز اور سروسز"
+                          : "All Solutions & Services"}
+                      </span>
+                      <ArrowRightIcon
+                        data-icon="inline-end"
+                        className="rtl:rotate-180"
+                        aria-hidden="true"
+                      />
+                    </NavigationMenuLink>
+                    <NavigationMenuLink
+                      variant="outline"
+                      size="sm"
+                      render={<Link href="/consultation" />}
+                    >
+                      <CalendarIcon
+                        data-icon="inline-start"
+                        aria-hidden="true"
+                      />
+                      <span>{t("consultation")}</span>
+                    </NavigationMenuLink>
+                  </div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
               <NavigationMenuItem value="shop">
                 <NavigationMenuTrigger
                   className={cn(
@@ -267,12 +346,15 @@ export function SiteHeader() {
                         current={pathname === `/shop/${cat.slug}`}
                         className="group/navitem items-start gap-3 rounded-2xl p-2.5"
                       >
-                        <div className="size-12 shrink-0 overflow-hidden rounded-xl bg-muted">
+                        <div className="size-12 shrink-0 overflow-hidden border border-border/60 bg-white">
                           <ProductImage
+                            src={cat.image}
                             alt={getLocalized(cat.name, locale)}
                             kind={cat.slug}
                             toneIndex={idx % 3}
+                            sizes="48px"
                             className="size-full"
+                            imageClassName="p-1"
                           />
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -303,7 +385,7 @@ export function SiteHeader() {
                       <span>
                         {locale === "ur"
                           ? "تمام سولر آلات دیکھیں"
-                          : "All Solar Equipment"}
+                          : "Browse Full Equipment Shop"}
                       </span>
                       <ArrowRightIcon
                         data-icon="inline-end"
@@ -314,91 +396,10 @@ export function SiteHeader() {
                     <NavigationMenuLink
                       variant="outline"
                       size="sm"
-                      render={<Link href="/calculator" />}
+                      render={<Link href="/track-order" />}
                     >
-                      <CalculatorIcon
-                        data-icon="inline-start"
-                        aria-hidden="true"
-                      />
-                      <span>{t("calculator")}</span>
-                    </NavigationMenuLink>
-                  </div>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-
-              <NavigationMenuItem value="services">
-                <NavigationMenuTrigger
-                  className={cn(
-                    pathname.startsWith("/services") &&
-                      "bg-secondary text-secondary-foreground"
-                  )}
-                >
-                  {t("services")}
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="w-[560px] max-w-[calc(100vw-2rem)] p-3">
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {SERVICES.map((service, idx) => (
-                      <NavigationMenuLink
-                        key={service.slug}
-                        render={<Link href={`/services/${service.slug}`} />}
-                        current={pathname === `/services/${service.slug}`}
-                        className="group/navitem items-start gap-3 rounded-2xl p-2.5"
-                      >
-                        <div className="size-12 shrink-0 overflow-hidden rounded-xl bg-muted">
-                          <ProductImage
-                            alt={getLocalized(service.title, locale)}
-                            kind="service"
-                            toneIndex={idx % 3}
-                            className="size-full"
-                          />
-                        </div>
-                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <span className="flex items-center justify-between gap-1.5 text-sm font-medium text-foreground">
-                            <span className="truncate">
-                              {getLocalized(service.shortTitle, locale)}
-                            </span>
-                            <span className="shrink-0 text-[11px] font-medium tabular-nums text-muted-foreground">
-                              {service.startingPricePkr === 0
-                                ? tCommon("free")
-                                : formatPkr(service.startingPricePkr, locale)}
-                            </span>
-                          </span>
-                          <span className="line-clamp-2 text-xs leading-snug text-muted-foreground">
-                            {getLocalized(service.summary, locale)}
-                          </span>
-                        </div>
-                      </NavigationMenuLink>
-                    ))}
-                  </div>
-                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-border/70 pt-2.5">
-                    <NavigationMenuLink
-                      variant="ghost"
-                      size="sm"
-                      render={<Link href="/services" />}
-                      current={pathname === "/services"}
-                      className="flex-1 justify-between"
-                    >
-                      <span>
-                        {locale === "ur"
-                          ? "تمام انجینئرنگ سروسز"
-                          : "All Engineering Services"}
-                      </span>
-                      <ArrowRightIcon
-                        data-icon="inline-end"
-                        className="rtl:rotate-180"
-                        aria-hidden="true"
-                      />
-                    </NavigationMenuLink>
-                    <NavigationMenuLink
-                      variant="outline"
-                      size="sm"
-                      render={<Link href="/consultation" />}
-                    >
-                      <CalendarIcon
-                        data-icon="inline-start"
-                        aria-hidden="true"
-                      />
-                      <span>{t("consultation")}</span>
+                      <TruckIcon data-icon="inline-start" aria-hidden="true" />
+                      <span>{t("trackOrder")}</span>
                     </NavigationMenuLink>
                   </div>
                 </NavigationMenuContent>
@@ -421,17 +422,16 @@ export function SiteHeader() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          <div className="ms-auto flex shrink-0 items-center gap-2">
+          <div className="ms-auto flex shrink-0 items-center gap-1.5">
             <Tooltip shortcut="mod+k">
               <TooltipTrigger
                 render={
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="ghost"
                     size="icon"
                     data-command-trigger
                     aria-label={t("searchShort")}
-                    className="xl:hidden"
                     onClick={() => {
                       feedback("open")
                       setSearchOpen(true)
@@ -442,114 +442,55 @@ export function SiteHeader() {
                 <SearchIcon aria-hidden="true" />
               </TooltipTrigger>
               <TooltipContent side="bottom">
-                <span>{t("searchShort")}</span>
-                <TooltipShortcut />
-              </TooltipContent>
-            </Tooltip>
-
-            <Tooltip shortcut="mod+k">
-              <TooltipTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="default"
-                    data-command-trigger
-                    aria-label={t("searchShort")}
-                    className="hidden xl:inline-flex"
-                    onClick={() => {
-                      feedback("open")
-                      setSearchOpen(true)
-                    }}
-                  />
-                }
-              >
-                <SearchIcon data-icon="inline-start" aria-hidden="true" />
-                <span>{t("searchShort")}</span>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">
                 <span>{locale === "ur" ? "فوری تلاش" : "Quick search"}</span>
                 <TooltipShortcut />
               </TooltipContent>
             </Tooltip>
 
-            <Separator
-              orientation="vertical"
-              size="md"
-              className="mx-0.5 hidden sm:block"
-            />
-
-            <Button
-              type="button"
-              variant="outline"
-              size={itemCount > 0 ? "default" : "icon"}
-              className="sm:hidden"
-              aria-label={
-                itemCount > 0 ? `${t("cart")} (${itemCount})` : t("cart")
-              }
-              onClick={() => {
-                feedback("open")
-                setDrawerOpen(true)
-              }}
-            >
-              <ShoppingBagIcon
-                data-icon={itemCount > 0 ? "inline-start" : undefined}
-                aria-hidden="true"
-              />
-              {itemCount > 0 && (
-                <Badge variant="default" className="tabular-nums">
-                  <RollingNumber value={itemCount} duration={240} />
-                </Badge>
-              )}
-            </Button>
-
-            <Button
-              type="button"
-              variant="outline"
-              size="default"
-              className="hidden sm:inline-flex"
-              aria-label={
-                itemCount > 0 ? `${t("cart")} (${itemCount})` : t("cart")
-              }
-              onClick={() => {
-                feedback("open")
-                setDrawerOpen(true)
-              }}
-            >
-              <ShoppingBagIcon data-icon="inline-start" aria-hidden="true" />
-              <span>{t("cart")}</span>
-              <AnimatePresence initial={false}>
-                {itemCount > 0 && (
-                  <motion.span
-                    key="cart-count"
-                    initial={{ opacity: 0, scale: 0.88 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.88 }}
-                    transition={{ type: "spring", duration: 0.24, bounce: 0.2 }}
-                    className="inline-flex"
-                  >
-                    <Badge variant="default" className="tabular-nums">
-                      <RollingNumber value={itemCount} duration={240} />
-                    </Badge>
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </Button>
-
-            <Button
-              size="default"
-              render={<Link href="/consultation" />}
-              className="hidden md:inline-flex"
-            >
-              <CalendarIcon data-icon="inline-start" aria-hidden="true" />
-              {t("consultation")}
-            </Button>
-
-            <Separator
-              orientation="vertical"
-              size="md"
-              className="mx-0.5 hidden sm:block"
-            />
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size={itemCount > 0 ? "sm" : "icon"}
+                    aria-label={
+                      itemCount > 0 ? `${t("cart")} (${itemCount})` : t("cart")
+                    }
+                    onClick={() => {
+                      feedback("open")
+                      setDrawerOpen(true)
+                    }}
+                  />
+                }
+              >
+                <ShoppingBagIcon
+                  data-icon={itemCount > 0 ? "inline-start" : undefined}
+                  aria-hidden="true"
+                />
+                <AnimatePresence initial={false}>
+                  {itemCount > 0 && (
+                    <motion.span
+                      key="cart-count"
+                      initial={{ opacity: 0, scale: 0.88 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.88 }}
+                      transition={{
+                        type: "spring",
+                        duration: 0.24,
+                        bounce: 0.2,
+                      }}
+                      className="inline-flex"
+                    >
+                      <Badge variant="default" className="tabular-nums">
+                        <RollingNumber value={itemCount} duration={240} />
+                      </Badge>
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">{t("cart")}</TooltipContent>
+            </Tooltip>
 
             <DropdownMenu>
               <Tooltip>
@@ -566,7 +507,7 @@ export function SiteHeader() {
                         ) : (
                           <Button
                             type="button"
-                            variant="outline"
+                            variant="ghost"
                             size="icon"
                             aria-label={t("account")}
                           />
@@ -576,7 +517,7 @@ export function SiteHeader() {
                   }
                 >
                   {isAuthenticated && user ? (
-                    <Avatar size="lg">
+                    <Avatar size="default">
                       {user.avatar && (
                         <AvatarImage src={user.avatar} alt={user.fullName} />
                       )}
@@ -752,6 +693,15 @@ export function SiteHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
 
+            <Button
+              size="default"
+              render={<Link href="/consultation" />}
+              className="ms-1 hidden sm:inline-flex"
+            >
+              <CalendarIcon data-icon="inline-start" aria-hidden="true" />
+              {t("consultation")}
+            </Button>
+
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <Tooltip>
                 <TooltipTrigger
@@ -834,6 +784,7 @@ export function SiteHeader() {
                     <div className="mb-2 flex items-center gap-2">
                       <Button
                         type="button"
+                        variant="outline"
                         size="sm"
                         fit="full"
                         onClick={() => {
@@ -841,7 +792,10 @@ export function SiteHeader() {
                           openAuthModal()
                         }}
                       >
-                        <UserIcon data-icon="inline-start" aria-hidden="true" />
+                        <UserIcon
+                          data-icon="inline-start"
+                          aria-hidden="true"
+                        />
                         {t("signIn")}
                       </Button>
                     </div>
@@ -873,18 +827,18 @@ export function SiteHeader() {
 
                   <div className="flex flex-col gap-2 px-1">
                     <span className="text-xs font-medium text-muted-foreground">
-                      {locale === "ur" ? "کیٹیگریز" : "Shop Categories"}
+                      {locale === "ur" ? "سولر سولوشنز" : "Solar Solutions"}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
-                      {CATEGORIES.map((cat) => (
+                      {SOLUTION_SERVICES.map((sol) => (
                         <Button
-                          key={cat.slug}
+                          key={sol.slug}
                           variant="outline"
                           size="xs"
-                          render={<Link href={`/shop/${cat.slug}`} />}
+                          render={<Link href={`/services/${sol.slug}`} />}
                           onClick={() => setMobileMenuOpen(false)}
                         >
-                          {getLocalized(cat.name, locale)}
+                          {getLocalized(sol.shortTitle, locale)}
                         </Button>
                       ))}
                     </div>
@@ -931,20 +885,38 @@ export function SiteHeader() {
                         <MonitorIcon aria-hidden="true" />
                       </Button>
                     </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      data-sound="custom"
-                      aria-label={soundEnabled ? t("soundOn") : t("soundMuted")}
-                      onClick={toggleEnabled}
-                    >
-                      {soundEnabled ? (
-                        <Volume2Icon aria-hidden="true" />
-                      ) : (
-                        <VolumeXIcon aria-hidden="true" />
-                      )}
-                    </Button>
+                    <div className="flex items-center gap-1">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="xs"
+                        onClick={() =>
+                          selectLocale(locale === "ur" ? "en" : "ur")
+                        }
+                      >
+                        <GlobeIcon
+                          data-icon="inline-start"
+                          aria-hidden="true"
+                        />
+                        {t("switchLanguage")}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        data-sound="custom"
+                        aria-label={
+                          soundEnabled ? t("soundOn") : t("soundMuted")
+                        }
+                        onClick={toggleEnabled}
+                      >
+                        {soundEnabled ? (
+                          <Volume2Icon aria-hidden="true" />
+                        ) : (
+                          <VolumeXIcon aria-hidden="true" />
+                        )}
+                      </Button>
+                    </div>
                   </div>
 
                   <Separator className="my-3" />

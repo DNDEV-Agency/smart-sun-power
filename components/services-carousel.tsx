@@ -22,7 +22,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { getLocalized } from "@/data/catalog"
-import { SERVICES } from "@/data/services"
+import { ENGINEERING_SERVICES } from "@/data/services"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { formatPkr } from "@/lib/site-config"
@@ -106,7 +106,7 @@ export function ServicesCarousel({
         className="w-full"
       >
         <CarouselContent className="-me-5">
-          {SERVICES.map((service, idx) => (
+          {ENGINEERING_SERVICES.map((service, idx) => (
             <CarouselItem
               key={service.slug}
               className="basis-[82%] pe-5 sm:basis-[46%] md:basis-[34%] lg:basis-1/5"
@@ -114,14 +114,18 @@ export function ServicesCarousel({
               <article className="group relative flex h-full min-w-0 flex-col">
                 <div className="relative aspect-square w-full overflow-hidden bg-muted">
                   <ProductImage
+                    src={service.image}
                     alt={getLocalized(service.title, locale)}
                     kind="service"
+                    fit="cover"
+                    sizes="(max-width: 640px) 82vw, (max-width: 1024px) 34vw, 20vw"
                     toneIndex={idx % 3}
                     className="size-full"
+                    imageClassName="group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-1.5 pt-3.5 pb-2">
-                  <span className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <span className="truncate text-xs font-medium text-muted-foreground">
                     {getLocalized(service.turnaround, locale)}
                   </span>
                   <h3 className="line-clamp-2 text-[15px] font-medium leading-snug text-foreground sm:text-base">

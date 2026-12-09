@@ -1,5 +1,5 @@
 import { CATEGORIES, PRODUCTS } from "@/data/catalog"
-import { BLOG_POSTS, REVIEWS } from "@/data/content"
+import { BLOG_POSTS, COMPLETED_PROJECTS, REVIEWS } from "@/data/content"
 import {
   getSeedProductReviews,
   getSeedProductStats,
@@ -9,13 +9,13 @@ import { formatPkr, SITE_CONFIG } from "@/lib/site-config"
 
 export function GET() {
   const parts: string[] = [
-    `# ${SITE_CONFIG.name} Complete Store & Engineering Catalog`,
+    `# ${SITE_CONFIG.name} Complete Solar Engineering & Equipment Knowledge Base`,
     "",
     `Website: ${SITE_CONFIG.url}`,
     `Languages: English (/), Urdu RTL (/ur)`,
     `Currency: Pakistani Rupee (PKR)`,
     `Islamabad / WhatsApp: ${SITE_CONFIG.phoneSales}`,
-    `Karachi Office: ${SITE_CONFIG.phoneKarachi}`,
+    `Bahria Town Karachi Office: ${SITE_CONFIG.phoneKarachi}`,
     `Email: ${SITE_CONFIG.email}`,
     "",
     `## Offices`,
@@ -23,9 +23,29 @@ export function GET() {
       (o) => `- **${o.cityEn}**: ${o.addressEn} | ${o.phone} | ${o.hoursEn}`
     ),
     "",
-    `## Product Catalog (${PRODUCTS.length} items)`,
+    `## Solar Solutions & Engineering Services (${SERVICES.length})`,
   ]
 
+  for (const s of SERVICES) {
+    parts.push(
+      "",
+      `### ${s.title.en} (${SITE_CONFIG.url}/services/${s.slug})`,
+      `- Category: ${s.group === "solutions" ? "Sector Solution" : "Engineering Service"}`,
+      `- Starting Price: ${s.startingPricePkr === 0 ? "Free" : formatPkr(s.startingPricePkr)} | Turnaround: ${s.turnaround.en}`,
+      `- Summary: ${s.description.en}`,
+      "",
+      s.includedMarkdown.en
+    )
+  }
+
+  parts.push("", `## Completed Projects (${COMPLETED_PROJECTS.length})`)
+  for (const proj of COMPLETED_PROJECTS) {
+    parts.push(
+      `- **${proj.title.en}** (${proj.location.en}, ${proj.capacityLabel}): ${proj.hardwareSummary.en} | Output: ${proj.monthlyOutput.en}`
+    )
+  }
+
+  parts.push("", `## Product Catalog (${PRODUCTS.length} items)`)
   for (const cat of CATEGORIES) {
     parts.push("", `### ${cat.name.en} (${SITE_CONFIG.url}/shop/${cat.slug})`)
     const items = PRODUCTS.filter((p) => p.category === cat.slug)
@@ -59,17 +79,6 @@ export function GET() {
     }
   }
 
-  parts.push("", `## Services (${SERVICES.length})`)
-  for (const s of SERVICES) {
-    parts.push(
-      "",
-      `### ${s.title.en} (${SITE_CONFIG.url}/services/${s.slug})`,
-      `- Starting Price: ${s.startingPricePkr === 0 ? "Free" : formatPkr(s.startingPricePkr)} | Turnaround: ${s.turnaround.en}`,
-      `- Summary: ${s.description.en}`,
-      `- Deliverables: ${s.deliverables.map((d) => d.en).join("; ")}`
-    )
-  }
-
   parts.push("", `## Customer Reviews (${REVIEWS.length})`)
   for (const r of REVIEWS) {
     parts.push(
@@ -77,7 +86,7 @@ export function GET() {
     )
   }
 
-  parts.push("", `## Solar Guides`)
+  parts.push("", `## Solar Guides (${BLOG_POSTS.length})`)
   for (const b of BLOG_POSTS) {
     parts.push(
       "",

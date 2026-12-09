@@ -32,6 +32,8 @@ export async function generateMetadata({
 }
 
 const PARTNER_BRANDS = [
+  "Fox ESS",
+  "Sungrow",
   "LONGi Solar",
   "JinkoSolar",
   "Canadian Solar",
@@ -39,7 +41,6 @@ const PARTNER_BRANDS = [
   "Inverex",
   "Solis",
   "Pylontech",
-  "Narada",
 ]
 
 const STANDARDS = [
@@ -82,7 +83,15 @@ export default async function AboutPage({
 
       <Reveal delay={0.04}>
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
-          <ProductImage alt={t("title")} kind="service" className="size-full" />
+          <ProductImage
+            src="/images/live/project-bahria-4.jpg"
+            alt={t("title")}
+            kind="service"
+            fit="cover"
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            priority
+            className="size-full"
+          />
         </div>
       </Reveal>
 

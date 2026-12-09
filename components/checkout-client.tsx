@@ -22,6 +22,7 @@ import { useAuth } from "@/components/auth-provider"
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { useCart, type SavedOrder } from "@/components/cart-provider"
 import { ProductImage } from "@/components/product-image"
+import { getProductBySlug } from "@/data/catalog"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -657,9 +658,11 @@ export function CheckoutClient() {
                 >
                   <div className="size-12 shrink-0 overflow-hidden bg-muted">
                     <ProductImage
-                      src={item.image}
+                      src={getProductBySlug(item.slug)?.images[0] ?? item.image}
                       alt={title}
+                      sizes="48px"
                       className="size-12"
+                      imageClassName="p-1"
                     />
                   </div>
                   <div className="min-w-0 flex-1">

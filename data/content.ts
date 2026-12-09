@@ -15,6 +15,17 @@ export interface CustomerReview {
   image: string
 }
 
+export interface CompletedProject {
+  id: string
+  title: LocalizedText
+  location: LocalizedText
+  sector: LocalizedText
+  capacityLabel: string
+  hardwareSummary: LocalizedText
+  monthlyOutput: LocalizedText
+  image: string
+}
+
 export interface BlogArticle {
   slug: string
   category: LocalizedText
@@ -30,6 +41,97 @@ export interface BlogArticle {
     bullets?: LocalizedText[]
   }[]
 }
+
+export const COMPLETED_PROJECTS: CompletedProject[] = [
+  {
+    id: "proj-btk-10kw",
+    title: {
+      en: "10kW Residential Net-Metered Villa",
+      ur: "10 کلو واٹ رہائشی نیٹ میٹرنگ ولا",
+    },
+    location: {
+      en: "Precinct 12, Bahria Town Karachi",
+      ur: "پریسنکٹ 12، بحریہ ٹاؤن کراچی",
+    },
+    sector: { en: "Residential", ur: "گھریلو" },
+    capacityLabel: "10 kW · On-Grid",
+    hardwareSummary: {
+      en: "17x 585W N-Type Bifacial · Three-Phase Inverter · Galvanized L2",
+      ur: "17 عدد 585 واٹ این ٹائپ بائی فیشل · تھری فیز انورٹر · گیلوانائزڈ فریم",
+    },
+    monthlyOutput: {
+      en: "1,280 kWh / month avg",
+      ur: "اوسط 1,280 یونٹس ماہانہ",
+    },
+    image: "/images/live/project-bahria-4.jpg",
+  },
+  {
+    id: "proj-btk-sunset-15kw",
+    title: {
+      en: "15kW Hybrid Villa & Sunset Rooftop Array",
+      ur: "15 کلو واٹ ہائبرڈ ولا سولر پلانٹ",
+    },
+    location: {
+      en: "Precinct 6, Bahria Town Karachi",
+      ur: "پریسنکٹ 6، بحریہ ٹاؤن کراچی",
+    },
+    sector: { en: "Residential", ur: "گھریلو" },
+    capacityLabel: "15 kW · Hybrid",
+    hardwareSummary: {
+      en: "26x 590W Bifacial · Hybrid Three-Phase · Dual Earthing & SPD DB",
+      ur: "26 عدد 590 واٹ پینلز · ہائبرڈ تھری فیز · ڈبل ارتھنگ اور پروٹیکشن باکس",
+    },
+    monthlyOutput: {
+      en: "1,850 kWh / month avg",
+      ur: "اوسط 1,850 یونٹس ماہانہ",
+    },
+    image: "/images/live/live-scene-3.jpg",
+  },
+  {
+    id: "proj-btk-dual-array",
+    title: {
+      en: "12kW Elevated Rooftop Solar Plant",
+      ur: "12 کلو واٹ ایلیویٹڈ روف ٹاپ سولر پلانٹ",
+    },
+    location: {
+      en: "Precinct 4, Bahria Town Karachi",
+      ur: "پریسنکٹ 4، بحریہ ٹاؤن کراچی",
+    },
+    sector: { en: "Residential", ur: "گھریلو" },
+    capacityLabel: "12 kW · On-Grid",
+    hardwareSummary: {
+      en: "20x Tier-1 N-Type Modules · Fox ESS 12kW · K-Electric Green Meter",
+      ur: "20 عدد ٹیر-1 پینلز · فاکس 12 کلو واٹ انورٹر · گرین میٹر",
+    },
+    monthlyOutput: {
+      en: "1,520 kWh / month avg",
+      ur: "اوسط 1,520 یونٹس ماہانہ",
+    },
+    image: "/images/live/live-scene-2.jpg",
+  },
+  {
+    id: "proj-isb-hybrid-wall",
+    title: {
+      en: "Multi-Inverter Commercial Backup & Battery Bank",
+      ur: "ملٹی انورٹر کمرشل بیک اپ اور بیٹری بینک",
+    },
+    location: {
+      en: "PWD & DHA Phase 2, Islamabad",
+      ur: "پی ڈبلیو ڈی اور ڈی ایچ اے فیز 2، اسلام آباد",
+    },
+    sector: { en: "Commercial", ur: "کمرشل" },
+    capacityLabel: "18 kW · Hybrid",
+    hardwareSummary: {
+      en: "Triple Hybrid Wall · Labeled AC/DC Protection DBs · Full Load Backup",
+      ur: "ٹرپل ہائبرڈ وال · لیبل شدہ پروٹیکشن باکس · مکمل بیک اپ",
+    },
+    monthlyOutput: {
+      en: "2,200 kWh / month avg",
+      ur: "اوسط 2,200 یونٹس ماہانہ",
+    },
+    image: "/images/live/project-bahria-1.jpg",
+  },
+]
 
 export const REVIEWS: CustomerReview[] = [
   {
@@ -186,7 +288,7 @@ export const REVIEWS: CustomerReview[] = [
       ur: "اسمارٹ سن پاور نے جو وعدہ کیا وہی پورا کیا۔ مضبوط فریم، معیاری کیبلنگ اور کے الیکٹرک گرین میٹر وقت پر مکمل ہوا۔",
     },
     verified: true,
-    image: "/images/prod-pkg-10kw-ongrid.png",
+    image: "/images/live/project-bahria-4.jpg",
   },
   {
     id: "rev-8",
@@ -210,11 +312,259 @@ export const REVIEWS: CustomerReview[] = [
       ur: "دو دن میں نہایت صفائی سے ہائبرڈ سسٹم نصب کر دیا۔ جون کی شدید گرمی میں بھی بہترین کارکردگی اور بجلی کا بل تقریباً صفر ہے۔",
     },
     verified: true,
-    image: "/images/hero-residential-solar.jpg",
+    image: "/images/live/live-scene-3.jpg",
   },
 ]
 
 export const BLOG_POSTS: BlogArticle[] = [
+  {
+    slug: "best-solar-companies-in-karachi-bahria-town",
+    category: { en: "Local Guide", ur: "مقامی گائیڈ" },
+    title: {
+      en: "Choosing a Reliable Solar Company in Bahria Town Karachi",
+      ur: "بحریہ ٹاؤن کراچی میں قابلِ اعتماد سولر کمپنی کا انتخاب کیسے کریں؟",
+    },
+    excerpt: {
+      en: "What homeowners in Bahria Town Karachi should verify before signing: local presence, barcode checks, coastal-grade steel, and net metering.",
+      ur: "بحریہ ٹاؤن کراچی کے رہائشیوں کے لیے عملی رہنمائی: مقامی دفتر، بارکوڈ تصدیق، زنگ سے محفوظ فریم اور نیٹ میٹرنگ۔",
+    },
+    publishedAt: "2026-11-28",
+    readTimeMin: 5,
+    author: "Engr. Salman Tariq · Smart Sun Power",
+    image: "/images/live/project-bahria-4.jpg",
+    sections: [
+      {
+        heading: {
+          en: "Why Local Presence in Bahria Town Karachi Matters",
+          ur: "بحریہ ٹاؤن کراچی میں مقامی دفتر اور ٹیم کیوں ضروری ہے؟",
+        },
+        paragraphs: [
+          {
+            en: "Bahria Town Karachi spans dozens of precincts with distinct villa roof layouts, wind corridors, and utility net-metering rules. Choosing a contractor operating strictly out of a distant warehouse often means slow warranty follow-ups and generic structural mounts that corrode in coastal humidity.",
+            ur: "بحریہ ٹاؤن کراچی کے مختلف پریسنکٹس میں گھروں کی چھتوں کے ڈیزائن، ہوا کا دباؤ اور نیٹ میٹرنگ کے ضوابط مخصوص ہیں۔ مقامی دفتر کے بغیر دور دراز ٹھیکیدار بعد از فروخت سپورٹ اور وارنٹی کلیم میں تاخیر کا باعث بنتے ہیں۔",
+          },
+          {
+            en: "With our dedicated office in Precinct 4 (Building THEME 1 near Malik Square), Smart Sun Power performs same-day roof surveys, uses 14-gauge hot-dip galvanized structures with SS-304 fasteners, and responds rapidly for inverter tuning or panel cleaning.",
+            ur: "پریسنکٹ 4 (بلڈنگ THEME 1، نزدیک ملک اسکوائر) میں ہمارے مقامی دفتر کی بدولت اسمارٹ سن پاور اسی دن سائٹ سروے، 14 گیج ہاٹ ڈپ گیلوانائزڈ فریم اور تیز ترین بعد از فروخت سروس فراہم کرتا ہے۔",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "Five Checks Before Awarding Any Solar Contract",
+          ur: "سولر معاہدے سے پہلے یہ 5 چیزیں ضرور چیک کریں",
+        },
+        paragraphs: [
+          {
+            en: "Price-per-watt alone hides major differences in cable gauge, breaker brand, and after-sales accountability. Confirm these five engineering essentials in writing before paying an advance:",
+            ur: "صرف کم قیمت دیکھ کر فیصلہ کرنا نقصان دہ ہو سکتا ہے۔ ایڈوانس دینے سے پہلے ان 5 نکات کی تحریری تصدیق کریں:",
+          },
+        ],
+        bullets: [
+          {
+            en: "Factory barcode verification on Tier-1 panels (LONGi, JinkoSolar, Canadian Solar) before panels are lifted onto the roof",
+            ur: "پینلز چھت پر چڑھانے سے پہلے فیکٹری بارکوڈ اور سیریل شیٹ کی تصدیق",
+          },
+          {
+            en: "Hot-dip galvanized 14-gauge framing with waterproof anchor sealing built for Karachi wind and coastal moisture",
+            ur: "کراچی کی نمی اور تیز ہوا کے لیے 14 گیج ہاٹ ڈپ گیلوانائزڈ فریم اور واٹر پروف سیلنگ",
+          },
+          {
+            en: "Dedicated AC/DC protection DB box with 1000V DC SPDs, voltage protector, and tested copper earthing bores",
+            ur: "1000V ڈی سی سرج پروٹیکٹر، وولٹیج گارڈ اور ٹیسٹ شدہ کاپر ارتھنگ",
+          },
+          {
+            en: "Official Pakistan service-center warranty on Sungrow, Fox ESS, Solis, GoodWe, or Inverex inverters",
+            ur: "سنگرو، فاکس، سولس، گڈوی یا انوریکس انورٹر کی آفیشل پاکستان وارنٹی",
+          },
+          {
+            en: "Clear net-metering filing timeline with Bahria Town / K-Electric documentation handled end to end",
+            ur: "بحریہ ٹاؤن اور کے الیکٹرک نیٹ میٹرنگ فائلنگ کا واضح ٹائم لائن",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "how-many-solar-panels-are-needed-to-power-a-house",
+    category: { en: "System Sizing", ur: "سسٹم سائزنگ" },
+    title: {
+      en: "How Many Solar Panels Are Needed to Power a House in Pakistan?",
+      ur: "پاکستان میں ایک گھر چلانے کے لیے کتنے سولر پینلز درکار ہوتے ہیں؟",
+    },
+    excerpt: {
+      en: "Exact panel counts using 585W to 610W N-Type modules for 5kW, 10kW, and 15kW homes, plus roof space and AC load math.",
+      ur: "585 تا 610 واٹ این ٹائپ پینلز کے ساتھ 5، 10 اور 15 کلو واٹ گھروں کے لیے درست تعداد، چھت کی جگہ اور اے سی لوڈ کا حساب۔",
+    },
+    publishedAt: "2026-11-20",
+    readTimeMin: 6,
+    author: "Engr. Hamza Gillani · PV Systems Engineer",
+    image: "/images/live/live-scene-3.jpg",
+    sections: [
+      {
+        heading: {
+          en: "Start With Your 12-Month Electricity Units, Not House Size",
+          ur: "گھر کے رقبے کے بجائے 12 ماہ کے بجلی یونٹس دیکھیں",
+        },
+        paragraphs: [
+          {
+            en: "Two identical 10 Marla homes in Islamabad or Karachi can have completely different bills depending on inverter AC hours, family size, and daytime occupancy. Across Pakistan, each 1kW of modern N-Type bifacial solar generates roughly 115 to 135 units (kWh) per month averaged over the year.",
+            ur: "اسلام آباد یا کراچی میں ایک جیسے دو 10 مرلہ گھروں کا بجلی استعمال بالکل مختلف ہو سکتا ہے۔ پاکستان میں جدید این ٹائپ سولر کا ہر 1 کلو واٹ سالانہ اوسطاً 115 تا 135 یونٹس ماہانہ پیدا کرتا ہے۔",
+          },
+        ],
+        bullets: [
+          {
+            en: "5kW System (9 x 590W panels): ~550 to 650 units/month, covers 1 to 2 inverter ACs, fridge, lights, and fans (~260 sq ft roof space)",
+            ur: "5 کلو واٹ سسٹم (9 عدد 590 واٹ پینلز): تقریباً 550 تا 650 یونٹس ماہانہ، 1 تا 2 انورٹر اے سی اور گھریلو لوڈ",
+          },
+          {
+            en: "10kW System (17 x 590W panels): ~1,150 to 1,350 units/month, covers 3 to 4 inverter ACs with full net metering (~500 sq ft roof space)",
+            ur: "10 کلو واٹ سسٹم (17 عدد 590 واٹ پینلز): تقریباً 1,150 تا 1,350 یونٹس ماہانہ، 3 تا 4 انورٹر اے سی اور نیٹ میٹرنگ",
+          },
+          {
+            en: "15kW System (26 x 590W panels): ~1,750 to 2,050 units/month, built for 1 Kanal villas or 4 to 6 ACs (~750 sq ft roof space)",
+            ur: "15 کلو واٹ سسٹم (26 عدد 590 واٹ پینلز): تقریباً 1,750 تا 2,050 یونٹس ماہانہ، بڑے گھروں اور 4 تا 6 اے سی کے لیے",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "Can Smaller Roofs Still Fit a 10kW Plant?",
+          ur: "کیا چھوٹی چھت پر بھی 10 کلو واٹ سسٹم لگ سکتا ہے؟",
+        },
+        paragraphs: [
+          {
+            en: "Yes. Using higher-wattage 610W dual-glass modules reduces total panel count, and an elevated hot-dip galvanized roof shed spans over water tanks and stair mumties while keeping your terrace shaded and usable.",
+            ur: "جی ہاں، 610 واٹ پینلز استعمال کرنے سے کم پینلز درکار ہوتے ہیں اور ایلیویٹڈ گیلوانائزڈ شیڈ اسٹرکچر سے چھت کی جگہ بھی استعمال کے قابل رہتی ہے۔",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "advantages-disadvantages-of-solar-energy",
+    category: { en: "Solar Basics", ur: "بنیادی معلومات" },
+    title: {
+      en: "Advantages & Limitations of Solar Energy in Pakistan",
+      ur: "پاکستان میں سولر انرجی کے فوائد اور عملی حدود کا حقیقت پسندانہ جائزہ",
+    },
+    excerpt: {
+      en: "An honest look at 2-year paybacks, net-metering credits, heat resistance, upfront capital, winter fog dips, and battery lifecycle costs.",
+      ur: "2 سالہ لاگت واپسی، نیٹ میٹرنگ بچت، ابتدائی سرمایہ کاری، سردیوں کی دھند اور بیٹری لائف کا ایماندارانہ تجزیہ۔",
+    },
+    publishedAt: "2026-11-10",
+    readTimeMin: 5,
+    author: "Engineering Team · Smart Sun Power",
+    image: "/images/live/live-scene-2.jpg",
+    sections: [
+      {
+        heading: {
+          en: "Where Solar Delivers Unmatched Value in Pakistan",
+          ur: "پاکستان میں سولر کے سب سے بڑے فوائد",
+        },
+        paragraphs: [
+          {
+            en: "With residential and commercial tariffs exceeding PKR 55 to 70 per unit after taxes and fuel adjustments, Pakistan enjoys some of the strongest solar economics in the world. Most cities receive over 300 sunny days a year, turning rooftops into 25-year power assets.",
+            ur: "ٹیکسز اور فیول ایڈجسٹمنٹ کے بعد 55 تا 70 روپے فی یونٹ کے نرخوں اور سال میں 300 سے زائد دھوپ والے دنوں کے ساتھ، پاکستان میں سولر 25 سال تک بجلی کا محفوظ ذریعہ فراہم کرتا ہے۔",
+          },
+        ],
+        bullets: [
+          {
+            en: "Rapid 1.8 to 2.6 year payback on on-grid and commercial installations",
+            ur: "آن گرڈ اور کمرشل سسٹمز کی 1.8 تا 2.6 سال میں لاگت واپسی",
+          },
+          {
+            en: "Net-metering credits offset evening consumption and buffer tariff hikes",
+            ur: "نیٹ میٹرنگ کریڈٹس کے ذریعے رات کے استعمال اور مہنگائی سے تحفظ",
+          },
+          {
+            en: "Low routine maintenance: periodic early-morning washing and annual checkups",
+            ur: "انتہائی کم مینٹیننس: صرف بروقت صفائی اور سالانہ معائنہ",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "Real Limitations to Plan For Upfront",
+          ur: "جن عملی پہلوؤں کو پہلے سے ذہن میں رکھنا ضروری ہے",
+        },
+        paragraphs: [
+          {
+            en: "Good engineering accounts for limitations honestly so there are zero surprises after handover:",
+            ur: "درست منصوبہ بندی کے لیے ان حقائق کو پہلے سے جان لینا بہتر ہے:",
+          },
+        ],
+        bullets: [
+          {
+            en: "Upfront equipment cost: quality panels, IP65 inverters, and lithium batteries require initial capital, though payback is fast",
+            ur: "ابتدائی سرمایہ کاری: معیاری پینلز، انورٹر اور لیتھیم بیٹری کے لیے یکمشت بجٹ درکار ہوتا ہے",
+          },
+          {
+            en: "Seasonal dips: December and January smog or monsoon clouds can reduce output by 25% to 40% compared to May",
+            ur: "موسمی کمی: دسمبر جنوری کی دھند یا برسات میں پیداوار مئی کے مقابلے میں 25% تا 40% کم ہو سکتی ہے",
+          },
+          {
+            en: "Battery economics: on-grid systems shut off during outages for safety; if you need backup, budget for LiFePO4 lithium rather than short-lived acid batteries",
+            ur: "لوڈشیڈنگ بیک اپ: آن گرڈ سسٹم بجلی جانے پر بند ہو جاتا ہے، بیک اپ کے لیے ہائبرڈ انورٹر اور لیتھیم بیٹری بہتر انتخاب ہے",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "which-solar-system-is-best-for-your-home",
+    category: { en: "Buying Advice", ur: "خریداری کا مشورہ" },
+    title: {
+      en: "Which Solar System Is Best for Your Home? On-Grid vs Hybrid vs Off-Grid",
+      ur: "آپ کے گھر کے لیے کون سا سولر سسٹم بہترین ہے؟ آن گرڈ، ہائبرڈ یا آف گرڈ",
+    },
+    excerpt: {
+      en: "A practical comparison of on-grid, hybrid lithium, and off-grid solar systems based on outage frequency, WAPDA peak hours, and budget.",
+      ur: "لوڈشیڈنگ، واپڈا پیک آورز اور بجٹ کی بنیاد پر آن گرڈ، ہائبرڈ اور آف گرڈ سولر سسٹمز کا عملی موازنہ۔",
+    },
+    publishedAt: "2026-10-28",
+    readTimeMin: 6,
+    author: "Engr. Salman Tariq · Smart Sun Power",
+    image: "/images/hero-residential-solar.jpg",
+    sections: [
+      {
+        heading: {
+          en: "1. On-Grid Solar: Best for Low-Outage Areas & Fastest Payback",
+          ur: "1. آن گرڈ سولر: کم لوڈشیڈنگ اور تیز ترین بچت کے لیے",
+        },
+        paragraphs: [
+          {
+            en: "If you live in Bahria Town, DHA, or well-served sectors of Islamabad, Karachi, or Lahore with minimal load-shedding, an on-grid three-phase system (10kW or 15kW) delivers the lowest upfront PKR cost and fastest payback because there are no batteries to purchase or maintain.",
+            ur: "اگر آپ بحریہ ٹاؤن، ڈی ایچ اے یا ایسے علاقوں میں رہتے ہیں جہاں لوڈشیڈنگ کم ہے تو 10 یا 15 کلو واٹ آن گرڈ سسٹم بغیر بیٹری کے کم ترین لاگت اور تیز ترین واپسی دیتا ہے۔",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "2. Hybrid Solar + Lithium: Best All-Round Home Independence",
+          ur: "2. ہائبرڈ + لیتھیم سولر: مکمل خودمختاری اور پیک آور بچت",
+        },
+        paragraphs: [
+          {
+            en: "A hybrid system combines net-metering export with 48V or high-voltage LiFePO4 battery storage (Fox ESS, Pylontech, GoodWe Lynx). It delivers sub-10ms UPS switchover during blackouts and lets you run evening loads from stored solar power during costly 6 PM to 10 PM WAPDA/KE peak hours.",
+            ur: "ہائبرڈ سسٹم نیٹ میٹرنگ کے ساتھ لیتھیم بیٹری بیک اپ فراہم کرتا ہے۔ لوڈشیڈنگ میں فوری سوئچ اوور دیتا ہے اور شام 6 تا 10 بجے مہنگے پیک آورز میں گرڈ بجلی کے استعمال سے بچاتا ہے۔",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "3. Off-Grid Solar: Built for Remote Homes & Farmhouses",
+          ur: "3. آف گرڈ سولر: دور دراز گھروں اور فارم ہاؤسز کے لیے",
+        },
+        paragraphs: [
+          {
+            en: "Where utility connections are unavailable or unreliable for 8+ hours daily, an off-grid solar plant sized with generous lithium storage keeps lights, water pumps, and appliances running completely independent of the grid.",
+            ur: "جہاں واپڈا کنکشن دستیاب نہ ہو یا طویل لوڈشیڈنگ ہو، وہاں آف گرڈ سولر اور مضبوط بیٹری بینک مکمل خود انحصاری فراہم کرتے ہیں۔",
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "solar-system-prices-pakistan-2026-guide",
     category: { en: "Pricing Guide", ur: "قیمتوں کا گائیڈ" },
@@ -226,10 +576,10 @@ export const BLOG_POSTS: BlogArticle[] = [
       en: "Current PKR pricing for Tier-1 panels, hybrid vs on-grid inverters, lithium storage, and realistic payback periods.",
       ur: "ٹیر-1 پینلز، ہائبرڈ اور آن گرڈ انورٹرز، لیتھیم بیٹریوں اور لاگت واپسی کا شفاف تجزیہ۔",
     },
-    publishedAt: "2026-11-15",
+    publishedAt: "2026-10-15",
     readTimeMin: 6,
-    author: "Engr. Salman Tariq · Lead Solar Engineer",
-    image: "/images/hero-residential-solar.jpg",
+    author: "Engr. Salman Tariq · Smart Sun Power",
+    image: "/images/scene-solar-engineer.jpg",
     sections: [
       {
         heading: {
@@ -257,18 +607,6 @@ export const BLOG_POSTS: BlogArticle[] = [
           },
         ],
       },
-      {
-        heading: {
-          en: "How Fast Does a System Pay for Itself?",
-          ur: "سولر سسٹم کتنے عرصے میں اپنی لاگت پوری کر لیتا ہے؟",
-        },
-        paragraphs: [
-          {
-            en: "With residential tariffs crossing PKR 55 to 68 per unit including taxes and adjustments, a properly installed 10kW on-grid plant generating 1,250 units per month saves roughly PKR 60,000 to 75,000 monthly. Most homeowners recover their full outlay in under two years while panels remain warranted for 25 to 30 years.",
-            ur: "ٹیکسز سمیت 55 تا 68 روپے فی یونٹ کے موجودہ نرخوں پر، ماہانہ 1250 یونٹس بنانے والا 10 کلو واٹ سسٹم تقریباً 60 سے 75 ہزار روپے ماہانہ بچاتا ہے، یعنی 2 سال سے کم عرصے میں لاگت پوری ہو جاتی ہے۔",
-          },
-        ],
-      },
     ],
   },
   {
@@ -282,10 +620,10 @@ export const BLOG_POSTS: BlogArticle[] = [
       en: "Documents needed, green-meter timelines, earthing requirements, and how exported units adjust your monthly bill.",
       ur: "ضروری دستاویزات، گرین میٹر کا وقت، ارتھنگ اصول اور ایکسپورٹ یونٹس کا بل پر اثر۔",
     },
-    publishedAt: "2026-10-28",
+    publishedAt: "2026-10-02",
     readTimeMin: 5,
-    author: "Engineering Team",
-    image: "/images/scene-solar-engineer.jpg",
+    author: "Engineering Team · Smart Sun Power",
+    image: "/images/scene-rooftop-modern.jpg",
     sections: [
       {
         heading: {
@@ -310,138 +648,6 @@ export const BLOG_POSTS: BlogArticle[] = [
           {
             en: "Inverter IEC compliance certificate and verified panel serial sheet",
             ur: "انورٹر سرٹیفکیٹ اور پینل سیریل نمبرز کی فہرست",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "hybrid-vs-ongrid-solar-pakistan",
-    category: { en: "Buying Advice", ur: "خریداری کا مشورہ" },
-    title: {
-      en: "Hybrid vs On-Grid Solar: Choosing for Your Home & Outages",
-      ur: "ہائبرڈ بمقابلہ آن گرڈ سولر: آپ کے گھر کے لیے کون سا بہتر ہے؟",
-    },
-    excerpt: {
-      en: "Compare upfront PKR cost, backup during load-shedding, peak-hour battery discharge, and long-term upkeep.",
-      ur: "ابتدائی لاگت، لوڈشیڈنگ بیک اپ، پیک آورز میں بچت اور طویل مدتی دیکھ بھال کا موازنہ۔",
-    },
-    publishedAt: "2026-10-05",
-    readTimeMin: 5,
-    author: "Engr. Hamza Gillani · PV Systems Engineer",
-    image: "/images/prod-pkg-10kw-hybrid-lithium.png",
-    sections: [
-      {
-        heading: {
-          en: "When On-Grid Makes More Sense",
-          ur: "آن گرڈ کب منتخب کریں؟",
-        },
-        paragraphs: [
-          {
-            en: "If you live in DHA, Bahria Town, or city sectors with rare outages, or already have a working UPS or generator, an on-grid system gives you the lowest upfront cost and fastest 1.8 to 2.2 year payback because no batteries are required.",
-            ur: "اگر آپ کے علاقے میں لوڈشیڈنگ بہت کم ہے یا آپ کے پاس پہلے سے یو پی ایس موجود ہے تو آن گرڈ سسٹم کم لاگت اور تیز ترین واپسی دیتا ہے۔",
-          },
-        ],
-      },
-      {
-        heading: {
-          en: "When Hybrid + Lithium Is Worth It",
-          ur: "ہائبرڈ اور لیتھیم کب منتخب کریں؟",
-        },
-        paragraphs: [
-          {
-            en: "A hybrid inverter paired with a 48V LiFePO4 battery keeps ACs, Wi-Fi, and refrigerators running smoothly through blackouts, and discharges stored daytime solar power during costly 6 PM to 10 PM peak grid hours.",
-            ur: "ہائبرڈ انورٹر اور لیتھیم بیٹری لوڈشیڈنگ کے دوران گھر کو چالو رکھتے ہیں اور شام کے مہنگے پیک آورز میں گرڈ سے بجلی لینے سے بچاتے ہیں۔",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "n-type-bifacial-panels-pakistan-heat",
-    category: { en: "Hardware", ur: "ہارڈویئر" },
-    title: {
-      en: "Why N-Type Bifacial Panels Hold Up Better in 45°C Summers",
-      ur: "45 ڈگری پاکستانی گرمی میں این ٹائپ بائی فیشل پینلز کیوں بہتر رہتے ہیں؟",
-    },
-    excerpt: {
-      en: "Temperature coefficient, rear-glass reflection gain, and how to verify genuine A-grade panels before installation.",
-      ur: "درجہ حرارت کوایفیشنٹ، بائی فیشل پیداوار اور اصل اے-گریڈ پینل کی پہچان۔",
-    },
-    publishedAt: "2026-09-12",
-    readTimeMin: 4,
-    author: "Engineering Team",
-    image: "/images/scene-rooftop-install.jpg",
-    sections: [
-      {
-        heading: {
-          en: "How Rooftop Heat Affects Real Output",
-          ur: "شدید گرمی سولر پیداوار پر کیسے اثر ڈالتی ہے؟",
-        },
-        paragraphs: [
-          {
-            en: "In June and July, concrete roofs across Pakistan easily pass 60°C. Older P-Type modules lose around 0.35% per °C above 25°C, while modern N-Type TOPCon modules hold a tighter -0.28%/°C rating and collect extra reflected light off light-colored roofs through their rear glass.",
-            ur: "جون جولائی میں چھت کا درجہ حرارت 60 ڈگری سے بڑھ جاتا ہے۔ پرانے پی-ٹائپ پینلز کے مقابلے میں جدید این-ٹائپ بائی فیشل پینلز شدید گرمی میں کم نقصان کرتے ہیں اور نچلی سطح سے منعکس روشنی سے بھی اضافی بجلی بناتے ہیں۔",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "lithium-vs-tubular-batteries-pakistan",
-    category: { en: "Energy Storage", ur: "بیٹری اسٹوریج" },
-    title: {
-      en: "LiFePO4 Lithium vs Tubular Batteries: 5-Year Cost Comparison",
-      ur: "لیتھیم بمقابلہ ٹیوبلر بیٹریاں: 5 سالہ لاگت کا حقیقی موازنہ",
-    },
-    excerpt: {
-      en: "Why a single 48V 100Ah lithium battery often costs less over five years than replacing four tall tubular batteries twice.",
-      ur: "پانچ سال کے عرصے میں ایک 48 وولٹ لیتھیم بیٹری دو بار ٹیوبلر بیٹریاں بدلنے سے سستی کیوں پڑتی ہے۔",
-    },
-    publishedAt: "2026-11-22",
-    readTimeMin: 5,
-    author: "Engr. Salman Tariq · Lead Solar Engineer",
-    image: "/images/prod-battery-pylontech.png",
-    sections: [
-      {
-        heading: {
-          en: "Upfront Price vs Five-Year Reality",
-          ur: "ابتدائی قیمت بمقابلہ پانچ سال کا خرچ",
-        },
-        paragraphs: [
-          {
-            en: "Four 230Ah tubular batteries cost around PKR 220,000 today and typically need replacement every 18 to 24 months under heavy summer cycling. A 4.8kWh LiFePO4 pack costs PKR 248,000 to 265,000 once, delivers 95% usable depth of discharge, needs zero distilled water, and lasts over 6,000 cycles.",
-            ur: "چار ٹیوبلر بیٹریاں تقریباً 2.2 لاکھ روپے میں آتی ہیں اور 18 سے 24 ماہ میں کمزور ہو جاتی ہیں۔ ایک 4.8 کلو واٹ آور لیتھیم بیٹری تقریباً 2.5 لاکھ میں 6000+ سائیکلز اور صفر مینٹیننس کے ساتھ چلتی ہے۔",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "solar-panel-cleaning-dust-loss-pakistan",
-    category: { en: "Maintenance", ur: "مینٹیننس" },
-    title: {
-      en: "How Dust & Bird Droppings Cut Rooftop Solar Yield by 25%",
-      ur: "گرد و غبار سولر پیداوار کو 25% تک کیسے کم کرتا ہے؟",
-    },
-    excerpt: {
-      en: "Safe washing intervals, why midday cold-water washing cracks hot glass, and when to schedule a thermal check.",
-      ur: "صفائی کا درست وقت، دوپہر میں ٹھنڈے پانی کے نقصانات اور تھرمل چیک اپ کب ضروری ہے۔",
-    },
-    publishedAt: "2026-12-02",
-    readTimeMin: 4,
-    author: "Engineering Team",
-    image: "/images/scene-rooftop-modern.jpg",
-    sections: [
-      {
-        heading: {
-          en: "Wash Early Morning or After Sunset",
-          ur: "صبح سویرے یا غروبِ آفتاب کے بعد صفائی کریں",
-        },
-        paragraphs: [
-          {
-            en: "Spraying cool tap water onto solar glass heated to 60°C at noon causes thermal shock and micro-cracks. Wash every 10 to 14 days in dusty cities like Karachi, Lahore, and Rawalpindi using a soft nylon brush and low-mineral water early in the morning.",
-            ur: "دوپہر کے وقت گرم شیشے پر ٹھنڈا پانی ڈالنے سے مائیکرو کریکس پڑ سکتے ہیں۔ کراچی، لاہور اور راولپنڈی میں ہر 10 سے 14 دن بعد صبح سویرے نرم برش اور صاف پانی سے صفائی کریں۔",
           },
         ],
       },

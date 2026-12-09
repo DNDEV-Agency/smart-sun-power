@@ -51,15 +51,19 @@ export function BlogListClient() {
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
                 <ProductImage
+                  src={post.image}
                   alt={getLocalized(post.title, locale)}
                   kind="guide"
+                  fit="cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="size-full"
+                  imageClassName="group-hover:scale-[1.02]"
                 />
               </div>
 
               <div className="flex flex-1 flex-col gap-2">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted-foreground">
-                  <span className="font-semibold uppercase tracking-wider text-foreground">
+                  <span className="font-medium text-foreground">
                     {getLocalized(post.category, locale)}
                   </span>
                   <span aria-hidden="true">·</span>

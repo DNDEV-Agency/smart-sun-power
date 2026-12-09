@@ -13,6 +13,7 @@ import * as React from "react"
 
 import { useCart } from "@/components/cart-provider"
 import { ProductImage } from "@/components/product-image"
+import { getProductBySlug } from "@/data/catalog"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -115,9 +116,11 @@ export function CartDrawer() {
                         className="size-20 shrink-0 overflow-hidden bg-muted"
                       >
                         <ProductImage
-                          src={item.image}
+                          src={getProductBySlug(item.slug)?.images[0] ?? item.image}
                           alt={title}
+                          sizes="80px"
                           className="size-20"
+                          imageClassName="p-1.5"
                         />
                       </Link>
                       <div className="flex min-w-0 flex-1 flex-col gap-1.5">

@@ -1,54 +1,61 @@
 import { CATEGORIES, PRODUCTS } from "@/data/catalog"
-import { BLOG_POSTS } from "@/data/content"
-import { SERVICES } from "@/data/services"
+import { BLOG_POSTS, COMPLETED_PROJECTS } from "@/data/content"
+import { ENGINEERING_SERVICES, SOLUTION_SERVICES } from "@/data/services"
 import { formatPkr, SITE_CONFIG } from "@/lib/site-config"
 
 export function GET() {
   const lines = [
     `# ${SITE_CONFIG.name}`,
     "",
-    `> ${SITE_CONFIG.tagline}. Serving Islamabad, Bahria Town Karachi, Rawalpindi, Lahore, and nationwide across Pakistan in English and Urdu (RTL).`,
+    `> Solar energy solutions, engineering, net metering, and verified Tier-1 equipment in Pakistan. Offices in Islamabad (PWD) and Bahria Town Karachi (Precinct 4), serving residential, commercial, industrial, and agricultural clients nationwide in English and Urdu (RTL).`,
     "",
     `## Machine-Readable Endpoints`,
-    `- Full catalog & guides: ${SITE_CONFIG.url}/llms-full.txt`,
-    `- Markdown content negotiation: Send \`Accept: text/markdown\` or append \`.md\` to any page URL (e.g. \`/shop.md\`, \`/products/10kw-ongrid-net-metering-package.md\`).`,
+    `- Full catalog, services & guides: ${SITE_CONFIG.url}/llms-full.txt`,
+    `- Markdown content negotiation: Send \`Accept: text/markdown\` or append \`.md\` to any page URL (e.g. \`/services/residential-solar-solutions.md\`, \`/shop.md\`).`,
     `- Sitemap: ${SITE_CONFIG.url}/sitemap.xml`,
     "",
     `## Core Pages`,
-    `- [Home](${SITE_CONFIG.url}/): Storefront, featured equipment, sizing estimator & engineering services`,
-    `- [Shop](${SITE_CONFIG.url}/shop): Full PKR catalog (${PRODUCTS.length} items across ${CATEGORIES.length} categories)`,
-    `- [Solar Calculator](${SITE_CONFIG.url}/calculator): kW capacity & PKR payback estimator`,
-    `- [Book a Free Call](${SITE_CONFIG.url}/consultation): Schedule a 20-minute engineering call or site survey`,
+    `- [Home](${SITE_CONFIG.url}/): Solar solutions company overview, residential/commercial/agricultural systems, Bahria Town & Islamabad projects, calculator, and curated equipment`,
+    `- [Solar Solutions & Services](${SITE_CONFIG.url}/services): Sector solutions and engineering services`,
+    `- [Book a Free Consultation](${SITE_CONFIG.url}/consultation): Schedule a 20-minute engineering call or on-site roof survey`,
+    `- [Solar Calculator](${SITE_CONFIG.url}/calculator): kW capacity, panel count, and PKR payback estimator`,
+    `- [Equipment Shop](${SITE_CONFIG.url}/shop): Full PKR catalog (${PRODUCTS.length} items across ${CATEGORIES.length} categories)`,
     `- [Customer Reviews](${SITE_CONFIG.url}/reviews): Completed installations with before/after electricity bills`,
-    `- [Track Order](${SITE_CONFIG.url}/track-order): Live order dispatch, insured cargo, and warranty lookup by order reference`,
-    `- [About SmartSunPower](${SITE_CONFIG.url}/about): Engineering standards & equipment brands`,
+    `- [Solar Guides](${SITE_CONFIG.url}/blog): Practical engineering guides for Pakistan`,
+    `- [About Smart Sun Power](${SITE_CONFIG.url}/about): Engineering standards & authorized equipment brands`,
     `- [Contact & Offices](${SITE_CONFIG.url}/contact): Islamabad PWD Office, Bahria Town Karachi Office, and Lahore dispatch`,
     "",
-    `## Ordering & Payments (Pakistan)`,
-    `- Currency: Pakistani Rupee (PKR)`,
-    `- Payment Methods: Cash on Delivery (COD), Bank Transfer (IBFT / Meezan / HBL), JazzCash Mobile Account, EasyPaisa Mobile Account, WhatsApp Sales Confirmation`,
-    `- Guest Checkout: Supported without account; optional Phone OTP account saves addresses, payment preferences, and warranty certificates`,
-    `- Verified Reviews: Only verified buyers who ordered a product can submit a product review`,
+    `## Solar Solutions by Sector (${SOLUTION_SERVICES.length})`,
+    ...SOLUTION_SERVICES.map(
+      (s) =>
+        `- [${s.title.en}](${SITE_CONFIG.url}/services/${s.slug}) (From ${formatPkr(s.startingPricePkr)}): ${s.summary.en}`
+    ),
     "",
-    `## Categories`,
+    `## Engineering Services (${ENGINEERING_SERVICES.length})`,
+    ...ENGINEERING_SERVICES.map(
+      (s) =>
+        `- [${s.title.en}](${SITE_CONFIG.url}/services/${s.slug}) (${s.startingPricePkr === 0 ? "Free" : `From ${formatPkr(s.startingPricePkr)}`}): ${s.summary.en}`
+    ),
+    "",
+    `## Completed Projects Proof (${COMPLETED_PROJECTS.length})`,
+    ...COMPLETED_PROJECTS.map(
+      (p) =>
+        `- **${p.title.en}** (${p.location.en}, ${p.capacityLabel}): ${p.hardwareSummary.en} | ${p.monthlyOutput.en}`
+    ),
+    "",
+    `## Equipment Categories`,
     ...CATEGORIES.map(
       (c) =>
         `- [${c.name.en}](${SITE_CONFIG.url}/shop/${c.slug}): ${c.description.en}`
     ),
     "",
-    `## Services (5)`,
-    ...SERVICES.map(
-      (s) =>
-        `- [${s.title.en}](${SITE_CONFIG.url}/services/${s.slug}) (${s.startingPricePkr === 0 ? "Free" : `From ${formatPkr(s.startingPricePkr)}`}): ${s.summary.en}`
-    ),
-    "",
-    `## Products & Packages`,
+    `## Featured Equipment & Packages`,
     ...PRODUCTS.map(
       (p) =>
         `- [${p.name.en}](${SITE_CONFIG.url}/products/${p.slug}) (${formatPkr(p.pricePkr)}, ${p.capacityLabel}): ${p.shortDescription.en}`
     ),
     "",
-    `## Guides`,
+    `## Solar Guides`,
     ...BLOG_POSTS.map(
       (b) =>
         `- [${b.title.en}](${SITE_CONFIG.url}/blog/${b.slug}): ${b.excerpt.en}`
@@ -56,7 +63,7 @@ export function GET() {
     "",
     `## Contact`,
     `- Islamabad / WhatsApp: ${SITE_CONFIG.phoneSales}`,
-    `- Karachi Office: ${SITE_CONFIG.phoneKarachi}`,
+    `- Bahria Town Karachi Office: ${SITE_CONFIG.phoneKarachi}`,
     `- Email: ${SITE_CONFIG.email}`,
     ...SITE_CONFIG.offices.map((o) => `- ${o.cityEn}: ${o.addressEn}`),
   ]

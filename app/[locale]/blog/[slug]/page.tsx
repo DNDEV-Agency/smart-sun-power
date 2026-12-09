@@ -96,7 +96,15 @@ export default async function BlogDetailPage({
       </header>
 
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-        <ProductImage alt={title} kind="guide" className="size-full" />
+        <ProductImage
+          src={post.image}
+          alt={title}
+          kind="guide"
+          fit="cover"
+          sizes="(max-width: 768px) 100vw, 768px"
+          priority
+          className="size-full"
+        />
       </div>
 
       <div className="typeset">

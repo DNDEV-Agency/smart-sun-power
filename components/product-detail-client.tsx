@@ -112,11 +112,14 @@ export function ProductDetailClient({
 
   const gallerySlides = React.useMemo(
     () =>
-      GALLERY_VIEWS.map((view, idx) => ({
-        src: product.images[idx] ?? product.images[0],
-        label: locale === "ur" ? view.ur : view.en,
-        toneIndex: idx,
-      })),
+      product.images.map((src, idx) => {
+        const view = GALLERY_VIEWS[idx] ?? GALLERY_VIEWS[0]
+        return {
+          src,
+          label: locale === "ur" ? view.ur : view.en,
+          toneIndex: idx,
+        }
+      }),
     [product.images, locale]
   )
 
@@ -220,80 +223,93 @@ export function ProductDetailClient({
               >
                 <CarouselContent>
                   {gallerySlides.map((slide, idx) => (
-                    <CarouselItem key={slide.label}>
-                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted lg:aspect-square lg:max-h-[540px]">
+                    <CarouselItem key={`${slide.src}-${idx}`}>
+                      <div className="relative aspect-[4/3] w-full overflow-hidden border border-border/60 bg-white dark:bg-white/95 lg:aspect-square lg:max-h-[540px]">
                         <ProductImage
                           src={slide.src}
                           alt={`${title}: ${slide.label}`}
                           kind={product.category}
                           toneIndex={slide.toneIndex}
-                          caption={`${idx + 1} / ${gallerySlides.length} · ${slide.label}`}
+                          priority={idx === 0}
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          caption={
+                            gallerySlides.length > 1
+                              ? `${idx + 1} / ${gallerySlides.length}`
+                              : undefined
+                          }
                           className="size-full"
                         />
                       </div>
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <CarouselPrevious
-                  placement="inside"
-                  aria-label="Previous product image"
-                />
-                <CarouselNext
-                  placement="inside"
-                  aria-label="Next product image"
-                />
+                {gallerySlides.length > 1 && (
+                  <>
+                    <CarouselPrevious
+                      placement="inside"
+                      aria-label="Previous product image"
+                    />
+                    <CarouselNext
+                      placement="inside"
+                      aria-label="Next product image"
+                    />
+                  </>
+                )}
               </Carousel>
             </ViewTransition>
 
-            <div className="grid grid-cols-4 gap-2.5">
-              {gallerySlides.map((slide, idx) => {
-                const isSelected = idx === selectedImage
-                return (
-                  <button
-                    key={slide.label}
-                    type="button"
-                    aria-label={`${title} ${slide.label}`}
-                    aria-pressed={isSelected}
-                    onClick={() => {
-                      feedback("tick")
-                      setGalleryPage(idx + 1)
-                    }}
-                    className={cn(
-                      "relative aspect-square w-full overflow-hidden border transition-[opacity,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97]",
-                      isSelected
-                        ? "border-foreground"
-                        : "border-border opacity-75 hover:opacity-100"
-                    )}
-                  >
-                    <ProductImage
-                      src={slide.src}
-                      alt={slide.label}
-                      kind={product.category}
-                      toneIndex={slide.toneIndex}
-                      caption={slide.label}
-                      className="size-full"
-                    />
-                    {isSelected && (
-                      <motion.span
-                        layoutId="pdp-active-thumb"
-                        transition={{
-                          type: "spring",
-                          duration: 0.28,
-                          bounce: 0.15,
-                        }}
-                        className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-foreground"
+            {gallerySlides.length > 1 && (
+              <div className="grid grid-cols-4 gap-2.5">
+                {gallerySlides.map((slide, idx) => {
+                  const isSelected = idx === selectedImage
+                  return (
+                    <button
+                      key={`${slide.src}-thumb-${idx}`}
+                      type="button"
+                      aria-label={`${title} ${slide.label}`}
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        feedback("tick")
+                        setGalleryPage(idx + 1)
+                      }}
+                      className={cn(
+                        "relative aspect-square w-full overflow-hidden border transition-[opacity,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97]",
+                        isSelected
+                          ? "border-primary"
+                          : "border-border opacity-75 hover:opacity-100"
+                      )}
+                    >
+                      <ProductImage
+                        src={slide.src}
+                        alt={slide.label}
+                        kind={product.category}
+                        toneIndex={slide.toneIndex}
+                        sizes="120px"
+                        className="size-full"
+                        imageClassName="p-1.5"
                       />
-                    )}
-                  </button>
-                )
-              })}
-            </div>
+                      {isSelected && (
+                        <motion.span
+                          layoutId="pdp-active-thumb"
+                          transition={{
+                            type: "spring",
+                            duration: 0.28,
+                            bounce: 0.15,
+                          }}
+                          className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-primary"
+                        />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </div>
 
           <div className="flex min-w-0 flex-col gap-6 md:col-span-6 lg:col-span-5">
             <div className="flex flex-col gap-2.5">
               <div className="flex items-center justify-between gap-3">
-                <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
                   <span translate="no">{product.brand}</span>
                   <span aria-hidden="true">·</span>
                   <span>{product.capacityLabel}</span>

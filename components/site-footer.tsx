@@ -92,24 +92,6 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
             <div className="flex flex-col gap-3.5">
               <h3 className="text-sm font-medium tracking-[-0.01em] text-foreground">
-                {t("shopHeading")}
-              </h3>
-              <ul className="flex flex-col gap-2.5 text-sm text-foreground/75">
-                {CATEGORIES.map((cat) => (
-                  <li key={cat.slug}>
-                    <Link
-                      href={`/shop/${cat.slug}`}
-                      className="transition-colors hover:text-foreground hover:underline underline-offset-4"
-                    >
-                      {getLocalized(cat.name, locale)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-col gap-3.5">
-              <h3 className="text-sm font-medium tracking-[-0.01em] text-foreground">
                 {t("servicesHeading")}
               </h3>
               <ul className="flex flex-col gap-2.5 text-sm text-foreground/75">
@@ -120,6 +102,24 @@ export function SiteFooter() {
                       className="transition-colors hover:text-foreground hover:underline underline-offset-4"
                     >
                       {getLocalized(service.shortTitle, locale)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-col gap-3.5">
+              <h3 className="text-sm font-medium tracking-[-0.01em] text-foreground">
+                {t("shopHeading")}
+              </h3>
+              <ul className="flex flex-col gap-2.5 text-sm text-foreground/75">
+                {CATEGORIES.map((cat) => (
+                  <li key={cat.slug}>
+                    <Link
+                      href={`/shop/${cat.slug}`}
+                      className="transition-colors hover:text-foreground hover:underline underline-offset-4"
+                    >
+                      {getLocalized(cat.name, locale)}
                     </Link>
                   </li>
                 ))}

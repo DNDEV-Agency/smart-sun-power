@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CheckIcon } from "lucide-react"
+import { ArrowRightIcon } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
@@ -7,6 +7,7 @@ import {
   CalBookingButton,
   CalInlineEmbed,
 } from "@/components/cal-booking-trigger"
+import { MarkdownProse } from "@/components/markdown-prose"
 import { ProductImage } from "@/components/product-image"
 import { ResponsiveBreadcrumb } from "@/components/responsive-breadcrumb"
 import {
@@ -25,7 +26,11 @@ import {
 } from "@/components/ui/table"
 import { UnderlineTabsCarousel } from "@/components/underline-tabs-carousel"
 import { getLocalized } from "@/data/catalog"
-import { getServiceBySlug, SERVICES } from "@/data/services"
+import {
+  getServiceBySlug,
+  getServiceIncludedMarkdown,
+  SERVICES,
+} from "@/data/services"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata, buildServiceJsonLd } from "@/lib/seo"
@@ -51,6 +56,7 @@ export async function generateMetadata({
     description: getLocalized(service.summary, typedLocale),
     path: `/services/${service.slug}`,
     locale: typedLocale,
+    image: service.image,
   })
 }
 
@@ -71,6 +77,7 @@ export default async function ServiceDetailPage({
   const tCommon = await getTranslations("common")
   const tNav = await getTranslations("nav")
   const title = getLocalized(service.title, typedLocale)
+  const includedMarkdown = getServiceIncludedMarkdown(service, typedLocale)
   const jsonLd = buildServiceJsonLd(service, typedLocale)
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug)
 
@@ -96,7 +103,7 @@ export default async function ServiceDetailPage({
       label: typedLocale === "ur" ? "کوریج ایریا" : "Service Coverage",
       value:
         typedLocale === "ur"
-          ? "اسلام آباد، راولپنڈی، کراچی، لاہور اور ملک بھر"
+          ? "اسلام آباد، راولپنڈی، بحریہ ٹاؤن کراچی، لاہور اور ملک بھر"
           : "Islamabad, Rawalpindi, Bahria Town Karachi, Lahore & nationwide",
     },
     {
@@ -123,10 +130,17 @@ export default async function ServiceDetailPage({
         ]}
       />
 
-      {/* Top Split — mirrors Product Detail Page language */}
       <div className="grid gap-8 md:grid-cols-12 md:items-start lg:gap-12">
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted md:col-span-6">
-          <ProductImage alt={title} kind="service" className="size-full" />
+          <ProductImage
+            src={service.image}
+            alt={title}
+            kind="service"
+            fit="cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            priority
+            className="size-full"
+          />
         </div>
 
         <div className="flex flex-col gap-5 md:col-span-6">
@@ -189,7 +203,6 @@ export default async function ServiceDetailPage({
 
       {service.slug === "consultation" && <CalInlineEmbed />}
 
-      {/* Underline Tabs synced with Carousel */}
       <UnderlineTabsCarousel
         ariaLabel={t("deliverables")}
         className="pt-2"
@@ -197,24 +210,7 @@ export default async function ServiceDetailPage({
           {
             value: "scope",
             label: t("deliverables"),
-            content: (
-              <ul className="grid max-w-4xl gap-x-10 gap-y-5 sm:grid-cols-2">
-                {service.deliverables.map((item) => (
-                  <li
-                    key={item.en}
-                    className="flex items-start gap-3 text-sm sm:text-base"
-                  >
-                    <CheckIcon
-                      className="mt-1 size-4 shrink-0 text-foreground"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed text-foreground">
-                      {getLocalized(item, typedLocale)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ),
+            content: <MarkdownProse content={includedMarkdown} />,
           },
           {
             value: "steps",
@@ -226,7 +222,7 @@ export default async function ServiceDetailPage({
                     key={step.title.en}
                     className="flex flex-col gap-2 lg:px-6 lg:first:ps-0 lg:last:pe-0"
                   >
-                    <span className="text-xs font-semibold uppercase tracking-wider tabular-nums text-muted-foreground">
+                    <span className="text-xs font-medium tabular-nums text-primary">
                       {typedLocale === "ur"
                         ? `مرحلہ ${idx + 1}`
                         : `Step ${idx + 1}`}
@@ -269,11 +265,12 @@ export default async function ServiceDetailPage({
         ]}
       />
 
-      {/* Other Services */}
       <section className="flex flex-col gap-4 pt-4">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground rtl:font-medium rtl:tracking-normal">
-            {typedLocale === "ur" ? "دیگر سروسز" : "Other Engineering Services"}
+            {typedLocale === "ur"
+              ? "دیگر سولر سولوشنز اور سروسز"
+              : "More Solar Solutions & Services"}
           </h2>
           <Button variant="outline" size="sm" render={<Link href="/services" />}>
             {tCommon("viewAll")}

@@ -5,6 +5,7 @@ import * as React from "react"
 
 import type { CartItem } from "@/components/cart-provider"
 import { ProductImage, type MediaKind } from "@/components/product-image"
+import { getProductBySlug } from "@/data/catalog"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { formatPkr } from "@/lib/site-config"
@@ -21,6 +22,7 @@ export function OrderItemRow({
 }) {
   const locale = useLocale() as AppLocale
   const title = locale === "ur" ? item.nameUr : item.nameEn
+  const resolvedImage = getProductBySlug(item.slug)?.images[0] ?? item.image
 
   return (
     <div
@@ -34,10 +36,12 @@ export function OrderItemRow({
         className="size-14 shrink-0 overflow-hidden bg-muted"
       >
         <ProductImage
-          src={item.image}
+          src={resolvedImage}
           alt={title}
           kind={item.category as MediaKind}
+          sizes="56px"
           className="size-14"
+          imageClassName="p-1"
         />
       </Link>
 

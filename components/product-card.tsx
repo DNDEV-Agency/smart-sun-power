@@ -105,13 +105,15 @@ export function ProductCard({
 
   return (
     <article className="group relative flex h-full min-w-0 flex-col">
-      <div className="relative aspect-square w-full overflow-hidden bg-muted">
+      <div className="relative aspect-square w-full overflow-hidden border border-border/60 bg-white dark:bg-white/95">
         <ViewTransition name={`product-image-${product.slug}`}>
           <ProductImage
             src={product.images[0]}
             alt={title}
             kind={product.category}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="size-full"
+            imageClassName="group-hover:scale-[1.03]"
           />
         </ViewTransition>
 
@@ -175,7 +177,7 @@ export function ProductCard({
       <div className="flex flex-1 flex-col gap-1.5 pt-3.5 pb-2">
         <div className="flex items-center justify-between gap-2">
           <span
-            className="truncate text-xs font-medium uppercase tracking-wider text-muted-foreground"
+            className="truncate text-xs font-medium text-muted-foreground"
             translate="no"
           >
             {product.brand}

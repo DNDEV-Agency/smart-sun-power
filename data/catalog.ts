@@ -71,19 +71,19 @@ export const CATEGORIES: ProductCategory[] = [
     slug: "inverters",
     name: { en: "Inverters", ur: "سولر انورٹرز" },
     description: {
-      en: "IP65 hybrid and three-phase on-grid inverters with Wi-Fi monitoring.",
-      ur: "وائی فائی مانیٹرنگ کے ساتھ IP65 ہائبرڈ اور تھری فیز آن گرڈ انورٹرز۔",
+      en: "Fox ESS, Sungrow, Solis, GoodWe, and Inverex hybrid and three-phase on-grid inverters.",
+      ur: "فاکس، سنگرو، سولس، گڈوی اور انوریکس کے ہائبرڈ اور تھری فیز آن گرڈ انورٹرز۔",
     },
-    image: "/images/prod-inverter-goodwe.png",
+    image: "/images/live/sungrow-10kw-hybrid.webp",
   },
   {
     slug: "batteries",
     name: { en: "Lithium Batteries", ur: "لیتھیم بیٹریاں" },
     description: {
-      en: "48V LiFePO4 rack and wall-mount batteries rated for 6,000+ cycles.",
-      ur: "6,000 سے زائد سائیکلز والی 48 وولٹ لیتھیم بیٹریاں۔",
+      en: "Fox ESS high-voltage, Pylontech, and GoodWe LiFePO4 batteries rated for 6,000+ cycles.",
+      ur: "فاکس، پائلون ٹیک اور گڈوی کی 6,000+ سائیکلز والی لیتھیم بیٹریاں۔",
     },
-    image: "/images/prod-battery-lynx.png",
+    image: "/images/live/fox-ep11-battery.webp",
   },
   {
     slug: "accessories",
@@ -520,6 +520,345 @@ export const PRODUCTS: Product[] = [
       {
         label: { en: "Frame", ur: "فریم" },
         value: { en: "Anodized Aluminum", ur: "اینوڈائزڈ ایلومینیم" },
+      },
+    ],
+  },
+  {
+    id: "inv-fox-10kw-ongrid",
+    slug: "fox-10kw-on-grid-solar-inverter",
+    category: "inverters",
+    brand: "Fox ESS",
+    name: {
+      en: "Fox ESS 10kW Three-Phase On-Grid Inverter",
+      ur: "فاکس 10 کلو واٹ تھری فیز آن گرڈ انورٹر",
+    },
+    shortDescription: {
+      en: "High-efficiency three-phase grid-tied inverter built for net-metering homes and offices in Pakistan.",
+      ur: "پاکستان میں گھریلو اور کمرشل نیٹ میٹرنگ کے لیے اعلیٰ کارکردگی والا تھری فیز آن گرڈ انورٹر۔",
+    },
+    description: {
+      en: "One of our best-selling residential and commercial net-metering inverters across Bahria Town Karachi and Islamabad. Features dual MPPT trackers, wide startup voltage, IP65 outdoor enclosure, and FoxCloud smartphone monitoring.",
+      ur: "بحریہ ٹاؤن کراچی اور اسلام آباد میں نیٹ میٹرنگ کے لیے مقبول ترین تھری فیز انورٹر۔ ڈبل ایم پی پی ٹی ٹریکرز، IP65 محفوظ باڈی اور موبائل ایپ مانیٹرنگ کے ساتھ۔",
+    },
+    pricePkr: 168000,
+    rating: 4.9,
+    reviewCount: 27,
+    inStock: true,
+    featured: true,
+    badge: { en: "Popular", ur: "مقبول انتخاب" },
+    warranty: {
+      en: "5 Year Official Pakistan Warranty",
+      ur: "5 سال آفیشل پاکستان وارنٹی",
+    },
+    capacityLabel: "10 kW · 3-Phase On-Grid",
+    powerKw: 10,
+    images: [
+      "/images/live/fox-10kw-ongrid.webp",
+      "/images/live/fox-15kw-ongrid.webp",
+    ],
+    highlights: [
+      {
+        en: "Up to 98.6% conversion efficiency with low start-up voltage for early morning yield",
+        ur: "98.6% تک کارکردگی اور صبح جلدی اسٹارٹ ہونے والا کم وولٹیج ڈیزائن",
+      },
+      {
+        en: "IP65 sealed chassis engineered for coastal Karachi humidity and summer dust",
+        ur: "کراچی کی نمی اور گرمی کی گرد کے لیے IP65 محفوظ باڈی",
+      },
+    ],
+    specs: [
+      {
+        label: { en: "Rated AC Output", ur: "اے سی آؤٹ پٹ" },
+        value: { en: "10,000 W (3-Phase)", ur: "10,000 واٹ (تھری فیز)" },
+      },
+      {
+        label: { en: "Enclosure Rating", ur: "حفاظتی درجہ" },
+        value: { en: "IP65 Outdoor Ready", ur: "IP65 آؤٹ ڈور محفوظ" },
+      },
+      {
+        label: { en: "Monitoring", ur: "مانیٹرنگ" },
+        value: { en: "FoxCloud Wi-Fi App", ur: "FoxCloud وائی فائی ایپ" },
+      },
+    ],
+  },
+  {
+    id: "inv-fox-4-6kw-hybrid",
+    slug: "fox-4-6kw-hybrid-solar-inverter",
+    category: "inverters",
+    brand: "Fox ESS",
+    name: {
+      en: "Fox ESS 4.6kW Hybrid Solar Inverter",
+      ur: "فاکس 4.6 کلو واٹ ہائبرڈ سولر انورٹر",
+    },
+    shortDescription: {
+      en: "Compact single-phase hybrid inverter pairing seamlessly with Fox ESS EP5 high-voltage lithium storage.",
+      ur: "فاکس EP5 لیتھیم بیٹری کے ساتھ مکمل ہم آہنگی رکھنے والا سنگل فیز ہائبرڈ انورٹر۔",
+    },
+    description: {
+      en: "Built for 5 to 8 Marla Pakistani residences looking for clean hybrid backup and high charge/discharge efficiency. Supports high-voltage lithium expansion, sub-10ms EPS backup transfer, and remote monitoring.",
+      ur: "5 سے 8 مرلہ گھروں کے لیے جدید سنگل فیز ہائبرڈ انورٹر۔ تیز چارجنگ، ہائی وولٹیج لیتھیم سپورٹ اور فوری بیک اپ سوئچنگ کے ساتھ۔",
+    },
+    pricePkr: 161000,
+    rating: 4.8,
+    reviewCount: 16,
+    inStock: true,
+    warranty: {
+      en: "5 Year Official Warranty",
+      ur: "5 سال آفیشل وارنٹی",
+    },
+    capacityLabel: "4.6 kW · Hybrid",
+    powerKw: 4.6,
+    images: ["/images/live/fox-4-6kw-hybrid.webp"],
+    highlights: [
+      {
+        en: "High-voltage battery architecture delivers lower conversion losses than low-voltage setups",
+        ur: "ہائی وولٹیج بیٹری ڈیزائن کے باعث کم توانائی ضائع اور زیادہ کارکردگی",
+      },
+      {
+        en: "IP65 fanless enclosure for silent residential corridor mounting",
+        ur: "بغیر شور IP65 باڈی، گھر کے اندر یا باہر لگانے کے لیے موزوں",
+      },
+    ],
+    specs: [
+      {
+        label: { en: "Rated Output", ur: "آؤٹ پٹ" },
+        value: { en: "4,600 W (1-Phase)", ur: "4,600 واٹ (سنگل فیز)" },
+      },
+      {
+        label: { en: "Battery Support", ur: "بیٹری سپورٹ" },
+        value: { en: "Fox ESS HV Lithium", ur: "فاکس ہائی وولٹیج لیتھیم" },
+      },
+      {
+        label: { en: "Protection", ur: "تحفظ" },
+        value: { en: "IP65 Rated", ur: "IP65 محفوظ" },
+      },
+    ],
+  },
+  {
+    id: "inv-sungrow-10kw-hybrid",
+    slug: "sungrow-sh10rt-20-10kw-3phase-hybrid",
+    category: "inverters",
+    brand: "Sungrow",
+    name: {
+      en: "Sungrow SH10RT-20 10kW 3-Phase Hybrid Inverter",
+      ur: "سنگرو SH10RT-20 (10 کلو واٹ تھری فیز ہائبرڈ انورٹر)",
+    },
+    shortDescription: {
+      en: "Flagship three-phase hybrid inverter with 100% unbalanced load output and seamless blackout transfer.",
+      ur: "تھری فیز ان بیلنسڈ لوڈ سپورٹ اور فوری بیک اپ کے ساتھ جدید سنگرو ہائبرڈ انورٹر۔",
+    },
+    description: {
+      en: "Sungrow's SH10RT-20 is engineered for premium 1 Kanal homes and commercial offices demanding true three-phase backup, high-voltage battery efficiency, and iSolarCloud live energy analytics.",
+      ur: "بڑے گھروں اور دفاتر کے لیے سنگرو کا جدید ترین تھری فیز ہائبرڈ انورٹر۔ 100% ان بیلنسڈ لوڈ، ہائی وولٹیج بیٹری سپورٹ اور iSolarCloud مانیٹرنگ کے ساتھ۔",
+    },
+    pricePkr: 880000,
+    rating: 5.0,
+    reviewCount: 21,
+    inStock: true,
+    featured: true,
+    badge: { en: "Flagship", ur: "پریمیم" },
+    warranty: {
+      en: "5 Year Official Sungrow Warranty",
+      ur: "5 سال آفیشل سنگرو وارنٹی",
+    },
+    capacityLabel: "10 kW · 3-Phase Hybrid",
+    powerKw: 10,
+    images: [
+      "/images/live/sungrow-10kw-hybrid.webp",
+      "/images/live/sungrow-wifi-dongle.webp",
+    ],
+    highlights: [
+      {
+        en: "100% unbalanced three-phase backup output handles heavy single-phase ACs cleanly",
+        ur: "تھری فیز ان بیلنسڈ لوڈ پر بھی سنگل فیز اے سی آسانی سے چلاتا ہے",
+      },
+      {
+        en: "Seamless sub-10ms switchover keeps servers, routers, and appliances online",
+        ur: "10 ملی سیکنڈ سے کم سوئچ اوور، حساس آلات بند نہیں ہوتے",
+      },
+    ],
+    specs: [
+      {
+        label: { en: "Rated AC Power", ur: "اے سی پاور" },
+        value: { en: "10 kW (3-Phase Hybrid)", ur: "10 کلو واٹ (تھری فیز ہائبرڈ)" },
+      },
+      {
+        label: { en: "Max Efficiency", ur: "کارکردگی" },
+        value: { en: "98.4%", ur: "98.4%" },
+      },
+      {
+        label: { en: "Monitoring", ur: "مانیٹرنگ" },
+        value: { en: "iSolarCloud Wi-Fi / LAN", ur: "iSolarCloud ایپ" },
+      },
+    ],
+  },
+  {
+    id: "inv-sungrow-10kw-ongrid",
+    slug: "sungrow-10kw-on-grid-solar-inverter",
+    category: "inverters",
+    brand: "Sungrow",
+    name: {
+      en: "Sungrow SG10RT 10kW Three-Phase On-Grid Inverter",
+      ur: "سنگرو SG10RT (10 کلو واٹ تھری فیز آن گرڈ انورٹر)",
+    },
+    shortDescription: {
+      en: "World-class string inverter with built-in PID recovery, AFCI safety, and 98.5% efficiency.",
+      ur: "بلٹ ان PID ریکوری، AFCI سیفٹی اور 98.5% کارکردگی والا تھری فیز آن گرڈ انورٹر۔",
+    },
+    description: {
+      en: "Engineered for high-yield residential and commercial net metering across Pakistan. Pairs cleanly with 585W to 610W N-Type bifacial panels and includes smart IV-curve scanning through iSolarCloud.",
+      ur: "پاکستان میں رہائشی اور کمرشل نیٹ میٹرنگ کے لیے عالمی معیار کا انورٹر۔ 585 تا 610 واٹ بائی فیشل پینلز کے ساتھ مکمل مطابقت۔",
+    },
+    pricePkr: 275000,
+    rating: 4.9,
+    reviewCount: 33,
+    inStock: true,
+    warranty: {
+      en: "5 Year Official Sungrow Warranty",
+      ur: "5 سال آفیشل سنگرو وارنٹی",
+    },
+    capacityLabel: "10 kW · 3-Phase On-Grid",
+    powerKw: 10,
+    images: [
+      "/images/live/sungrow-10kw-ongrid.webp",
+      "/images/live/sungrow-15kw-ongrid.webp",
+    ],
+    highlights: [
+      {
+        en: "Integrated AFCI 2.0 arc-fault circuit interrupter protects rooftop DC wiring",
+        ur: "آگ سے بچاؤ کے لیے جدید AFCI 2.0 سرکٹ تحفظ",
+      },
+      {
+        en: "Built-in PID recovery preserves panel performance over 25 years",
+        ur: "بلٹ ان PID ریکوری جو پینلز کی طویل مدتی کارکردگی برقرار رکھتی ہے",
+      },
+    ],
+    specs: [
+      {
+        label: { en: "Rated Output", ur: "آؤٹ پٹ" },
+        value: { en: "10 kW (3-Phase)", ur: "10 کلو واٹ (تھری فیز)" },
+      },
+      {
+        label: { en: "Max Efficiency", ur: "کارکردگی" },
+        value: { en: "98.5%", ur: "98.5%" },
+      },
+      {
+        label: { en: "Enclosure", ur: "حفاظتی درجہ" },
+        value: { en: "IP65", ur: "IP65" },
+      },
+    ],
+  },
+  {
+    id: "bat-fox-ep5",
+    slug: "fox-ep5-5-28kwh-hv-lithium-battery",
+    category: "batteries",
+    brand: "Fox ESS",
+    name: {
+      en: "Fox ESS EP5 5.28kWh High-Voltage Lithium Battery",
+      ur: "فاکس EP5 (5.28 کلو واٹ آور ہائی وولٹیج لیتھیم بیٹری)",
+    },
+    shortDescription: {
+      en: "Compact IP65 wall or floor-mount LiFePO4 battery scalable up to 20.8kWh in parallel.",
+      ur: "دیوار یا فرش پر نصب ہونے والی IP65 ہائی وولٹیج لیتھیم بیٹری، 20.8 کلو واٹ آور تک توسیع ممکن۔",
+    },
+    description: {
+      en: "Designed for clean residential energy storage in Pakistani homes. The Fox ESS EP5 delivers 5.18kWh nominal capacity at 90% depth of discharge, IP65 outdoor weather resistance, and high-voltage efficiency with Fox hybrid inverters.",
+      ur: "گھریلو توانائی اسٹوریج کے لیے فاکس کی جدید IP65 ہائی وولٹیج لیتھیم بیٹری۔ 90% ڈسچارج گہرائی، صفر مینٹیننس اور دیوار یا فرش پر آسان تنصیب۔",
+    },
+    pricePkr: 294000,
+    rating: 4.9,
+    reviewCount: 18,
+    inStock: true,
+    featured: true,
+    badge: { en: "IP65 HV", ur: "IP65 ہائی وولٹیج" },
+    warranty: {
+      en: "7 Year Official Warranty",
+      ur: "7 سال آفیشل وارنٹی",
+    },
+    capacityLabel: "5.28 kWh · HV LiFePO4",
+    images: [
+      "/images/live/fox-ep5-battery.webp",
+      "/images/live/fox-hv-junction.webp",
+    ],
+    highlights: [
+      {
+        en: "IP65 weather-resistant enclosure installs cleanly indoors or on shaded outdoor walls",
+        ur: "IP65 موسم سے محفوظ باڈی، گھر کے اندر یا باہر محفوظ تنصیب",
+      },
+      {
+        en: "Parallel expansion up to 4 units (20.8kWh) via Fox HV Junction Box",
+        ur: "جنکشن باکس کے ذریعے 4 یونٹس (20.8 کلو واٹ آور) تک توسیع",
+      },
+    ],
+    specs: [
+      {
+        label: { en: "Nominal Capacity", ur: "گنجائش" },
+        value: { en: "5.28 kWh (90% DoD)", ur: "5.28 کلو واٹ آور" },
+      },
+      {
+        label: { en: "Chemistry", ur: "ٹیکنالوجی" },
+        value: { en: "LiFePO4 Prismatic Cells", ur: "LiFePO4 لیتھیم سیلز" },
+      },
+      {
+        label: { en: "Protection", ur: "تحفظ" },
+        value: { en: "IP65 Wall / Floor Mount", ur: "IP65 دیوار / فرش ماؤنٹ" },
+      },
+    ],
+  },
+  {
+    id: "bat-fox-ep11",
+    slug: "fox-ep11-10-36kwh-hv-lithium-battery",
+    category: "batteries",
+    brand: "Fox ESS",
+    name: {
+      en: "Fox ESS EP11 10.36kWh High-Voltage Lithium Battery",
+      ur: "فاکس EP11 (10.36 کلو واٹ آور ہائی وولٹیج لیتھیم بیٹری)",
+    },
+    shortDescription: {
+      en: "Whole-home 10.36kWh high-voltage LFP storage for peak-shaving and overnight AC backup.",
+      ur: "پیک آور بچت اور رات بھر اے سی بیک اپ کے لیے 10.36 کلو واٹ آور ہائی وولٹیج لیتھیم بیٹری۔",
+    },
+    description: {
+      en: "Engineered for 10kW and 15kW hybrid homes in Bahria Town Karachi, DHA, and Islamabad. A single sleek EP11 enclosure replaces eight heavy tubular batteries while delivering over 6,000 charge cycles and IP65 reliability.",
+      ur: "10 اور 15 کلو واٹ ہائبرڈ گھروں کے لیے ایک مضبوط 10.36 کلو واٹ آور لیتھیم یونٹ جو آٹھ ٹیوبلر بیٹریوں کا بہترین نعم البدل ہے، 6,000+ سائیکلز کے ساتھ۔",
+    },
+    pricePkr: 589000,
+    rating: 5.0,
+    reviewCount: 14,
+    inStock: true,
+    featured: true,
+    badge: { en: "10.36 kWh", ur: "10.36 kWh" },
+    warranty: {
+      en: "7 Year Official Warranty",
+      ur: "7 سال آفیشل وارنٹی",
+    },
+    capacityLabel: "10.36 kWh · HV LiFePO4",
+    images: [
+      "/images/live/fox-ep11-battery.webp",
+      "/images/live/fox-hv-junction.webp",
+    ],
+    highlights: [
+      {
+        en: "Over 9.3kWh usable capacity covers evening peak hours and full-night essentials",
+        ur: "9.3 کلو واٹ آور سے زائد قابلِ استعمال توانائی، شام کے پیک آورز اور رات کے بیک اپ کے لیے",
+      },
+      {
+        en: "Scalable up to 41.4kWh in parallel for large villas and commercial clinics",
+        ur: "بڑے گھروں اور کلینکس کے لیے 41.4 کلو واٹ آور تک توسیع کی سہولت",
+      },
+    ],
+    specs: [
+      {
+        label: { en: "Nominal Capacity", ur: "گنجائش" },
+        value: { en: "10.36 kWh (90% DoD)", ur: "10.36 کلو واٹ آور" },
+      },
+      {
+        label: { en: "Cycle Life", ur: "سائیکل لائف" },
+        value: { en: "6,000+ Cycles", ur: "6,000+ سائیکلز" },
+      },
+      {
+        label: { en: "Enclosure", ur: "باڈی" },
+        value: { en: "IP65 Wall / Floor Mount", ur: "IP65 دیوار / فرش ماؤنٹ" },
       },
     ],
   },
