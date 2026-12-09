@@ -1,13 +1,14 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { motion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
 import { ReviewCard } from "@/components/review-card"
-import { SimplePagination } from "@/components/simple-pagination"
+import { ShowMore } from "@/components/show-more"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -16,7 +17,6 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
 import { REVIEWS, type CustomerReview } from "@/data/content"
@@ -25,16 +25,38 @@ import type { AppLocale } from "@/i18n/routing"
 
 const PAGE_SIZE = 6
 
-const reviewSchema = z.object({
-  customerName: z.string().min(2, "Enter your name"),
-  city: z.string().min(2, "Enter your city"),
-  systemInstalled: z.string().min(2, "Enter system or product"),
-  quote: z
-    .string()
-    .min(12, "Write at least a short sentence about your experience"),
-})
+function createReviewSchema(locale: AppLocale) {
+  return z.object({
+    customerName: z
+      .string()
+      .trim()
+      .min(2, locale === "ur" ? "اپنا نام درج کریں" : "Enter your name"),
+    city: z
+      .string()
+      .trim()
+      .min(2, locale === "ur" ? "اپنا شہر درج کریں" : "Enter your city"),
+    systemInstalled: z
+      .string()
+      .trim()
+      .min(
+        2,
+        locale === "ur"
+          ? "سسٹم یا پروڈکٹ درج کریں"
+          : "Enter system or product"
+      ),
+    quote: z
+      .string()
+      .trim()
+      .min(
+        12,
+        locale === "ur"
+          ? "اپنے تجربے کے بارے میں کم از کم ایک مختصر جملہ لکھیں"
+          : "Write at least a short sentence about your experience"
+      ),
+  })
+}
 
-type ReviewFormValues = z.infer<typeof reviewSchema>
+type ReviewFormValues = z.infer<ReturnType<typeof createReviewSchema>>
 
 function createReviewMeta() {
   const now = new Date()
@@ -50,10 +72,17 @@ export function ReviewsClient() {
   const feedback = useFeedback("pop")
 
   const [reviews, setReviews] = React.useState<CustomerReview[]>(REVIEWS)
-  const [page, setPage] = React.useState(1)
+  const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE)
+  const [batchStart, setBatchStart] = React.useState(0)
+
+  const reviewSchema = React.useMemo(
+    () => createReviewSchema(locale),
+    [locale]
+  )
 
   const form = useForm<ReviewFormValues>({
     resolver: zodResolver(reviewSchema),
+    mode: "all",
     defaultValues: {
       customerName: "",
       city: "",
@@ -62,13 +91,16 @@ export function ReviewsClient() {
     },
   })
 
-  const totalPages = Math.max(1, Math.ceil(reviews.length / PAGE_SIZE))
-  const safePage = Math.min(page, totalPages)
-  const startIdx = (safePage - 1) * PAGE_SIZE
+  const shownCount = Math.min(visibleCount, reviews.length)
   const visibleReviews = React.useMemo(
-    () => reviews.slice(startIdx, startIdx + PAGE_SIZE),
-    [reviews, startIdx]
+    () => reviews.slice(0, shownCount),
+    [reviews, shownCount]
   )
+
+  const handleShowMore = () => {
+    setBatchStart(shownCount)
+    setVisibleCount((prev) => Math.min(reviews.length, prev + PAGE_SIZE))
+  }
 
   const onSubmit = (values: ReviewFormValues) => {
     feedback("pop")
@@ -92,108 +124,112 @@ export function ReviewsClient() {
       image: "/images/hero-residential-solar.jpg",
     }
     setReviews((prev) => [created, ...prev])
-    setPage(1)
+    setBatchStart(0)
     form.reset()
     toast.success(t("reviewPublished"))
   }
 
+  const { errors, isValid, isSubmitting } = form.formState
+
   return (
-    <div className="flex flex-col gap-12">
-      <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-        {visibleReviews.map((rev) => (
-          <div key={rev.id} className="border-t border-border pt-6">
-            <ReviewCard
-              review={rev}
-              locale={locale}
-              beforeLabel={t("beforeBill")}
-              afterLabel={t("afterBill")}
-              creditLabel={t("creditBalance")}
-            />
-          </div>
-        ))}
+    <div className="flex flex-col gap-14">
+      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        {visibleReviews.map((rev, idx) => {
+          const isNewBatch = batchStart > 0 && idx >= batchStart
+          const isUserSubmitted = rev.id.startsWith("rev-user-")
+          return (
+            <motion.div
+              key={rev.id}
+              initial={
+                isNewBatch || isUserSubmitted ? { opacity: 0, y: 12 } : false
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.22,
+                ease: [0.23, 1, 0.32, 1],
+                delay: isNewBatch
+                  ? Math.min(idx - batchStart, 5) * 0.04
+                  : 0,
+              }}
+            >
+              <ReviewCard review={rev} locale={locale} />
+            </motion.div>
+          )
+        })}
       </div>
 
-      <div className="flex flex-col items-center gap-3">
-        <SimplePagination
-          page={safePage}
-          totalPages={totalPages}
-          onPageChange={(next) => {
-            setPage(next)
-            window.scrollTo({ top: 0, behavior: "smooth" })
-          }}
-        />
-        <p className="text-xs tabular-nums text-muted-foreground">
-          {locale === "ur"
-            ? `${reviews.length} میں سے ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, reviews.length)} ریویوز`
-            : `Showing ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, reviews.length)} of ${reviews.length} reviews`}
-        </p>
-      </div>
+      <ShowMore
+        shown={shownCount}
+        total={reviews.length}
+        unitEn="reviews"
+        unitUr="ریویوز"
+        onShowMore={handleShowMore}
+      />
 
-      <Separator />
+      <section className="mx-auto flex w-full max-w-2xl flex-col gap-6 pt-4">
+        <h2 className="text-xl font-semibold tracking-tight">
+          {t("writeReviewTitle")}
+        </h2>
 
-      <section className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-semibold tracking-tight">
-            {t("writeReviewTitle")}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            {t("writeReviewSubtitle")}
-          </p>
-        </div>
-
-        <form onSubmit={form.handleSubmit(onSubmit)}>
+        <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
           <FieldGroup>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field data-invalid={!!form.formState.errors.customerName}>
+              <Field data-invalid={!!errors.customerName}>
                 <FieldLabel htmlFor="review-name">
                   {locale === "ur" ? "آپ کا نام" : "Your Name"}
                 </FieldLabel>
                 <Input
                   id="review-name"
-                  aria-invalid={!!form.formState.errors.customerName}
-                  placeholder="Hamza Khan"
+                  autoComplete="name"
+                  aria-invalid={!!errors.customerName}
+                  placeholder="Hamza Khan…"
                   {...form.register("customerName")}
                 />
-                <FieldError errors={[form.formState.errors.customerName]} />
+                <FieldError errors={[errors.customerName]} />
               </Field>
-              <Field data-invalid={!!form.formState.errors.city}>
+              <Field data-invalid={!!errors.city}>
                 <FieldLabel htmlFor="review-city">
                   {locale === "ur" ? "شہر / سوسائٹی" : "City / Society"}
                 </FieldLabel>
                 <Input
                   id="review-city"
-                  aria-invalid={!!form.formState.errors.city}
-                  placeholder="Bahria Town Karachi / DHA Islamabad"
+                  aria-invalid={!!errors.city}
+                  placeholder="Bahria Town Karachi / DHA Islamabad…"
                   {...form.register("city")}
                 />
-                <FieldError errors={[form.formState.errors.city]} />
+                <FieldError errors={[errors.city]} />
               </Field>
             </div>
-            <Field data-invalid={!!form.formState.errors.systemInstalled}>
+            <Field data-invalid={!!errors.systemInstalled}>
               <FieldLabel htmlFor="review-system">
                 {locale === "ur" ? "سسٹم / پروڈکٹ" : "System or Product"}
               </FieldLabel>
               <Input
                 id="review-system"
-                aria-invalid={!!form.formState.errors.systemInstalled}
+                aria-invalid={!!errors.systemInstalled}
                 {...form.register("systemInstalled")}
               />
-              <FieldError errors={[form.formState.errors.systemInstalled]} />
+              <FieldError errors={[errors.systemInstalled]} />
             </Field>
-            <Field data-invalid={!!form.formState.errors.quote}>
+            <Field data-invalid={!!errors.quote}>
               <FieldLabel htmlFor="review-quote">
                 {locale === "ur" ? "آپ کا تجربہ" : "Your Review"}
               </FieldLabel>
               <Textarea
                 id="review-quote"
                 rows={3}
-                aria-invalid={!!form.formState.errors.quote}
+                aria-invalid={!!errors.quote}
                 placeholder="Share how installation, generation, or support went…"
                 {...form.register("quote")}
               />
-              <FieldError errors={[form.formState.errors.quote]} />
+              <FieldError errors={[errors.quote]} />
             </Field>
-            <Button type="submit" size="lg" className="w-fit">
+            <Button
+              type="submit"
+              size="lg"
+              disabled={!isValid || isSubmitting}
+              className="w-fit"
+            >
               {t("submitReview")}
             </Button>
           </FieldGroup>

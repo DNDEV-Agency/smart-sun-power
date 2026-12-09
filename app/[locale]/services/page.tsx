@@ -4,9 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import { getLocalized } from "@/data/catalog"
 import { SERVICES } from "@/data/services"
 import { Link } from "@/i18n/navigation"
@@ -54,15 +52,10 @@ export default async function ServicesPage({
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            {t("title")}
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {t("subtitle")}
-          </p>
-        </div>
+      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          {t("title")}
+        </h1>
         <div className="flex flex-wrap items-center gap-2.5">
           <CalBookingButton label={tCommon("bookConsultation")} />
           <Button
@@ -81,8 +74,6 @@ export default async function ServicesPage({
         </div>
       </div>
 
-      <Separator />
-
       <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((service, idx) => (
           <article
@@ -94,20 +85,19 @@ export default async function ServicesPage({
                 alt={getLocalized(service.title, typedLocale)}
                 kind="service"
                 toneIndex={idx % 3}
-                className="size-full group-hover:bg-accent"
+                className="ssp-hover-scale size-full group-hover:bg-accent"
               />
             </div>
 
             <div className="flex flex-1 flex-col gap-2">
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-medium tabular-nums text-foreground">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs tabular-nums text-muted-foreground">
+                <span className="font-medium text-foreground">
                   {service.startingPricePkr === 0
                     ? tCommon("free")
                     : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
                 </span>
-                <Badge variant="secondary">
-                  {getLocalized(service.turnaround, typedLocale)}
-                </Badge>
+                <span aria-hidden="true">·</span>
+                <span>{getLocalized(service.turnaround, typedLocale)}</span>
               </div>
 
               <h2 className="text-lg font-semibold leading-snug tracking-tight text-foreground">

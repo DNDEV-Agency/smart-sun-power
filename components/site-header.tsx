@@ -1,6 +1,7 @@
 "use client"
 
 import { RollingNumber } from "@kitlangton/rolling-number/react"
+import { AnimatePresence, motion } from "motion/react"
 import {
   BookOpenIcon,
   CalculatorIcon,
@@ -550,11 +551,22 @@ export function SiteHeader() {
             >
               <ShoppingBagIcon data-icon="inline-start" aria-hidden="true" />
               <span className="hidden sm:inline">{t("cart")}</span>
-              {itemCount > 0 && (
-                <Badge variant="secondary" className="tabular-nums">
-                  <RollingNumber value={itemCount} duration={240} />
-                </Badge>
-              )}
+              <AnimatePresence initial={false}>
+                {itemCount > 0 && (
+                  <motion.span
+                    key="cart-count"
+                    initial={{ opacity: 0, scale: 0.88 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.88 }}
+                    transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+                    className="inline-flex"
+                  >
+                    <Badge variant="secondary" className="tabular-nums">
+                      <RollingNumber value={itemCount} duration={240} />
+                    </Badge>
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </Button>
 
             <Button

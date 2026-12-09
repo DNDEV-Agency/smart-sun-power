@@ -6,6 +6,7 @@ import {
   AvatarImage as AvatarImagePrimitive,
   Avatar as AvatarRoot,
 } from "@ui-sdk/react/avatar"
+import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 function Avatar({
@@ -57,17 +58,33 @@ function AvatarFallback({
   )
 }
 
-function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
+const avatarBadgeVariants = cva(
+  "absolute end-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full ring-2 ring-background select-none",
+  {
+    variants: {
+      variant: {
+        default:
+          "bg-primary text-primary-foreground bg-blend-color group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
+        verified:
+          "bg-primary text-primary-foreground group-data-[size=sm]/avatar:size-3.5 group-data-[size=sm]/avatar:[&>svg]:size-2 group-data-[size=default]/avatar:size-4 group-data-[size=default]/avatar:[&>svg]:size-2.5 group-data-[size=lg]/avatar:size-4.5 group-data-[size=lg]/avatar:[&>svg]:size-2.5",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+function AvatarBadge({
+  className,
+  variant = "default",
+  ...props
+}: React.ComponentProps<"span"> & VariantProps<typeof avatarBadgeVariants>) {
   return (
     <span
       data-slot="avatar-badge"
-      className={cn(
-        "absolute end-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none",
-        "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
-        "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
-        "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
-        className
-      )}
+      data-variant={variant}
+      className={cn(avatarBadgeVariants({ variant }), className)}
       {...props}
     />
   )

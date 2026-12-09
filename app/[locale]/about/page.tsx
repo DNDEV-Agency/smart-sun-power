@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata } from "@/lib/seo"
@@ -73,14 +72,9 @@ export default async function AboutPage({
 
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-14 px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <div className="flex flex-col gap-3">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          {t("title")}
-        </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {t("subtitle")}
-        </p>
-      </div>
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        {t("title")}
+      </h1>
 
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
         <ProductImage alt={t("title")} kind="service" className="size-full" />
@@ -95,9 +89,7 @@ export default async function AboutPage({
         </p>
       </section>
 
-      <Separator />
-
-      <div className="grid gap-12 md:grid-cols-2">
+      <div className="grid gap-12 pt-2 md:grid-cols-2">
         <section className="flex flex-col gap-5">
           <h2 className="text-xl font-semibold tracking-tight">
             {t("standardsTitle")}
@@ -119,11 +111,11 @@ export default async function AboutPage({
             {t("brandsTitle")}
           </h2>
           <div
-            className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm font-medium text-foreground"
+            className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm font-medium text-foreground"
             translate="no"
           >
             {PARTNER_BRANDS.map((brand) => (
-              <div key={brand} className="border-b py-2.5">
+              <div key={brand} className="py-1">
                 {brand}
               </div>
             ))}
@@ -131,9 +123,7 @@ export default async function AboutPage({
         </section>
       </div>
 
-      <Separator />
-
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 pt-2">
         <Button size="lg" render={<Link href="/shop" />}>
           {typedLocale === "ur" ? "سولر شاپ دیکھیں" : "Browse Equipment"}
         </Button>

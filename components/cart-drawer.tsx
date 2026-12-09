@@ -36,7 +36,8 @@ import { toast } from "@/components/ui/toast"
 import { useFeedback } from "@/hooks/use-feedback"
 import { Link } from "@/i18n/navigation"
 import { isRtlLocale, type AppLocale } from "@/i18n/routing"
-import { formatPkr } from "@/lib/site-config"
+
+const PKR_FORMAT: Intl.NumberFormatOptions = { maximumFractionDigits: 0 }
 
 export function CartDrawer() {
   const t = useTranslations("cart")
@@ -98,90 +99,97 @@ export function CartDrawer() {
         ) : (
           <>
             <ScrollArea className="flex-1 px-4">
-              <div className="flex flex-col">
-                {items.map((item, idx) => {
+              <div className="flex flex-col gap-4 py-2">
+                {items.map((item) => {
                   const title = locale === "ur" ? item.nameUr : item.nameEn
+                  const lineTotalPkr = item.pricePkr * item.quantity
                   return (
-                    <div key={item.productId}>
-                      {idx > 0 && <Separator />}
-                      <div className="flex gap-3.5 py-4">
+                    <div key={item.productId} className="flex gap-3.5 py-2">
+                      <Link
+                        href={`/products/${item.slug}`}
+                        onClick={() => setDrawerOpen(false)}
+                        className="size-20 shrink-0 overflow-hidden bg-muted"
+                      >
+                        <ProductImage
+                          src={item.image}
+                          alt={title}
+                          className="size-20"
+                        />
+                      </Link>
+                      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                         <Link
                           href={`/products/${item.slug}`}
                           onClick={() => setDrawerOpen(false)}
-                          className="size-20 shrink-0 overflow-hidden bg-muted"
+                          className="line-clamp-2 text-sm font-medium leading-snug hover:underline"
                         >
-                          <ProductImage
-                            src={item.image}
-                            alt={title}
-                            className="size-20"
-                          />
+                          {title}
                         </Link>
-                        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                          <Link
-                            href={`/products/${item.slug}`}
-                            onClick={() => setDrawerOpen(false)}
-                            className="line-clamp-2 text-sm font-medium leading-snug hover:underline"
-                          >
-                            {title}
-                          </Link>
 
-                          <p className="text-sm font-semibold tabular-nums">
-                            {formatPkr(item.pricePkr * item.quantity, locale)}
-                          </p>
+                        <p
+                          dir="ltr"
+                          className="inline-flex w-fit items-baseline gap-1 text-sm font-semibold tabular-nums"
+                        >
+                          <span>{locale === "ur" ? "روپے" : "PKR"}</span>
+                          <RollingNumber
+                            value={lineTotalPkr}
+                            locales="en-PK"
+                            format={PKR_FORMAT}
+                            duration={240}
+                          />
+                        </p>
 
-                          <div className="mt-auto flex items-center justify-between gap-2 pt-1">
-                            <div className="flex items-center gap-1.5">
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="icon-xs"
-                                aria-label={`Decrease quantity for ${title}`}
-                                onClick={() => {
-                                  feedback("tick")
-                                  updateQuantity(
-                                    item.productId,
-                                    item.quantity - 1
-                                  )
-                                }}
-                              >
-                                <MinusIcon />
-                              </Button>
-                              <span className="min-w-6 text-center text-sm font-medium tabular-nums">
-                                <RollingNumber
-                                  value={item.quantity}
-                                  duration={220}
-                                />
-                              </span>
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="icon-xs"
-                                aria-label={`Increase quantity for ${title}`}
-                                onClick={() => {
-                                  feedback("tick")
-                                  updateQuantity(
-                                    item.productId,
-                                    item.quantity + 1
-                                  )
-                                }}
-                              >
-                                <PlusIcon />
-                              </Button>
-                            </div>
-
+                        <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+                          <div className="flex items-center gap-1.5">
                             <Button
                               type="button"
                               variant="outline"
                               size="icon-xs"
-                              aria-label={`${t("remove")} ${title}`}
+                              aria-label={`Decrease quantity for ${title}`}
                               onClick={() => {
-                                feedback("toggle")
-                                removeItem(item.productId)
+                                feedback("tick")
+                                updateQuantity(
+                                  item.productId,
+                                  item.quantity - 1
+                                )
                               }}
                             >
-                              <Trash2Icon />
+                              <MinusIcon />
+                            </Button>
+                            <span className="min-w-6 text-center text-sm font-medium tabular-nums">
+                              <RollingNumber
+                                value={item.quantity}
+                                duration={220}
+                              />
+                            </span>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="icon-xs"
+                              aria-label={`Increase quantity for ${title}`}
+                              onClick={() => {
+                                feedback("tick")
+                                updateQuantity(
+                                  item.productId,
+                                  item.quantity + 1
+                                )
+                              }}
+                            >
+                              <PlusIcon />
                             </Button>
                           </div>
+
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon-xs"
+                            aria-label={`${t("remove")} ${title}`}
+                            onClick={() => {
+                              feedback("toggle")
+                              removeItem(item.productId)
+                            }}
+                          >
+                            <Trash2Icon />
+                          </Button>
                         </div>
                       </div>
                     </div>

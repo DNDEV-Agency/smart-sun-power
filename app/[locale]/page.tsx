@@ -6,7 +6,6 @@ import { ProductCard } from "@/components/product-card"
 import { ProductImage } from "@/components/product-image"
 import { ReviewCard } from "@/components/review-card"
 import { SolarCalculator } from "@/components/solar-calculator"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CATEGORIES, getLocalized, PRODUCTS } from "@/data/catalog"
 import { BLOG_POSTS, REVIEWS } from "@/data/content"
@@ -24,6 +23,7 @@ const PARTNER_BRANDS = [
   "Inverex",
   "Solis",
   "Pylontech",
+  "Narada",
 ]
 
 export async function generateMetadata({
@@ -57,7 +57,6 @@ export default async function HomePage({
   const typedLocale = locale as AppLocale
   const t = await getTranslations("home")
   const tCommon = await getTranslations("common")
-  const tReviews = await getTranslations("reviews")
 
   const catalogProducts = PRODUCTS.slice(0, 8)
   const topReviews = REVIEWS.slice(0, 3)
@@ -66,7 +65,7 @@ export default async function HomePage({
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="relative flex min-h-[66vh] flex-col justify-end border-b border-border bg-muted lg:min-h-[72vh]">
+      <section className="relative flex min-h-[60vh] flex-col justify-end bg-muted lg:min-h-[66vh]">
         <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
           <div className="flex max-w-xl flex-col gap-5 border border-border bg-background/95 p-6 backdrop-blur-sm sm:p-10">
             <h1 className="text-3xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl rtl:leading-[1.35]">
@@ -76,7 +75,7 @@ export default async function HomePage({
               {t("heroSubtitle")}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Button size="lg" render={<Link href="/shop" />}>
+              <Button size="xl" render={<Link href="/shop" />}>
                 {t("heroCtaPrimary")}
                 <ArrowRightIcon
                   data-icon="inline-end"
@@ -87,32 +86,81 @@ export default async function HomePage({
               <CalBookingButton
                 label={t("heroCtaSecondary")}
                 variant="outline"
-                size="lg"
+                size="xl"
               />
-            </div>
-          </div>
-        </div>
-
-        <div className="border-t border-border bg-background/90 backdrop-blur-sm">
-          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <span className="text-xs text-muted-foreground">
-              {t("brandsLabel")}
-            </span>
-            <div
-              className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-sm font-medium text-foreground"
-              translate="no"
-            >
-              {PARTNER_BRANDS.map((brand) => (
-                <span key={brand}>{brand}</span>
-              ))}
             </div>
           </div>
         </div>
       </section>
 
+      {/* High-Contrast Partner Brands Showcase */}
+      <section
+        aria-label={t("brandsLabel")}
+        className="ssp-marquee ssp-marquee-brands-wrap w-full overflow-hidden bg-primary text-primary-foreground"
+      >
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 pt-6 pb-2 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <span className="text-xs font-medium uppercase tracking-[0.16em] text-primary-foreground/75">
+            {t("brandsLabel")}
+          </span>
+          <span className="text-xs text-primary-foreground/70">
+            {typedLocale === "ur"
+              ? "فیکٹری بارکوڈ سے تصدیق شدہ اصل آلات"
+              : "Tier-1 Factory Barcode Verified"}
+          </span>
+        </div>
+
+        <div className="ssp-marquee-viewport overflow-hidden pt-2 pb-7">
+          <div className="ssp-marquee-track ssp-marquee-track-slow items-center">
+            <ul
+              translate="no"
+              className="ssp-marquee-group flex shrink-0 items-center gap-x-10 gap-y-3 pe-10 sm:gap-x-14 sm:pe-14"
+            >
+              {PARTNER_BRANDS.map((brand) => (
+                <li
+                  key={`primary-${brand}`}
+                  className="flex shrink-0 items-center gap-10 whitespace-nowrap sm:gap-14"
+                >
+                  <span className="text-xl font-semibold tracking-tight sm:text-2xl lg:text-3xl">
+                    {brand}
+                  </span>
+                  <span
+                    className="text-sm text-primary-foreground/35"
+                    aria-hidden="true"
+                  >
+                    /
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <ul
+              aria-hidden="true"
+              translate="no"
+              className="ssp-marquee-duplicate flex shrink-0 items-center gap-x-10 pe-10 sm:gap-x-14 sm:pe-14"
+            >
+              {PARTNER_BRANDS.map((brand) => (
+                <li
+                  key={`clone-${brand}`}
+                  className="flex shrink-0 items-center gap-10 whitespace-nowrap sm:gap-14"
+                >
+                  <span className="text-xl font-semibold tracking-tight sm:text-2xl lg:text-3xl">
+                    {brand}
+                  </span>
+                  <span
+                    className="text-sm text-primary-foreground/35"
+                    aria-hidden="true"
+                  >
+                    /
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Catalog */}
-      <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {t("featuredTitle")}
@@ -147,76 +195,69 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Engineering Services — same sharp borderless editorial language */}
-      <section className="border-y border-border">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-end">
-            <div className="flex flex-col gap-1">
-              <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                {t("servicesTitle")}
-              </h2>
-              <p className="max-w-2xl text-sm text-muted-foreground">
-                {t("servicesSubtitle")}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <CalBookingButton label={tCommon("bookConsultation")} size="sm" />
-              <Button
-                variant="outline"
-                size="sm"
-                render={<Link href="/services" />}
-              >
-                {tCommon("viewAll")}
-                <ArrowRightIcon
-                  data-icon="inline-end"
-                  className="rtl:rotate-180"
-                  aria-hidden="true"
-                />
-              </Button>
-            </div>
+      {/* Engineering Services */}
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            {t("servicesTitle")}
+          </h2>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <CalBookingButton label={tCommon("bookConsultation")} size="sm" />
+            <Button
+              variant="outline"
+              size="sm"
+              render={<Link href="/services" />}
+            >
+              {tCommon("viewAll")}
+              <ArrowRightIcon
+                data-icon="inline-end"
+                className="rtl:rotate-180"
+                aria-hidden="true"
+              />
+            </Button>
           </div>
+        </div>
 
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-            {SERVICES.map((service, idx) => (
-              <article
-                key={service.slug}
-                className="group relative flex flex-col gap-3"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
-                  <ProductImage
-                    alt={getLocalized(service.title, typedLocale)}
-                    kind="service"
-                    toneIndex={idx % 3}
-                    className="size-full group-hover:bg-accent"
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+          {SERVICES.map((service, idx) => (
+            <article
+              key={service.slug}
+              className="group relative flex flex-col gap-3"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+                <ProductImage
+                  alt={getLocalized(service.title, typedLocale)}
+                  kind="service"
+                  toneIndex={idx % 3}
+                  className="ssp-hover-scale size-full group-hover:bg-accent"
+                />
+              </div>
+              <div className="flex flex-1 flex-col gap-1.5">
+                <h3 className="text-sm font-semibold leading-snug text-foreground">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
+                  >
+                    {getLocalized(service.shortTitle, typedLocale)}
+                  </Link>
+                </h3>
+                <p className="line-clamp-2 flex-1 text-xs leading-relaxed text-muted-foreground">
+                  {getLocalized(service.summary, typedLocale)}
+                </p>
+                <div className="inline-flex w-fit items-center gap-1.5 pt-1 text-xs font-medium tabular-nums text-foreground">
+                  <span>
+                    {service.startingPricePkr === 0
+                      ? tCommon("free")
+                      : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
+                  </span>
+                  <ArrowRightIcon
+                    className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-180"
+                    aria-hidden="true"
                   />
                 </div>
-                <div className="flex flex-1 flex-col gap-1.5">
-                  <h3 className="text-sm font-semibold leading-snug text-foreground">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
-                    >
-                      {getLocalized(service.shortTitle, typedLocale)}
-                    </Link>
-                  </h3>
-                  <p className="line-clamp-2 flex-1 text-xs leading-relaxed text-muted-foreground">
-                    {getLocalized(service.summary, typedLocale)}
-                  </p>
-                  <div className="flex items-center justify-between gap-2 pt-1 text-xs tabular-nums">
-                    <span className="font-medium text-foreground">
-                      {service.startingPricePkr === 0
-                        ? tCommon("free")
-                        : `${tCommon("startingFrom")} ${formatPkr(service.startingPricePkr, typedLocale)}`}
-                    </span>
-                    <ArrowRightIcon
-                      className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 rtl:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -242,116 +283,82 @@ export default async function HomePage({
         <SolarCalculator compact />
       </section>
 
-      {/* Verified Customer Reviews — minimal hairline columns */}
-      <section className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
-            <div className="flex flex-col gap-1">
-              <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                {t("reviewsTitle")}
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                {t("reviewsSubtitle")}
-              </p>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              render={<Link href="/reviews" />}
-            >
-              {tCommon("viewAll")}
-              <ArrowRightIcon
-                data-icon="inline-end"
-                className="rtl:rotate-180"
-                aria-hidden="true"
-              />
-            </Button>
-          </div>
+      {/* Verified Customer Reviews */}
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            {t("reviewsTitle")}
+          </h2>
+          <Button variant="outline" size="sm" render={<Link href="/reviews" />}>
+            {tCommon("viewAll")}
+            <ArrowRightIcon
+              data-icon="inline-end"
+              className="rtl:rotate-180"
+              aria-hidden="true"
+            />
+          </Button>
+        </div>
 
-          <div className="grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
-            {topReviews.map((rev, idx) => (
-              <div
-                key={rev.id}
-                className={`py-6 md:py-2 ${
-                  idx === 0
-                    ? "md:pe-8"
-                    : idx === 1
-                      ? "md:px-8"
-                      : "md:ps-8"
-                }`}
-              >
-                <ReviewCard
-                  review={rev}
-                  locale={typedLocale}
-                  beforeLabel={tReviews("beforeBill")}
-                  afterLabel={tReviews("afterBill")}
-                  creditLabel={tReviews("creditBalance")}
-                />
-              </div>
-            ))}
-          </div>
+        <div className="grid gap-8 md:grid-cols-3 lg:gap-10">
+          {topReviews.map((rev) => (
+            <ReviewCard key={rev.id} review={rev} locale={typedLocale} />
+          ))}
         </div>
       </section>
 
-      {/* Buying Guides — sharp editorial cards matching Product Cards */}
-      <section className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
-            <div className="flex flex-col gap-1">
-              <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                {t("blogTitle")}
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                {t("blogSubtitle")}
-              </p>
-            </div>
-            <Button variant="outline" size="sm" render={<Link href="/blog" />}>
-              {tCommon("viewAll")}
-              <ArrowRightIcon
-                data-icon="inline-end"
-                className="rtl:rotate-180"
-                aria-hidden="true"
-              />
-            </Button>
-          </div>
+      {/* Buying Guides */}
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            {t("blogTitle")}
+          </h2>
+          <Button variant="outline" size="sm" render={<Link href="/blog" />}>
+            {tCommon("viewAll")}
+            <ArrowRightIcon
+              data-icon="inline-end"
+              className="rtl:rotate-180"
+              aria-hidden="true"
+            />
+          </Button>
+        </div>
 
-          <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
-            {featuredGuides.map((post) => (
-              <article
-                key={post.slug}
-                className="group relative flex flex-col gap-3.5"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-                  <ProductImage
-                    alt={getLocalized(post.title, typedLocale)}
-                    kind="guide"
-                    className="size-full group-hover:bg-accent"
-                  />
+        <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
+          {featuredGuides.map((post) => (
+            <article
+              key={post.slug}
+              className="group relative flex flex-col gap-3.5"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                <ProductImage
+                  alt={getLocalized(post.title, typedLocale)}
+                  kind="guide"
+                  className="ssp-hover-scale size-full group-hover:bg-accent"
+                />
+              </div>
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                  <span className="font-medium text-foreground">
+                    {getLocalized(post.category, typedLocale)}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="tabular-nums">
+                    {post.readTimeMin} {tCommon("minRead")}
+                  </span>
                 </div>
-                <div className="flex flex-1 flex-col gap-2">
-                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                    <Badge variant="secondary">
-                      {getLocalized(post.category, typedLocale)}
-                    </Badge>
-                    <span className="tabular-nums">
-                      {post.readTimeMin} {tCommon("minRead")}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-semibold leading-snug text-foreground">
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
-                    >
-                      {getLocalized(post.title, typedLocale)}
-                    </Link>
-                  </h3>
-                  <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                    {getLocalized(post.excerpt, typedLocale)}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+                <h3 className="text-base font-semibold leading-snug text-foreground">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
+                  >
+                    {getLocalized(post.title, typedLocale)}
+                  </Link>
+                </h3>
+                <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                  {getLocalized(post.excerpt, typedLocale)}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
     </div>

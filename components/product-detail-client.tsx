@@ -11,6 +11,7 @@ import {
   ShoppingBagIcon,
   TruckIcon,
 } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { ViewTransition } from "react"
@@ -30,7 +31,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import {
   Table,
   TableBody,
@@ -192,14 +192,25 @@ export function ProductDetailClient({
           <div className="flex flex-col gap-3 md:sticky md:top-20 md:col-span-6 lg:col-span-7">
             <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted lg:aspect-square lg:max-h-[540px]">
               <ViewTransition name={`product-image-${product.slug}`}>
-                <ProductImage
-                  src={activeSlide.src}
-                  alt={`${title} — ${activeSlide.label}`}
-                  kind={product.category}
-                  toneIndex={activeSlide.toneIndex}
-                  caption={`${selectedImage + 1} / ${gallerySlides.length} · ${activeSlide.label}`}
-                  className="size-full"
-                />
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={selectedImage}
+                    initial={{ opacity: 0, filter: "blur(2px)" }}
+                    animate={{ opacity: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, filter: "blur(2px)" }}
+                    transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                    className="size-full"
+                  >
+                    <ProductImage
+                      src={activeSlide.src}
+                      alt={`${title} — ${activeSlide.label}`}
+                      kind={product.category}
+                      toneIndex={activeSlide.toneIndex}
+                      caption={`${selectedImage + 1} / ${gallerySlides.length} · ${activeSlide.label}`}
+                      className="size-full"
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </ViewTransition>
 
               <div className="absolute inset-x-3 top-1/2 flex -translate-y-1/2 items-center justify-between">
@@ -240,7 +251,7 @@ export function ProductDetailClient({
                       setSelectedImage(idx)
                     }}
                     className={cn(
-                      "relative aspect-square w-full overflow-hidden border transition-all",
+                      "relative aspect-square w-full overflow-hidden border transition-[opacity,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97]",
                       isSelected
                         ? "border-foreground ring-1 ring-foreground"
                         : "border-border opacity-75 hover:opacity-100"
@@ -355,7 +366,7 @@ export function ProductDetailClient({
 
               <div className="flex flex-col gap-2.5">
                 <Button
-                  size="lg"
+                  size="xl"
                   onClick={handleAddToCart}
                   className="w-full"
                 >
@@ -407,8 +418,8 @@ export function ProductDetailClient({
               </div>
             </div>
 
-            <div className="divide-y divide-border border-y border-border">
-              <div className="flex items-start gap-3 py-4">
+            <div className="flex flex-col gap-4 pt-2">
+              <div className="flex items-start gap-3">
                 <ShieldCheckIcon
                   className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                   aria-hidden="true"
@@ -422,7 +433,7 @@ export function ProductDetailClient({
                   </span>
                 </div>
               </div>
-              <div className="flex items-start gap-3 py-4">
+              <div className="flex items-start gap-3">
                 <TruckIcon
                   className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                   aria-hidden="true"
@@ -440,8 +451,6 @@ export function ProductDetailClient({
           </div>
         </div>
       </div>
-
-      <Separator />
 
       <Tabs defaultValue="specs" className="w-full">
         <TabsList variant="line">
@@ -497,7 +506,7 @@ export function ProductDetailClient({
       </Tabs>
 
       {related.length > 0 && (
-        <section className="flex flex-col gap-6 border-t border-border pt-10">
+        <section className="flex flex-col gap-6 pt-4">
           <h2 className="text-lg font-semibold tracking-tight text-foreground">
             {t("relatedTitle")}
           </h2>

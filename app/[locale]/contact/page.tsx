@@ -11,7 +11,6 @@ import { WhatsAppIcon } from "@/components/brand-icons"
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ContactForm } from "@/components/contact-form"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata } from "@/lib/seo"
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config"
@@ -56,15 +55,10 @@ export default async function ContactPage({
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-      <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            {t("title")}
-          </h1>
-          <p className="max-w-xl text-sm text-muted-foreground">
-            {t("subtitle")}
-          </p>
-        </div>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          {t("title")}
+        </h1>
         <div className="flex flex-wrap items-center gap-2.5">
           <Button
             render={
@@ -90,15 +84,15 @@ export default async function ContactPage({
           <ContactForm />
         </div>
 
-        <div className="flex flex-col gap-8 border-t border-border pt-8 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-10 lg:pt-0">
+        <div className="flex flex-col gap-8 lg:col-span-5 lg:border-s lg:border-border lg:ps-10">
           <section className="flex flex-col gap-3">
             <h2 className="text-base font-semibold tracking-tight">
               {typedLocale === "ur" ? "براہِ راست رابطہ" : "Direct Channels"}
             </h2>
-            <div className="divide-y divide-border border-y border-border text-sm">
+            <div className="flex flex-col gap-3 text-sm">
               <a
                 href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`}
-                className="flex items-center justify-between gap-2 py-3 transition-colors hover:text-foreground"
+                className="flex items-center justify-between gap-2 py-1 transition-colors hover:text-foreground"
               >
                 <span className="flex items-center gap-2 text-muted-foreground">
                   <PhoneIcon className="size-4" aria-hidden="true" />
@@ -111,7 +105,7 @@ export default async function ContactPage({
 
               <a
                 href={`tel:${SITE_CONFIG.phoneKarachi.replace(/\s+/g, "")}`}
-                className="flex items-center justify-between gap-2 py-3 transition-colors hover:text-foreground"
+                className="flex items-center justify-between gap-2 py-1 transition-colors hover:text-foreground"
               >
                 <span className="flex items-center gap-2 text-muted-foreground">
                   <PhoneIcon className="size-4" aria-hidden="true" />
@@ -124,7 +118,7 @@ export default async function ContactPage({
 
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="flex items-center justify-between gap-2 py-3 transition-colors hover:text-foreground"
+                className="flex items-center justify-between gap-2 py-1 transition-colors hover:text-foreground"
               >
                 <span className="flex items-center gap-2 text-muted-foreground">
                   <MailIcon className="size-4" aria-hidden="true" />
@@ -135,66 +129,66 @@ export default async function ContactPage({
             </div>
           </section>
 
-          <section className="flex flex-col gap-3">
+          <section className="flex flex-col gap-4">
             <h2 className="text-base font-semibold tracking-tight">
               {t("officesTitle")}
             </h2>
-            <div className="flex flex-col">
-              {SITE_CONFIG.offices.map((office, index) => (
-                <div key={office.id}>
-                  {index > 0 && <Separator className="my-4" />}
-                  <div className="flex flex-col gap-1.5">
-                    <h3 className="text-sm font-medium text-foreground">
-                      {typedLocale === "ur" ? office.cityUr : office.cityEn}
-                    </h3>
-                    <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-                      <MapPinIcon
-                        className="mt-0.5 size-3.5 shrink-0"
+            <div className="flex flex-col gap-7">
+              {SITE_CONFIG.offices.map((office) => (
+                <div key={office.id} className="flex flex-col gap-2">
+                  <h3 className="text-sm font-medium text-foreground">
+                    {typedLocale === "ur" ? office.cityUr : office.cityEn}
+                  </h3>
+                  <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                    <MapPinIcon
+                      className="mt-0.5 size-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {typedLocale === "ur"
+                        ? office.addressUr
+                        : office.addressEn}
+                    </span>
+                  </p>
+                  <p className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <ClockIcon
+                      className="size-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {typedLocale === "ur" ? office.hoursUr : office.hoursEn}
+                    </span>
+                  </p>
+                  <div className="flex items-center justify-between gap-3 pt-0.5">
+                    <a
+                      href={`tel:${office.phone.replace(/\s+/g, "")}`}
+                      className="inline-flex items-center gap-2 text-xs font-medium text-foreground hover:underline"
+                    >
+                      <PhoneIcon
+                        className="size-3.5 shrink-0 text-muted-foreground"
                         aria-hidden="true"
                       />
-                      <span>
-                        {typedLocale === "ur"
-                          ? office.addressUr
-                          : office.addressEn}
-                      </span>
-                    </p>
-                    <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <ClockIcon
-                        className="size-3.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        {typedLocale === "ur"
-                          ? office.hoursUr
-                          : office.hoursEn}
-                      </span>
-                    </p>
-                    <div className="flex items-center justify-between pt-1.5">
-                      <a
-                        href={`tel:${office.phone.replace(/\s+/g, "")}`}
-                        dir="ltr"
-                        className="text-xs font-medium tabular-nums text-foreground hover:underline"
-                      >
+                      <span dir="ltr" className="tabular-nums">
                         {office.phone}
-                      </a>
-                      <Button
-                        size="xs"
-                        variant="outline"
-                        render={
-                          <a
-                            href={office.mapUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          />
-                        }
-                      >
-                        {t("openMap")}
-                        <ExternalLinkIcon
-                          data-icon="inline-end"
-                          aria-hidden="true"
+                      </span>
+                    </a>
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      render={
+                        <a
+                          href={office.mapUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
                         />
-                      </Button>
-                    </div>
+                      }
+                    >
+                      {t("openMap")}
+                      <ExternalLinkIcon
+                        data-icon="inline-end"
+                        aria-hidden="true"
+                      />
+                    </Button>
                   </div>
                 </div>
               ))}

@@ -9,6 +9,7 @@ import {
   XTwitterIcon,
   YouTubeIcon,
 } from "@/components/brand-icons"
+import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { CATEGORIES, getLocalized } from "@/data/catalog"
 import { SERVICES } from "@/data/services"
@@ -36,8 +37,8 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="border-t bg-background pb-20 md:pb-12">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <footer className="border-t bg-background pb-16 md:pb-0">
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8 lg:pt-14 lg:pb-10">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="flex flex-col gap-5 md:col-span-4">
             <div className="flex flex-col gap-1.5">
@@ -56,18 +57,23 @@ export function SiteFooter() {
                 {SITE_CONFIG.email}
               </a>
             </div>
-            <div className="flex items-center gap-3.5">
+            <div className="flex flex-wrap items-center gap-2">
               {socials.map(({ href, label, Icon }) => (
-                <a
+                <Button
                   key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  variant="outline"
+                  size="icon-sm"
                   aria-label={label}
-                  className="text-muted-foreground transition-colors hover:text-foreground"
+                  render={
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
                 >
-                  <Icon className="size-4" />
-                </a>
+                  <Icon />
+                </Button>
               ))}
             </div>
           </div>

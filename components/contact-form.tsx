@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { SendIcon } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
@@ -27,6 +27,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { toast } from "@/components/ui/toast"
 import { useFeedback } from "@/hooks/use-feedback"
+import type { AppLocale } from "@/i18n/routing"
 
 const TOPICS = [
   { value: "installation", label: "New Solar Installation / Net Metering" },
@@ -36,27 +37,61 @@ const TOPICS = [
   { value: "dismantling", label: "Dismantling / Relocation" },
 ]
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Enter your name"),
-  phone: z.string().min(10, "Enter a valid phone or WhatsApp number"),
-  city: z.string().min(2, "Enter your city"),
-  topic: z.string().min(2, "Select a topic"),
-  message: z.string().min(10, "Please add a few details"),
-})
+function createContactSchema(locale: AppLocale) {
+  return z.object({
+    name: z
+      .string()
+      .trim()
+      .min(2, locale === "ur" ? "اپنا پورا نام درج کریں" : "Enter your name"),
+    phone: z
+      .string()
+      .trim()
+      .min(
+        10,
+        locale === "ur"
+          ? "درست موبائل یا واٹس ایپ نمبر درج کریں"
+          : "Enter a valid phone or WhatsApp number"
+      ),
+    city: z
+      .string()
+      .trim()
+      .min(2, locale === "ur" ? "اپنا شہر درج کریں" : "Enter your city"),
+    topic: z
+      .string()
+      .trim()
+      .min(2, locale === "ur" ? "موضوع منتخب کریں" : "Select a topic"),
+    message: z
+      .string()
+      .trim()
+      .min(
+        10,
+        locale === "ur"
+          ? "براہِ کرم مزید تفصیل درج کریں"
+          : "Please add a few details"
+      ),
+  })
+}
 
-type ContactValues = z.infer<typeof contactSchema>
+type ContactValues = z.infer<ReturnType<typeof createContactSchema>>
 
 export function ContactForm() {
   const t = useTranslations("contact")
+  const locale = useLocale() as AppLocale
   const feedback = useFeedback("pop")
   const [sending, setSending] = React.useState(false)
 
+  const contactSchema = React.useMemo(
+    () => createContactSchema(locale),
+    [locale]
+  )
+
   const form = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
+    mode: "all",
     defaultValues: {
       name: "",
-      phone: "+92 3",
-      city: "Islamabad",
+      phone: "",
+      city: "",
       topic: "installation",
       message: "",
     },
@@ -71,47 +106,52 @@ export function ContactForm() {
     toast.success(t("sentSuccess"))
   }
 
+  const { errors, isValid } = form.formState
+
   return (
     <section className="flex flex-col gap-5">
       <h2 className="text-lg font-semibold tracking-tight">{t("formTitle")}</h2>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <FieldGroup>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field data-invalid={!!form.formState.errors.name}>
+            <Field data-invalid={!!errors.name}>
               <FieldLabel htmlFor="contact-name">{t("name")}</FieldLabel>
               <Input
                 id="contact-name"
-                aria-invalid={!!form.formState.errors.name}
-                placeholder="Ahmed Siddiqui"
+                autoComplete="name"
+                aria-invalid={!!errors.name}
+                placeholder="Ahmed Siddiqui…"
                 {...form.register("name")}
               />
-              <FieldError errors={[form.formState.errors.name]} />
+              <FieldError errors={[errors.name]} />
             </Field>
-            <Field data-invalid={!!form.formState.errors.phone}>
+            <Field data-invalid={!!errors.phone}>
               <FieldLabel htmlFor="contact-phone">{t("phone")}</FieldLabel>
               <Input
                 id="contact-phone"
                 type="tel"
                 autoComplete="tel"
+                inputMode="tel"
                 dir="ltr"
-                aria-invalid={!!form.formState.errors.phone}
-                placeholder="+92 331 1118325"
+                aria-invalid={!!errors.phone}
+                placeholder="+92 331 1118325…"
                 {...form.register("phone")}
               />
-              <FieldError errors={[form.formState.errors.phone]} />
+              <FieldError errors={[errors.phone]} />
             </Field>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field data-invalid={!!form.formState.errors.city}>
+            <Field data-invalid={!!errors.city}>
               <FieldLabel htmlFor="contact-city">{t("city")}</FieldLabel>
               <Input
                 id="contact-city"
-                aria-invalid={!!form.formState.errors.city}
-                placeholder="Islamabad / Karachi / Lahore"
+                autoComplete="address-level2"
+                aria-invalid={!!errors.city}
+                placeholder="Islamabad / Karachi / Lahore…"
                 {...form.register("city")}
               />
-              <FieldError errors={[form.formState.errors.city]} />
+              <FieldError errors={[errors.city]} />
             </Field>
 
             <Controller
@@ -147,19 +187,24 @@ export function ContactForm() {
             />
           </div>
 
-          <Field data-invalid={!!form.formState.errors.message}>
+          <Field data-invalid={!!errors.message}>
             <FieldLabel htmlFor="contact-message">{t("message")}</FieldLabel>
             <Textarea
               id="contact-message"
               rows={4}
-              aria-invalid={!!form.formState.errors.message}
+              aria-invalid={!!errors.message}
               placeholder="Monthly bill around PKR 60,000, 10 Marla house in Bahria Town…"
               {...form.register("message")}
             />
-            <FieldError errors={[form.formState.errors.message]} />
+            <FieldError errors={[errors.message]} />
           </Field>
 
-          <Button type="submit" size="lg" disabled={sending} className="w-fit">
+          <Button
+            type="submit"
+            size="lg"
+            disabled={!isValid || sending}
+            className="w-fit"
+          >
             {sending ? (
               <Spinner data-icon="inline-start" />
             ) : (

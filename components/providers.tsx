@@ -1,5 +1,6 @@
 "use client"
 
+import { MotionConfig } from "motion/react"
 import * as React from "react"
 import { SkulletProvider } from "skullet/react"
 
@@ -13,17 +14,19 @@ import { Toaster } from "@/components/ui/toast"
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider>
-      <SkulletProvider>
-        <SoundProvider>
-          <CartProvider>
-            <Toaster>
-              <PredictivePrefetch />
-              <AgentBridge />
-              {children}
-            </Toaster>
-          </CartProvider>
-        </SoundProvider>
-      </SkulletProvider>
+      <MotionConfig reducedMotion="user">
+        <SkulletProvider>
+          <SoundProvider>
+            <CartProvider>
+              <Toaster>
+                <PredictivePrefetch />
+                <AgentBridge />
+                {children}
+              </Toaster>
+            </CartProvider>
+          </SoundProvider>
+        </SkulletProvider>
+      </MotionConfig>
     </ThemeProvider>
   )
 }

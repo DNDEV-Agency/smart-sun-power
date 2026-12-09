@@ -1,11 +1,12 @@
 "use client"
 
 import { SearchIcon, SlidersHorizontalIcon, XIcon } from "lucide-react"
+import { motion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
 import { ProductCard } from "@/components/product-card"
-import { SimplePagination } from "@/components/simple-pagination"
+import { ShowMore } from "@/components/show-more"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -69,7 +70,8 @@ export function ShopCatalog({
   const [sort, setSort] = React.useState("featured")
   const [maxPrice, setMaxPrice] = React.useState<number[]>([MAX_CATALOG_PRICE])
   const [filtersOpen, setFiltersOpen] = React.useState(false)
-  const [page, setPage] = React.useState(1)
+  const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE)
+  const [batchStart, setBatchStart] = React.useState(0)
 
   const categoryItems = React.useMemo(
     () => [
@@ -138,17 +140,20 @@ export function ShopCatalog({
     )
   }, [initialCategory, brand, query, maxPrice, sort])
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
-  const safePage = Math.min(page, totalPages)
-  const startIdx = (safePage - 1) * PAGE_SIZE
-  const paginated = React.useMemo(
-    () => filtered.slice(startIdx, startIdx + PAGE_SIZE),
-    [filtered, startIdx]
+  const shownCount = Math.min(visibleCount, filtered.length)
+  const visibleProducts = React.useMemo(
+    () => filtered.slice(0, shownCount),
+    [filtered, shownCount]
   )
 
-  const handlePageChange = (next: number) => {
-    setPage(next)
-    window.scrollTo({ top: 0, behavior: "smooth" })
+  const handleShowMore = () => {
+    setBatchStart(shownCount)
+    setVisibleCount((prev) => Math.min(filtered.length, prev + PAGE_SIZE))
+  }
+
+  const resetPagination = () => {
+    setBatchStart(0)
+    setVisibleCount(PAGE_SIZE)
   }
 
   const resetFilters = () => {
@@ -157,7 +162,7 @@ export function ShopCatalog({
     setBrand("all")
     setSort("featured")
     setMaxPrice([MAX_CATALOG_PRICE])
-    setPage(1)
+    resetPagination()
     if (initialCategory) {
       router.push("/shop")
     }
@@ -170,8 +175,8 @@ export function ShopCatalog({
     Boolean(query) || activeFilterCount > 0 || Boolean(initialCategory)
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 border-b border-border py-4 lg:flex-row lg:items-center">
+    <div className="flex flex-col gap-6 pt-4">
+      <div className="flex flex-col gap-3 py-2 lg:flex-row lg:items-center">
         <div className="w-full lg:max-w-xs">
           <InputGroup>
             <InputGroupInput
@@ -179,7 +184,7 @@ export function ShopCatalog({
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value)
-                setPage(1)
+                resetPagination()
               }}
               placeholder={
                 locale === "ur"
@@ -199,7 +204,7 @@ export function ShopCatalog({
             value={initialCategory ?? "all"}
             onValueChange={(val) => {
               feedback("tick")
-              setPage(1)
+              resetPagination()
               if (!val || val === "all") {
                 router.push("/shop")
               } else {
@@ -231,7 +236,7 @@ export function ShopCatalog({
             onValueChange={(val) => {
               feedback("tick")
               setSort(val ?? "featured")
-              setPage(1)
+              resetPagination()
             }}
             placeholder={t("sortFeatured")}
           >
@@ -285,7 +290,7 @@ export function ShopCatalog({
                     onValueChange={(val) => {
                       feedback("tick")
                       setBrand(val ?? "all")
-                      setPage(1)
+                      resetPagination()
                     }}
                     placeholder={t("allBrands")}
                   >
@@ -322,7 +327,7 @@ export function ShopCatalog({
                     value={maxPrice}
                     onValueChange={(val) => {
                       setMaxPrice(Array.isArray(val) ? val : [val])
-                      setPage(1)
+                      resetPagination()
                     }}
                     className="py-2"
                   />
@@ -369,7 +374,7 @@ export function ShopCatalog({
         </div>
       </div>
 
-      {paginated.length === 0 ? (
+      {visibleProducts.length === 0 ? (
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon">
@@ -387,23 +392,34 @@ export function ShopCatalog({
       ) : (
         <div className="flex flex-col gap-10">
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
-            {paginated.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+            {visibleProducts.map((product, idx) => {
+              const isNewBatch = batchStart > 0 && idx >= batchStart
+              return (
+                <motion.div
+                  key={product.id}
+                  initial={isNewBatch ? { opacity: 0, y: 12 } : false}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.22,
+                    ease: [0.23, 1, 0.32, 1],
+                    delay: isNewBatch
+                      ? Math.min(idx - batchStart, 7) * 0.035
+                      : 0,
+                  }}
+                >
+                  <ProductCard product={product} />
+                </motion.div>
+              )
+            })}
           </div>
 
-          <div className="flex flex-col items-center gap-3 border-t border-border pt-6">
-            <SimplePagination
-              page={safePage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-            />
-            <p className="text-xs tabular-nums text-muted-foreground">
-              {locale === "ur"
-                ? `${filtered.length} میں سے ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} پروڈکٹس`
-                : `Showing ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, filtered.length)} of ${filtered.length} products`}
-            </p>
-          </div>
+          <ShowMore
+            shown={shownCount}
+            total={filtered.length}
+            unitEn="products"
+            unitUr="پروڈکٹس"
+            onShowMore={handleShowMore}
+          />
         </div>
       )}
     </div>

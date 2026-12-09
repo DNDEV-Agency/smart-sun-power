@@ -1,10 +1,14 @@
-import { BadgeCheckIcon, StarIcon } from "lucide-react"
+import { CheckIcon, StarIcon } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarImage,
+} from "@/components/ui/avatar"
 import { getLocalized } from "@/data/catalog"
 import type { CustomerReview } from "@/data/content"
 import type { AppLocale } from "@/i18n/routing"
-import { formatPkr } from "@/lib/site-config"
 
 function getInitials(name: string) {
   return name
@@ -18,15 +22,9 @@ function getInitials(name: string) {
 export function ReviewCard({
   review,
   locale,
-  beforeLabel,
-  afterLabel,
-  creditLabel,
 }: {
   review: CustomerReview
   locale: AppLocale
-  beforeLabel: string
-  afterLabel: string
-  creditLabel: string
 }) {
   const starCount = Math.round(review.rating)
 
@@ -50,17 +48,12 @@ export function ReviewCard({
               />
             ))}
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            {review.verified && (
-              <BadgeCheckIcon
-                className="size-3.5 text-foreground"
-                aria-label="Verified customer"
-              />
-            )}
-            <time dateTime={review.date} className="tabular-nums">
-              {review.date}
-            </time>
-          </div>
+          <time
+            dateTime={review.date}
+            className="text-xs tabular-nums text-muted-foreground"
+          >
+            {review.date}
+          </time>
         </div>
 
         <p className="text-sm leading-relaxed text-foreground">
@@ -68,36 +61,30 @@ export function ReviewCard({
         </p>
       </div>
 
-      <div className="flex flex-col gap-3.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-y border-border py-2.5 text-xs tabular-nums">
-          <span className="text-muted-foreground">
-            {beforeLabel}:{" "}
-            <span className="line-through">
-              {formatPkr(review.beforeBillPkr, locale)}
-            </span>
-          </span>
-          <span className="font-semibold text-foreground">
-            {afterLabel}:{" "}
-            {review.afterBillPkr < 0
-              ? `${formatPkr(Math.abs(review.afterBillPkr), locale)} ${creditLabel}`
-              : formatPkr(review.afterBillPkr, locale)}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Avatar className="size-9">
-            <AvatarImage src={review.avatar} alt={review.customerName} />
-            <AvatarFallback>{getInitials(review.customerName)}</AvatarFallback>
-          </Avatar>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-foreground">
-              {review.customerName}
-            </p>
-            <p className="truncate text-xs text-muted-foreground">
-              {getLocalized(review.city, locale)} ·{" "}
-              {getLocalized(review.systemInstalled, locale)}
-            </p>
-          </div>
+      <div className="flex items-center gap-3">
+        <Avatar size="lg">
+          <AvatarImage src={review.avatar} alt={review.customerName} />
+          <AvatarFallback>{getInitials(review.customerName)}</AvatarFallback>
+          {review.verified && (
+            <AvatarBadge
+              variant="verified"
+              title={locale === "ur" ? "تصدیق شدہ صارف" : "Verified customer"}
+              aria-label={
+                locale === "ur" ? "تصدیق شدہ صارف" : "Verified customer"
+              }
+            >
+              <CheckIcon strokeWidth={3} aria-hidden="true" />
+            </AvatarBadge>
+          )}
+        </Avatar>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-medium text-foreground">
+            {review.customerName}
+          </p>
+          <p className="truncate text-xs text-muted-foreground">
+            {getLocalized(review.city, locale)} ·{" "}
+            {getLocalized(review.systemInstalled, locale)}
+          </p>
         </div>
       </div>
     </article>

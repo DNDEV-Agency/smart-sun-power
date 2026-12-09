@@ -58,18 +58,58 @@ const PROVINCES = [
 
 const PKR_FORMAT: Intl.NumberFormatOptions = { maximumFractionDigits: 0 }
 
-const checkoutSchema = z.object({
-  fullName: z.string().min(2, "Please enter your full name"),
-  phone: z.string().min(10, "Enter a valid Pakistani phone or WhatsApp number"),
-  email: z.string().email("Enter a valid email address"),
-  province: z.string().min(2, "Select a province"),
-  city: z.string().min(2, "Enter your city"),
-  address: z.string().min(8, "Enter complete house, street, and society"),
-  notes: z.string().optional(),
-  paymentMethod: z.enum(["cod", "bank", "jazzcash", "easypaisa", "whatsapp"]),
-})
+function createCheckoutSchema(locale: AppLocale) {
+  return z.object({
+    fullName: z
+      .string()
+      .trim()
+      .min(
+        2,
+        locale === "ur" ? "اپنا پورا نام درج کریں" : "Please enter your full name"
+      ),
+    phone: z
+      .string()
+      .trim()
+      .min(
+        10,
+        locale === "ur"
+          ? "درست پاکستانی فون یا واٹس ایپ نمبر درج کریں"
+          : "Enter a valid Pakistani phone or WhatsApp number"
+      ),
+    email: z
+      .string()
+      .trim()
+      .email(
+        locale === "ur"
+          ? "درست ای میل ایڈریس درج کریں"
+          : "Enter a valid email address"
+      ),
+    province: z
+      .string()
+      .trim()
+      .min(
+        2,
+        locale === "ur" ? "صوبہ منتخب کریں" : "Select a province"
+      ),
+    city: z
+      .string()
+      .trim()
+      .min(2, locale === "ur" ? "اپنا شہر درج کریں" : "Enter your city"),
+    address: z
+      .string()
+      .trim()
+      .min(
+        8,
+        locale === "ur"
+          ? "مکان، گلی اور سوسائٹی کا مکمل پتہ درج کریں"
+          : "Enter complete house, street, and society"
+      ),
+    notes: z.string().optional(),
+    paymentMethod: z.enum(["cod", "bank", "jazzcash", "easypaisa", "whatsapp"]),
+  })
+}
 
-type CheckoutValues = z.infer<typeof checkoutSchema>
+type CheckoutValues = z.infer<ReturnType<typeof createCheckoutSchema>>
 
 function generateOrderMeta() {
   const rand = Math.floor(1000 + Math.random() * 9000)
@@ -91,14 +131,20 @@ export function CheckoutClient() {
   const [appliedPromo, setAppliedPromo] = React.useState<string | null>(null)
   const [submitting, setSubmitting] = React.useState(false)
 
+  const checkoutSchema = React.useMemo(
+    () => createCheckoutSchema(locale),
+    [locale]
+  )
+
   const form = useForm<CheckoutValues>({
     resolver: zodResolver(checkoutSchema),
+    mode: "all",
     defaultValues: {
       fullName: "",
-      phone: "+92 3",
+      phone: "",
       email: "",
       province: "Islamabad Capital Territory",
-      city: "Islamabad",
+      city: "",
       address: "",
       notes: "",
       paymentMethod: "cod",
@@ -189,17 +235,13 @@ export function CheckoutClient() {
   ] as const
 
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0)
+  const { errors, isValid } = form.formState
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-      <div className="flex flex-col gap-1.5 border-b border-border pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          {t("title")}
-        </h1>
-        <p className="max-w-2xl text-sm text-muted-foreground">
-          {t("subtitle")}
-        </p>
-      </div>
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        {t("title")}
+      </h1>
 
       <Alert>
         <InfoIcon />
@@ -209,53 +251,60 @@ export function CheckoutClient() {
 
       <form
         onSubmit={form.handleSubmit(onSubmit)}
+        noValidate
         className="grid gap-12 lg:grid-cols-12 lg:items-start"
       >
         {/* Left: delivery + payment */}
-        <div className="flex flex-col gap-8 lg:col-span-7">
+        <div className="flex flex-col gap-10 lg:col-span-7">
           <section className="flex flex-col gap-4">
             <h2 className="text-base font-semibold tracking-tight">
               {t("contactHeading")}
             </h2>
             <FieldGroup>
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field data-invalid={!!form.formState.errors.fullName}>
+                <Field data-invalid={!!errors.fullName}>
                   <FieldLabel htmlFor="checkout-name">
                     {t("fullName")}
                   </FieldLabel>
                   <Input
                     id="checkout-name"
-                    aria-invalid={!!form.formState.errors.fullName}
-                    placeholder="Ali Raza"
+                    autoComplete="name"
+                    aria-invalid={!!errors.fullName}
+                    placeholder="Ali Raza…"
                     {...form.register("fullName")}
                   />
-                  <FieldError errors={[form.formState.errors.fullName]} />
+                  <FieldError errors={[errors.fullName]} />
                 </Field>
 
-                <Field data-invalid={!!form.formState.errors.phone}>
+                <Field data-invalid={!!errors.phone}>
                   <FieldLabel htmlFor="checkout-phone">{t("phone")}</FieldLabel>
                   <Input
                     id="checkout-phone"
+                    type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
                     dir="ltr"
-                    aria-invalid={!!form.formState.errors.phone}
-                    placeholder="+92 300 0300636"
+                    aria-invalid={!!errors.phone}
+                    placeholder="+92 300 0300636…"
                     {...form.register("phone")}
                   />
-                  <FieldError errors={[form.formState.errors.phone]} />
+                  <FieldError errors={[errors.phone]} />
                 </Field>
               </div>
 
-              <Field data-invalid={!!form.formState.errors.email}>
+              <Field data-invalid={!!errors.email}>
                 <FieldLabel htmlFor="checkout-email">{t("email")}</FieldLabel>
                 <Input
                   id="checkout-email"
                   type="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   dir="ltr"
-                  aria-invalid={!!form.formState.errors.email}
-                  placeholder="ali@example.pk"
+                  aria-invalid={!!errors.email}
+                  placeholder="ali@example.pk…"
                   {...form.register("email")}
                 />
-                <FieldError errors={[form.formState.errors.email]} />
+                <FieldError errors={[errors.email]} />
               </Field>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -293,29 +342,31 @@ export function CheckoutClient() {
                   )}
                 />
 
-                <Field data-invalid={!!form.formState.errors.city}>
+                <Field data-invalid={!!errors.city}>
                   <FieldLabel htmlFor="checkout-city">{t("city")}</FieldLabel>
                   <Input
                     id="checkout-city"
-                    aria-invalid={!!form.formState.errors.city}
-                    placeholder="Islamabad / Karachi / Lahore"
+                    autoComplete="address-level2"
+                    aria-invalid={!!errors.city}
+                    placeholder="Islamabad / Karachi / Lahore…"
                     {...form.register("city")}
                   />
-                  <FieldError errors={[form.formState.errors.city]} />
+                  <FieldError errors={[errors.city]} />
                 </Field>
               </div>
 
-              <Field data-invalid={!!form.formState.errors.address}>
+              <Field data-invalid={!!errors.address}>
                 <FieldLabel htmlFor="checkout-address">
                   {t("address")}
                 </FieldLabel>
                 <Input
                   id="checkout-address"
-                  aria-invalid={!!form.formState.errors.address}
-                  placeholder="House 14, Street 6, Precinct 4 / PWD / DHA"
+                  autoComplete="street-address"
+                  aria-invalid={!!errors.address}
+                  placeholder="House 14, Street 6, Precinct 4 / PWD / DHA…"
                   {...form.register("address")}
                 />
-                <FieldError errors={[form.formState.errors.address]} />
+                <FieldError errors={[errors.address]} />
               </Field>
 
               <Field>
@@ -323,14 +374,12 @@ export function CheckoutClient() {
                 <Textarea
                   id="checkout-notes"
                   rows={2}
-                  placeholder="e.g. Need installation + net metering"
+                  placeholder="Need installation + net metering…"
                   {...form.register("notes")}
                 />
               </Field>
             </FieldGroup>
           </section>
-
-          <Separator />
 
           <section className="flex flex-col gap-4">
             <h2 className="text-base font-semibold tracking-tight">
@@ -350,13 +399,13 @@ export function CheckoutClient() {
                       feedback("tick")
                       field.onChange(val)
                     }}
-                    className="flex flex-col divide-y divide-border border-y border-border"
+                    className="flex flex-col gap-2"
                   >
                     {paymentOptions.map((opt) => (
                       <label
                         key={opt.value}
                         htmlFor={`pay-${opt.value}`}
-                        className="flex cursor-pointer items-start gap-3 py-3.5 transition-colors hover:bg-muted/40"
+                        className="flex cursor-pointer items-start gap-3 px-2 py-2.5 transition-colors hover:bg-muted/40"
                       >
                         <RadioGroupItem
                           id={`pay-${opt.value}`}
@@ -391,13 +440,13 @@ export function CheckoutClient() {
             </span>
           </div>
 
-          <div className="flex flex-col divide-y divide-border border-y border-border">
+          <div className="flex flex-col gap-3">
             {items.map((item) => {
               const title = locale === "ur" ? item.nameUr : item.nameEn
               return (
                 <div
                   key={item.productId}
-                  className="flex items-center gap-3 py-3"
+                  className="flex items-center gap-3 py-1"
                 >
                   <div className="size-12 shrink-0 overflow-hidden bg-muted">
                     <ProductImage
@@ -500,8 +549,8 @@ export function CheckoutClient() {
 
           <Button
             type="submit"
-            size="lg"
-            disabled={submitting}
+            size="xl"
+            disabled={!isValid || submitting}
             data-agent-confirm="Submit this SmartSunPower checkout order"
             className="w-full"
           >
@@ -513,7 +562,18 @@ export function CheckoutClient() {
             ) : (
               <>
                 <LockIcon data-icon="inline-start" />
-                {t("placeOrder")} · {formatPkr(totalPkr, locale)}
+                <span className="inline-flex items-baseline gap-1.5 tabular-nums">
+                  <span>{t("placeOrder")} ·</span>
+                  <span dir="ltr" className="inline-flex items-baseline gap-1">
+                    <span>{currencyPrefix}</span>
+                    <RollingNumber
+                      value={totalPkr}
+                      locales="en-PK"
+                      format={PKR_FORMAT}
+                      duration={280}
+                    />
+                  </span>
+                </span>
               </>
             )}
           </Button>

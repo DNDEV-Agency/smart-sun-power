@@ -1,12 +1,12 @@
 "use client"
 
 import { ArrowRightIcon } from "lucide-react"
+import { motion } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
 import { ProductImage } from "@/components/product-image"
-import { SimplePagination } from "@/components/simple-pagination"
-import { Badge } from "@/components/ui/badge"
+import { ShowMore } from "@/components/show-more"
 import { Button } from "@/components/ui/button"
 import { getLocalized } from "@/data/catalog"
 import { BLOG_POSTS } from "@/data/content"
@@ -18,90 +18,101 @@ const PAGE_SIZE = 4
 export function BlogListClient() {
   const tCommon = useTranslations("common")
   const locale = useLocale() as AppLocale
-  const [page, setPage] = React.useState(1)
+  const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE)
+  const [batchStart, setBatchStart] = React.useState(0)
 
-  const totalPages = Math.max(1, Math.ceil(BLOG_POSTS.length / PAGE_SIZE))
-  const safePage = Math.min(page, totalPages)
-  const startIdx = (safePage - 1) * PAGE_SIZE
+  const shownCount = Math.min(visibleCount, BLOG_POSTS.length)
   const visiblePosts = React.useMemo(
-    () => BLOG_POSTS.slice(startIdx, startIdx + PAGE_SIZE),
-    [startIdx]
+    () => BLOG_POSTS.slice(0, shownCount),
+    [shownCount]
   )
+
+  const handleShowMore = () => {
+    setBatchStart(shownCount)
+    setVisibleCount((prev) => Math.min(BLOG_POSTS.length, prev + PAGE_SIZE))
+  }
 
   return (
     <div className="flex flex-col gap-12">
       <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
-        {visiblePosts.map((post) => (
-          <article
-            key={post.slug}
-            className="group relative flex flex-col gap-4"
-          >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-              <ProductImage
-                alt={getLocalized(post.title, locale)}
-                kind="guide"
-                className="size-full group-hover:bg-accent"
-              />
-            </div>
-
-            <div className="flex flex-1 flex-col gap-2">
-              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                <Badge variant="secondary">
-                  {getLocalized(post.category, locale)}
-                </Badge>
-                <span className="tabular-nums">
-                  {post.publishedAt} · {post.readTimeMin} {tCommon("minRead")}
-                </span>
+        {visiblePosts.map((post, idx) => {
+          const isNewBatch = batchStart > 0 && idx >= batchStart
+          return (
+            <motion.article
+              key={post.slug}
+              initial={isNewBatch ? { opacity: 0, y: 12 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.22,
+                ease: [0.23, 1, 0.32, 1],
+                delay: isNewBatch ? Math.min(idx - batchStart, 4) * 0.04 : 0,
+              }}
+              className="group relative flex flex-col gap-4"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                <ProductImage
+                  alt={getLocalized(post.title, locale)}
+                  kind="guide"
+                  className="ssp-hover-scale size-full group-hover:bg-accent"
+                />
               </div>
 
-              <h2 className="text-lg font-semibold leading-snug tracking-tight text-foreground">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
-                >
-                  {getLocalized(post.title, locale)}
-                </Link>
-              </h2>
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                  <span className="font-medium text-foreground">
+                    {getLocalized(post.category, locale)}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={post.publishedAt} className="tabular-nums">
+                    {post.publishedAt}
+                  </time>
+                  <span aria-hidden="true">·</span>
+                  <span className="tabular-nums">
+                    {post.readTimeMin} {tCommon("minRead")}
+                  </span>
+                </div>
 
-              <p className="line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {getLocalized(post.excerpt, locale)}
-              </p>
+                <h2 className="text-lg font-semibold leading-snug tracking-tight text-foreground">
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
+                  >
+                    {getLocalized(post.title, locale)}
+                  </Link>
+                </h2>
 
-              <div className="pt-1">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  render={<Link href={`/blog/${post.slug}`} />}
-                  className="relative z-10"
-                >
-                  {tCommon("readMore")}
-                  <ArrowRightIcon
-                    data-icon="inline-end"
-                    className="rtl:rotate-180"
-                    aria-hidden="true"
-                  />
-                </Button>
+                <p className="line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {getLocalized(post.excerpt, locale)}
+                </p>
+
+                <div className="pt-1">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    render={<Link href={`/blog/${post.slug}`} />}
+                    className="relative z-10"
+                  >
+                    {tCommon("readMore")}
+                    <ArrowRightIcon
+                      data-icon="inline-end"
+                      className="rtl:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </Button>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </motion.article>
+          )
+        })}
       </div>
 
-      <div className="flex flex-col items-center gap-3">
-        <SimplePagination
-          page={safePage}
-          totalPages={totalPages}
-          onPageChange={(next) => {
-            setPage(next)
-            window.scrollTo({ top: 0, behavior: "smooth" })
-          }}
-        />
-        <p className="text-xs tabular-nums text-muted-foreground">
-          {locale === "ur"
-            ? `${BLOG_POSTS.length} میں سے ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, BLOG_POSTS.length)} گائیڈز`
-            : `Showing ${startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, BLOG_POSTS.length)} of ${BLOG_POSTS.length} guides`}
-        </p>
-      </div>
+      <ShowMore
+        shown={shownCount}
+        total={BLOG_POSTS.length}
+        unitEn="guides"
+        unitUr="گائیڈز"
+        onShowMore={handleShowMore}
+      />
     </div>
   )
 }

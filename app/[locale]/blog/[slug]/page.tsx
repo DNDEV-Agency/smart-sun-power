@@ -4,9 +4,7 @@ import { notFound } from "next/navigation"
 
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductImage } from "@/components/product-image"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import { getLocalized } from "@/data/catalog"
 import { BLOG_POSTS, getBlogBySlug } from "@/data/content"
 import { Link } from "@/i18n/navigation"
@@ -74,15 +72,18 @@ export default async function BlogDetailPage({
 
       <header className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <Badge variant="secondary">
+          <span className="font-medium text-foreground">
             {getLocalized(post.category, typedLocale)}
-          </Badge>
-          <span>{post.publishedAt}</span>
-          <span>·</span>
-          <span>
+          </span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={post.publishedAt} className="tabular-nums">
+            {post.publishedAt}
+          </time>
+          <span aria-hidden="true">·</span>
+          <span className="tabular-nums">
             {post.readTimeMin} {tCommon("minRead")}
           </span>
-          <span>·</span>
+          <span aria-hidden="true">·</span>
           <span>{post.author}</span>
         </div>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -115,9 +116,7 @@ export default async function BlogDetailPage({
         ))}
       </div>
 
-      <Separator />
-
-      <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-6 pt-4 sm:flex-row sm:items-center">
         <div className="flex flex-col gap-1">
           <h3 className="text-base font-semibold">
             {typedLocale === "ur"

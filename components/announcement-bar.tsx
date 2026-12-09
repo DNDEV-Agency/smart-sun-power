@@ -52,38 +52,75 @@ export function AnnouncementBar() {
     }
   }
 
+  const offerText =
+    locale === "ur"
+      ? "کوڈ SOLAR5 سے مکمل سولر پیکجز پر 5% رعایت · 2 لاکھ سے زائد پر مفت ڈیلیوری"
+      : "Use code SOLAR5 for 5% off solar packages · Free insured delivery over PKR 200,000"
+  const ctaText = locale === "ur" ? "پیکجز دیکھیں" : "Shop Packages"
+
+  const renderItem = (isDuplicate: boolean, key: string) => (
+    <div
+      key={key}
+      aria-hidden={isDuplicate || undefined}
+      className={
+        isDuplicate
+          ? "ssp-marquee-duplicate inline-flex shrink-0 items-center gap-2.5 pe-10 whitespace-nowrap"
+          : "inline-flex shrink-0 items-center gap-2.5 pe-10 whitespace-nowrap"
+      }
+    >
+      <span className="whitespace-nowrap font-normal">{offerText}</span>
+      <Link
+        href="/shop/packages"
+        tabIndex={isDuplicate ? -1 : undefined}
+        className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-medium underline underline-offset-4 transition-opacity hover:opacity-80"
+      >
+        <span>{ctaText}</span>
+        <ArrowRightIcon
+          className="size-3 rtl:rotate-180"
+          aria-hidden="true"
+        />
+      </Link>
+      <span
+        className="ssp-marquee-duplicate text-primary-foreground/45"
+        aria-hidden="true"
+      >
+        ·
+      </span>
+    </div>
+  )
+
   return (
     <div
       role="region"
       aria-label={locale === "ur" ? "خصوصی آفر" : "Current offer"}
-      className="w-full border-b bg-primary text-primary-foreground"
+      className="ssp-marquee relative w-full overflow-hidden border-b bg-primary text-primary-foreground"
     >
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2 text-xs leading-snug sm:px-6 lg:px-8">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center sm:justify-start sm:text-start">
-          <p className="text-pretty font-normal">
-            {locale === "ur"
-              ? "کوڈ SOLAR5 سے مکمل سولر پیکجز پر 5% رعایت · 2 لاکھ سے زائد پر مفت ڈیلیوری"
-              : "Use code SOLAR5 for 5% off solar packages · Free insured delivery over PKR 200,000"}
-          </p>
-          <Link
-            href="/shop/packages"
-            className="inline-flex shrink-0 items-center gap-1 font-medium underline underline-offset-4 transition-opacity hover:opacity-80"
-          >
-            <span>{locale === "ur" ? "پیکجز دیکھیں" : "Shop Packages"}</span>
-            <ArrowRightIcon
-              className="size-3 rtl:rotate-180"
+      <div className="mx-auto flex h-9 max-w-7xl items-center gap-2 px-3 text-xs leading-none sm:px-6 lg:px-8">
+        <div className="ssp-marquee-viewport min-w-0 flex-1 overflow-hidden">
+          <div className="ssp-marquee-track items-center">
+            <div className="flex shrink-0 items-center">
+              {renderItem(false, "a-0")}
+              {renderItem(true, "a-1")}
+              {renderItem(true, "a-2")}
+            </div>
+            <div
               aria-hidden="true"
-            />
-          </Link>
+              className="ssp-marquee-duplicate flex shrink-0 items-center"
+            >
+              {renderItem(true, "b-0")}
+              {renderItem(true, "b-1")}
+              {renderItem(true, "b-2")}
+            </div>
+          </div>
         </div>
 
         <Button
           type="button"
-          variant="ghost"
+          variant="ghost-inverse"
           size="icon-xs"
           aria-label={locale === "ur" ? "آفر بار بند کریں" : "Dismiss offer bar"}
           onClick={handleDismiss}
-          className="shrink-0 text-primary-foreground/80 hover:bg-primary-foreground/15 hover:text-primary-foreground"
+          className="shrink-0"
         >
           <XIcon aria-hidden="true" />
         </Button>

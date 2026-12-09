@@ -24,7 +24,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import {
   Table,
   TableBody,
@@ -206,17 +205,10 @@ export default async function ServiceDetailPage({
         </div>
       </div>
 
-      {service.slug === "consultation" && (
-        <>
-          <Separator />
-          <CalInlineEmbed />
-        </>
-      )}
-
-      <Separator />
+      {service.slug === "consultation" && <CalInlineEmbed />}
 
       {/* Line Tabs matching PDP */}
-      <Tabs defaultValue="scope" className="w-full">
+      <Tabs defaultValue="scope" className="w-full pt-2">
         <TabsList variant="line">
           <TabsTrigger value="scope">{t("deliverables")}</TabsTrigger>
           <TabsTrigger value="steps">{t("process")}</TabsTrigger>
@@ -226,31 +218,28 @@ export default async function ServiceDetailPage({
         </TabsList>
 
         <TabsContent value="scope" className="mt-6">
-          <div className="grid max-w-4xl gap-x-10 divide-y divide-border border-y border-border sm:grid-cols-2">
+          <ul className="grid max-w-4xl gap-x-10 gap-y-5 sm:grid-cols-2">
             {service.deliverables.map((item) => (
-              <div
+              <li
                 key={item.en}
-                className="flex items-start gap-3 py-4 text-sm"
+                className="flex items-start gap-3 text-sm sm:text-base"
               >
                 <CheckIcon
-                  className="mt-0.5 size-4 shrink-0 text-foreground"
+                  className="mt-1 size-4 shrink-0 text-foreground"
                   aria-hidden="true"
                 />
                 <span className="leading-relaxed text-foreground">
                   {getLocalized(item, typedLocale)}
                 </span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </TabsContent>
 
         <TabsContent value="steps" className="mt-6">
-          <div className="grid divide-y divide-border border-y border-border sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {service.steps.map((step, idx) => (
-              <div
-                key={step.title.en}
-                className="flex flex-col gap-2 py-5 lg:px-5 lg:first:ps-0 lg:last:pe-0"
-              >
+              <div key={step.title.en} className="flex flex-col gap-2">
                 <span className="text-xs font-medium tabular-nums text-muted-foreground">
                   {typedLocale === "ur" ? `مرحلہ ${idx + 1}` : `Step ${idx + 1}`}
                 </span>
@@ -286,7 +275,7 @@ export default async function ServiceDetailPage({
       </Tabs>
 
       {/* Other Services */}
-      <section className="flex flex-col gap-4 border-t border-border pt-8">
+      <section className="flex flex-col gap-4 pt-4">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-lg font-semibold tracking-tight">
             {typedLocale === "ur" ? "دیگر سروسز" : "Other Engineering Services"}

@@ -1,25 +1,14 @@
 "use client"
 
-import {
-  CheckCircle2Icon,
-  ShoppingBagIcon,
-} from "lucide-react"
+import { CheckCircle2Icon, ShoppingBagIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import { useSearchParams } from "next/navigation"
 
 import { WhatsAppIcon } from "@/components/brand-icons"
-
 import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { useCart } from "@/components/cart-provider"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import {
   Empty,
   EmptyContent,
@@ -70,10 +59,12 @@ export function OrderConfirmedClient() {
   )
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-12 sm:px-6 lg:py-16">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <CheckCircle2Icon className="size-10 text-foreground" />
-        <Badge variant="secondary">{t("status")}</Badge>
+    <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-12 sm:px-6 lg:py-16">
+      <div className="flex flex-col items-start gap-3">
+        <div className="flex items-center gap-2.5">
+          <CheckCircle2Icon className="size-6 text-foreground" />
+          <Badge variant="secondary">{t("status")}</Badge>
+        </div>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {t("title")}
         </h1>
@@ -82,101 +73,107 @@ export function OrderConfirmedClient() {
         </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex flex-col gap-0.5">
-              <CardDescription>{t("orderId")}</CardDescription>
-              <CardTitle className="font-mono text-lg">{order.id}</CardTitle>
-            </div>
-            <Badge variant="outline">{order.paymentMethod.toUpperCase()}</Badge>
-          </div>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-6">
-          <div className="grid gap-4 rounded-2xl bg-muted/50 p-4 text-sm sm:grid-cols-2">
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-medium text-muted-foreground">
-                {t("deliveryTo")}
-              </span>
-              <span className="font-medium text-foreground">
-                {order.customer.fullName}
-              </span>
-              <span className="text-muted-foreground">
-                {order.customer.address}, {order.customer.city},{" "}
-                {order.customer.province}
-              </span>
-              <span dir="ltr" className="w-fit text-sm tabular-nums text-muted-foreground">
-                {order.customer.phone}
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-medium text-muted-foreground">
-                {t("paymentVia")}
-              </span>
-              <span className="font-medium uppercase text-foreground">
-                {order.paymentMethod}
-              </span>
-              <span className="text-muted-foreground">
-                {order.customer.email}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2.5 text-sm">
-            {order.items.map((item) => (
-              <div
-                key={item.productId}
-                className="flex items-center justify-between gap-2"
-              >
-                <span>
-                  {item.quantity} ×{" "}
-                  {locale === "ur" ? item.nameUr : item.nameEn}
-                </span>
-                <span className="font-medium tabular-nums">
-                  {formatPkr(item.pricePkr * item.quantity, locale)}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <Separator />
-
-          <div className="flex items-center justify-between text-base font-semibold">
-            <span>{locale === "ur" ? "کل رقم" : "Total"}</span>
-            <span className="tabular-nums">
-              {formatPkr(order.totalPkr, locale)}
+      <div className="flex flex-col gap-6 border-y border-border py-8">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col gap-0.5">
+            <span className="text-xs text-muted-foreground">
+              {t("orderId")}
+            </span>
+            <span className="font-mono text-lg font-semibold text-foreground">
+              {order.id}
             </span>
           </div>
+          <Badge variant="outline">{order.paymentMethod.toUpperCase()}</Badge>
+        </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-3">
-            <Button
-              className="w-full"
-              render={
-                <a
-                  href={whatsAppSummary}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
+        <div className="grid gap-6 border-y border-border py-6 text-sm sm:grid-cols-2">
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-medium text-muted-foreground">
+              {t("deliveryTo")}
+            </span>
+            <span className="font-medium text-foreground">
+              {order.customer.fullName}
+            </span>
+            <span className="text-muted-foreground">
+              {order.customer.address}, {order.customer.city},{" "}
+              {order.customer.province}
+            </span>
+            <span
+              dir="ltr"
+              className="w-fit text-sm tabular-nums text-muted-foreground"
             >
-              <WhatsAppIcon data-icon="inline-start" />
-              {t("sendWhatsAppReceipt")}
-            </Button>
-            <CalBookingButton
-              label={t("bookInstall")}
-              variant="outline"
-              className="w-full"
-            />
-            <Button
-              variant="secondary"
-              render={<Link href="/shop" />}
-              className="w-full"
-            >
-              {t("continueShopping")}
-            </Button>
+              {order.customer.phone}
+            </span>
           </div>
-        </CardContent>
-      </Card>
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-medium text-muted-foreground">
+              {t("paymentVia")}
+            </span>
+            <span className="font-medium uppercase text-foreground">
+              {order.paymentMethod}
+            </span>
+            <span className="text-muted-foreground">
+              {order.customer.email}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3 text-sm">
+          {order.items.map((item) => (
+            <div
+              key={item.productId}
+              className="flex items-center justify-between gap-2"
+            >
+              <span>
+                {item.quantity} × {locale === "ur" ? item.nameUr : item.nameEn}
+              </span>
+              <span className="font-medium tabular-nums">
+                {formatPkr(item.pricePkr * item.quantity, locale)}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <Separator />
+
+        <div className="flex items-center justify-between text-base font-semibold">
+          <span>{locale === "ur" ? "کل رقم" : "Total"}</span>
+          <span className="tabular-nums">
+            {formatPkr(order.totalPkr, locale)}
+          </span>
+        </div>
+      </div>
+
+      <div className="grid gap-2.5 sm:grid-cols-3">
+        <Button
+          size="lg"
+          className="w-full"
+          render={
+            <a
+              href={whatsAppSummary}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+          }
+        >
+          <WhatsAppIcon data-icon="inline-start" />
+          {t("sendWhatsAppReceipt")}
+        </Button>
+        <CalBookingButton
+          label={t("bookInstall")}
+          variant="outline"
+          size="lg"
+          className="w-full"
+        />
+        <Button
+          size="lg"
+          variant="secondary"
+          render={<Link href="/shop" />}
+          className="w-full"
+        >
+          {t("continueShopping")}
+        </Button>
+      </div>
     </div>
   )
 }
