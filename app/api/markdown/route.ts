@@ -63,7 +63,7 @@ export function GET(request: NextRequest) {
         `## Order or Consult`,
         `- Web Shop URL: ${SITE_CONFIG.url}/products/${product.slug}`,
         `- Payment Methods: COD, Bank Transfer (IBFT), JazzCash, EasyPaisa`,
-        `- Sales WhatsApp: ${SITE_CONFIG.phoneSales}`,
+        `- Sales WhatsApp: ${SITE_CONFIG.phoneKarachi}`,
       ].join("\n")
 
       return new Response(md, {

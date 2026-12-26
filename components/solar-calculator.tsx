@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
 import { WhatsAppIcon } from "@/components/brand-icons"
-import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ProductCard } from "@/components/product-card"
 import { Badge } from "@/components/ui/badge"
 import { ActionGroup, Button } from "@/components/ui/button"
@@ -28,7 +27,6 @@ const DECIMAL_FORMAT: Intl.NumberFormatOptions = {
 
 export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("calculator")
-  const tCommon = useTranslations("common")
   const locale = useLocale() as AppLocale
   const feedback = useFeedback("tick")
 
@@ -320,12 +318,6 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
               <WhatsAppIcon data-icon="inline-start" />
               {t("shareWhatsApp")}
             </Button>
-            <CalBookingButton
-              label={tCommon("bookConsultation")}
-              variant="outline"
-              size="lg"
-              fit="adaptive"
-            />
           </ActionGroup>
         </div>
       </div>

@@ -8,7 +8,6 @@ import {
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { WhatsAppIcon } from "@/components/brand-icons"
-import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { ContactForm } from "@/components/contact-form"
 import { ActionGroup, Button } from "@/components/ui/button"
 import type { AppLocale } from "@/i18n/routing"
@@ -74,12 +73,6 @@ export default async function ContactPage({
             <WhatsAppIcon data-icon="inline-start" />
             {tCommon("whatsappUs")}
           </Button>
-          <CalBookingButton
-            label={tCommon("bookConsultation")}
-            variant="outline"
-            size="lg"
-            fit="bar"
-          />
         </ActionGroup>
       </div>
 

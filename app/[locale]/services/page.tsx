@@ -2,7 +2,6 @@ import { ArrowRightIcon } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { WhatsAppIcon } from "@/components/brand-icons"
-import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { StaggerItem } from "@/components/motion-primitives"
 import { ProductImage } from "@/components/product-image"
 import { ActionGroup, Button } from "@/components/ui/button"
@@ -137,11 +136,6 @@ export default async function ServicesPage({
           {t("title")}
         </h1>
         <ActionGroup layout="bar">
-          <CalBookingButton
-            label={tCommon("bookConsultation")}
-            size="lg"
-            fit="bar"
-          />
           <Button
             variant="outline"
             size="lg"

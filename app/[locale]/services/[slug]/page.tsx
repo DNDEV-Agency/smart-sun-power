@@ -3,10 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 import { WhatsAppIcon } from "@/components/brand-icons"
-import {
-  CalBookingButton,
-  CalInlineEmbed,
-} from "@/components/cal-booking-trigger"
+import { CalInlineEmbed } from "@/components/cal-booking-trigger"
 import { MarkdownProse } from "@/components/markdown-prose"
 import { ProductImage } from "@/components/product-image"
 import { ResponsiveBreadcrumb } from "@/components/responsive-breadcrumb"
@@ -164,7 +161,6 @@ export default async function ServiceDetailPage({
           </p>
 
           <ActionGroup>
-            <CalBookingButton label={t("bookThis")} size="xl" fit="adaptive" />
             <Button
               size="xl"
               variant="outline"

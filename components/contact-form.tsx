@@ -133,7 +133,7 @@ export function ContactForm() {
                 inputMode="tel"
                 dir="ltr"
                 aria-invalid={!!errors.phone}
-                placeholder="+92 331 1118325…"
+                placeholder="+92 300 0300636…"
                 {...form.register("phone")}
               />
               <FieldError errors={[errors.phone]} />
