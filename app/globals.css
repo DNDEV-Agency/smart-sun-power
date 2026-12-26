@@ -87,8 +87,9 @@
   --solar-border: var(--solar-ink);
   --solar-floor: var(--solar-ink);
   --solar-canvas: #fff1e3;
-  --solar-header-bg: #fffaf5;
   --solar-sky-bg: #ffeedb;
+  /* Home header shares the hero sky tone so the two read as one field */
+  --solar-header-bg: var(--solar-sky-bg);
   --solar-about-bg: #fff9f4;
   --solar-band-bg: #fff5ec;
   --solar-soft-bg: #ffffff;
@@ -99,9 +100,9 @@
   --solar-orange: #f25a0a;
   --solar-orange-ink: #c2410c;
   --solar-orange-hover: #ff7a1f;
-  --solar-cta: #ff6b1a;
-  --solar-cta-hover: #ff7f2e;
-  --solar-cta-ink: #1c1410;
+  --solar-cta: #cc4a0a;
+  --solar-cta-hover: #b84008;
+  --solar-cta-ink: #ffffff;
   --solar-logo-mark: #ff6b1a;
   --solar-svg-fill: #ffffff;
   --solar-svg-ink: #2a1c14;
@@ -505,12 +506,11 @@
   border: 1.5px solid var(--solar-ink);
   background-color: var(--background);
   color: var(--foreground);
-  box-shadow: 0 22px 44px -18px rgb(88 34 8 / 0.18);
 }
 
-/* Light glass bar over the sunset hero: warm white with a hairline rule */
+/* Home header carries no divider or shadow so it merges into the hero sky */
 .ssp-home-header {
-  border-bottom: 1px solid rgb(28 20 16 / 0.08);
+  border-bottom: 0;
 }
 
 /* Flat sunlit hero field: one solid warm tone, no gradients */

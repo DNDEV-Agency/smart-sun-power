@@ -167,9 +167,8 @@ export function SiteHeader() {
     buildConsultationWhatsAppMessage(locale)
   )
   const isHome = pathname === "/"
-  const homeOutlineHover = isHome
-    ? "border border-transparent text-current hover:bg-transparent hover:border-current hover:text-current focus:bg-transparent focus:border-current data-open:bg-transparent data-open:border-current data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent data-popup-open:border-current data-popup-open:hover:bg-transparent data-[current]:bg-transparent data-[current]:border-current aria-expanded:bg-transparent aria-expanded:border-current"
-    : ""
+  const headerActionHover =
+    "border border-transparent hover:border-[var(--solar-orange-ink)] hover:bg-transparent hover:text-[var(--solar-orange-ink)] focus:bg-transparent focus:text-[var(--solar-orange-ink)] data-open:border-[var(--solar-orange-ink)] data-open:bg-transparent data-open:text-[var(--solar-orange-ink)] data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:border-[var(--solar-orange-ink)] data-popup-open:bg-transparent data-popup-open:hover:bg-transparent data-popup-open:text-[var(--solar-orange-ink)] aria-expanded:border-[var(--solar-orange-ink)] aria-expanded:bg-transparent aria-expanded:text-[var(--solar-orange-ink)]"
 
   return (
     <>
@@ -187,44 +186,35 @@ export function SiteHeader() {
               href={`tel:${SITE_CONFIG.phoneKarachi.replace(/\s+/g, "")}`}
               dir="ltr"
               className={cn(
-                "flex items-center gap-1.5 font-medium tabular-nums transition-opacity hover:opacity-75",
+                "flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-[var(--solar-orange-ink)]",
                 isHome ? "text-current" : "text-foreground"
               )}
             >
-              <WhatsAppIcon
-                className={cn(
-                  "size-3.5",
-                  isHome ? "text-[var(--solar-orange)]" : "text-foreground"
-                )}
-              />
+              <WhatsAppIcon className="size-3.5 text-[var(--solar-orange-ink)]" />
               <span>Khi: {SITE_CONFIG.phoneKarachi}</span>
             </a>
             <a
               href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`}
               dir="ltr"
               className={cn(
-                "flex items-center gap-1.5 font-medium tabular-nums transition-opacity hover:opacity-75",
+                "flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-[var(--solar-orange-ink)]",
                 isHome ? "text-current" : "text-foreground"
               )}
             >
-              <WhatsAppIcon
-                className={cn(
-                  "size-3.5",
-                  isHome ? "text-[var(--solar-orange)]" : "text-foreground"
-                )}
-              />
+              <WhatsAppIcon className="size-3.5 text-[var(--solar-orange-ink)]" />
               <span>Isl: {SITE_CONFIG.phoneSales}</span>
             </a>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
               className={cn(
-                "hidden items-center gap-1.5 font-medium transition-opacity hover:opacity-75 lg:flex",
-                isHome
-                  ? "text-current"
-                  : "text-muted-foreground hover:text-foreground"
+                "hidden items-center gap-1.5 font-medium transition-colors hover:text-[var(--solar-orange-ink)] lg:flex",
+                isHome ? "text-current" : "text-muted-foreground"
               )}
             >
-              <MailIcon className="size-3.5" aria-hidden="true" />
+              <MailIcon
+                className="size-3.5 text-[var(--solar-orange-ink)]"
+                aria-hidden="true"
+              />
               <span>{SITE_CONFIG.email}</span>
             </a>
           </div>
@@ -233,10 +223,8 @@ export function SiteHeader() {
             <Link
               href="/reviews"
               className={cn(
-                "font-medium transition-opacity hover:opacity-75",
-                isHome
-                  ? "text-current"
-                  : "text-muted-foreground hover:text-foreground"
+                "font-medium transition-colors hover:text-[var(--solar-orange-ink)]",
+                isHome ? "text-current" : "text-muted-foreground"
               )}
             >
               {t("reviews")}
@@ -256,10 +244,8 @@ export function SiteHeader() {
                       rel="noopener noreferrer"
                       aria-label={label}
                       className={cn(
-                        "transition-opacity hover:opacity-70",
-                        isHome
-                          ? "text-current"
-                          : "text-muted-foreground hover:text-foreground"
+                        "transition-colors hover:text-[var(--solar-orange-ink)]",
+                        isHome ? "text-current" : "text-muted-foreground"
                       )}
                     />
                   }
@@ -301,7 +287,7 @@ export function SiteHeader() {
                     pathname.startsWith("/services") &&
                       !isHome &&
                       "bg-secondary text-secondary-foreground",
-                    homeOutlineHover
+                    headerActionHover
                   )}
                 >
                   {t("services")}
@@ -380,7 +366,7 @@ export function SiteHeader() {
                       pathname.startsWith("/products")) &&
                       !isHome &&
                       "bg-secondary text-secondary-foreground",
-                    homeOutlineHover
+                    headerActionHover
                   )}
                 >
                   {t("shop")}
@@ -460,7 +446,7 @@ export function SiteHeader() {
                     <NavigationMenuLink
                       render={<Link href={item.href} />}
                       current={active}
-                      className={cn(navigationMenuTriggerStyle(), homeOutlineHover)}
+                      className={cn(navigationMenuTriggerStyle(), headerActionHover)}
                     >
                       {item.label}
                     </NavigationMenuLink>
@@ -480,7 +466,7 @@ export function SiteHeader() {
                     size="icon"
                     data-command-trigger
                     aria-label={t("searchShort")}
-                    className={homeOutlineHover}
+                    className={headerActionHover}
                     onClick={() => {
                       feedback("open")
                       setSearchOpen(true)
@@ -503,7 +489,7 @@ export function SiteHeader() {
                     type="button"
                     variant="ghost"
                     size={itemCount > 0 ? "sm" : "icon"}
-                    className={homeOutlineHover}
+                    className={headerActionHover}
                     aria-label={
                       itemCount > 0 ? `${t("cart")} (${itemCount})` : t("cart")
                     }
@@ -559,7 +545,7 @@ export function SiteHeader() {
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className={homeOutlineHover}
+                            className={headerActionHover}
                             aria-label={t("account")}
                           />
                         )
@@ -954,7 +940,7 @@ export function SiteHeader() {
           variant="default"
           size="lg"
           className={cn(
-            "hidden hover:-translate-y-0.5 md:inline-flex",
+            "hidden md:inline-flex",
             isHome &&
               "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
           )}

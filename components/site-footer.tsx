@@ -76,7 +76,7 @@ export function SiteFooter() {
                         variant="outline-invert"
                         size="icon-sm"
                         aria-label={label}
-                        className="border-[var(--solar-ink)] bg-transparent text-[var(--solar-ink)] hover:bg-[var(--solar-ink)] hover:text-[var(--solar-footer-bg)]"
+                        className="border-[var(--solar-ink)] bg-transparent text-[var(--solar-ink)] hover:border-[var(--solar-cta)] hover:bg-[var(--solar-cta)] hover:text-[var(--solar-cta-ink)]"
                         render={
                           <a
                             href={href}

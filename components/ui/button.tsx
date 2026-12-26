@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border-[var(--solar-ink)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] shadow-[0_2px_0_0_var(--solar-ink)] hover:bg-[var(--solar-cta-hover)] active:translate-y-px active:shadow-none",
+          "border-[var(--solar-ink)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]",
         outline:
           "border-foreground/25 bg-background text-foreground hover:border-foreground/50 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-foreground/25 dark:bg-transparent dark:hover:border-foreground/50 dark:hover:bg-input/30",
         "outline-invert":
