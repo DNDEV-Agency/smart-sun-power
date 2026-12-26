@@ -267,7 +267,6 @@
     "modeLoad": "Appliance load",
     "monthlyUnits": "Monthly Electricity Units (kWh)",
     "estMonthlyBill": "Est. monthly bill",
-    "acCount": "Inverter ACs on Solar",
     "applianceLoad": "Your Appliance Load",
     "applianceHint": "Set how many you run, and whether in the day or at night.",
     "acInverter": "Inverter AC",

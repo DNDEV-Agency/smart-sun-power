@@ -10,9 +10,7 @@ import { Badge } from "@/components/ui/badge"
 import { ActionGroup, Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Slider } from "@/components/ui/slider"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { PRODUCTS } from "@/data/catalog"
-import { useFeedback } from "@/hooks/use-feedback"
 import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl, formatPkr } from "@/lib/site-config"
 
@@ -32,16 +30,12 @@ const DECIMAL_FORMAT: Intl.NumberFormatOptions = {
 export function UnitsCalculator({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("calculator")
   const locale = useLocale() as AppLocale
-  const feedback = useFeedback("tick")
 
   const [monthlyUnits, setMonthlyUnits] = React.useState<number[]>([950])
-  const [acCount, setAcCount] = React.useState<string[]>(["2"])
-
   const unitsValue = monthlyUnits[0] ?? 950
-  const acs = Number(acCount[0] ?? "2")
 
   const estMonthlyBill = unitsValue * AVG_PKR_PER_UNIT
-  const rawKw = Math.max(unitsValue / UNITS_PER_KW_MONTH, acs * 2.2)
+  const rawKw = unitsValue / UNITS_PER_KW_MONTH
 
   const recommendedKw =
     rawKw <= 5.5 ? 5 : rawKw <= 11 ? 10 : rawKw <= 16 ? 15 : 20
@@ -79,7 +73,7 @@ export function UnitsCalculator({ compact = false }: { compact?: boolean }) {
   }, [recommendedKw])
 
   const whatsAppHref = buildWhatsAppUrl(
-    `Smart Sun Power Calculator Estimate:\n- Monthly Units: ${unitsValue} kWh\n- Est. Monthly Bill: ${formatPkr(estMonthlyBill, "en")}\n- ACs: ${acs}\n- Recommended Size: ${recommendedKw}kW (${panelsNeeded}x 590W panels)\n- Generation: ${estGeneration} kWh/mo\n- Est. Cost: ${formatPkr(estCost, "en")}`
+    `Smart Sun Power Calculator Estimate:\n- Monthly Units: ${unitsValue} kWh\n- Est. Monthly Bill: ${formatPkr(estMonthlyBill, "en")}\n- Recommended Size: ${recommendedKw}kW (${panelsNeeded}x 590W panels)\n- Generation: ${estGeneration} kWh/mo\n- Est. Cost: ${formatPkr(estCost, "en")}`
   )
 
   return (
@@ -139,36 +133,6 @@ export function UnitsCalculator({ compact = false }: { compact?: boolean }) {
                 </span>
               </span>
             </div>
-          </Field>
-
-          <Field className="@container/toggle">
-            <FieldLabel className="text-[15px] font-medium">
-              {t("acCount")}
-            </FieldLabel>
-            <ToggleGroup
-              value={acCount}
-              deselectable={false}
-              spacing={2}
-              onValueChange={(val) => {
-                if (val.length > 0) {
-                  feedback("tick")
-                  setAcCount(val)
-                }
-              }}
-              className="flex w-full flex-wrap"
-            >
-              {["1", "2", "3", "4", "5"].map((count) => (
-                <ToggleGroupItem
-                  key={count}
-                  value={count}
-                  variant="outline"
-                  size="lg"
-                  className="min-w-12 flex-1 @sm/toggle:flex-initial"
-                >
-                  {count === "5" ? "5+" : count}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
           </Field>
         </div>
 
