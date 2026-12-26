@@ -203,10 +203,8 @@ export function CoverageMapSection() {
                   key={office.id}
                   onClick={() => setActiveId(office.id)}
                   className={cn(
-                    "ssp-floating-card flex min-w-0 cursor-pointer flex-col gap-3 p-5 transition-[transform,border-color,background-color] duration-150",
-                    isSelected
-                      ? "ring-2 ring-[var(--solar-cta)]"
-                      : "opacity-90 hover:opacity-100"
+                    "ssp-floating-card flex min-w-0 cursor-pointer flex-col gap-3 p-5 transition-[transform,opacity] duration-150",
+                    isSelected ? "opacity-100" : "opacity-90 hover:opacity-100"
                   )}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
