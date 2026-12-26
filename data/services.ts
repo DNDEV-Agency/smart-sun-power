@@ -380,8 +380,8 @@ export const SERVICES: SolarService[] = [
     },
     shortTitle: { en: "Installation", ur: "انسٹالیشن" },
     summary: {
-      en: "Residential and commercial installations with galvanized structures, AC/DC protection, earthing, and green-meter filing.",
-      ur: "گھریلو اور کمرشل تنصیبات، گیلوانائزڈ فریم، اے سی/ڈی سی پروٹیکشن، ارتھنگ اور گرین میٹر فائلنگ کے ساتھ۔",
+      en: "Complete rooftop solar installation in Pakistan with safe wiring and net metering.",
+      ur: "پاکستان میں محفوظ وائرنگ اور نیٹ میٹرنگ کے ساتھ مکمل روف ٹاپ سولر انسٹالیشن۔",
     },
     description: {
       en: "Our engineering teams install on-grid, hybrid, and off-grid solar systems from 5kW to 100kW across Karachi, Islamabad, Rawalpindi, and Lahore. We manage roof layout, galvanized framing, cable trays, copper earthing, inverter commissioning, and complete KE, IESCO, or LESCO net-metering paperwork.",
@@ -493,8 +493,8 @@ export const SERVICES: SolarService[] = [
     },
     shortTitle: { en: "Consultation", ur: "مشاورت" },
     summary: {
-      en: "Book a free 20-minute engineering call or roof survey to pick the right kW size before spending a rupee.",
-      ur: "کوئی بھی رقم خرچ کرنے سے پہلے درست سسٹم سائز جاننے کے لیے مفت 20 منٹ کی کال یا سائٹ سروے بک کریں۔",
+      en: "Free solar sizing advice and roof survey to choose the right system for your bill.",
+      ur: "بجلی بل کے مطابق درست سسٹم منتخب کرنے کے لیے مفت سولر مشاورت اور روف سروے۔",
     },
     description: {
       en: "Deciding between 5kW and 10kW, hybrid vs on-grid, or lithium vs tubular storage is easier with real bill math. Our engineers review your last 12 months of WAPDA or K-Electric units, roof shading, and budget to give you a straightforward recommendation.",
@@ -585,8 +585,8 @@ export const SERVICES: SolarService[] = [
     },
     shortTitle: { en: "Maintenance", ur: "مینٹیننس" },
     summary: {
-      en: "Recover 15% to 25% lost generation with proper panel washing, string testing, and inverter fault checks.",
-      ur: "پینلز کی محفوظ صفائی، اسٹرنگ ٹیسٹنگ اور انورٹر چیک اپ سے کم ہوئی پیداوار بحال کریں۔",
+      en: "Solar panel cleaning, fault checks, and servicing to keep your output at its peak.",
+      ur: "بجلی کی پیداوار برقرار رکھنے کے لیے سولر پینل صفائی، فالٹ چیک اور سروسنگ۔",
     },
     description: {
       en: "City dust, bird droppings, loose MC4 plugs, and dry earthing pits quietly cut solar output across Pakistan. We offer single diagnostic visits as well as quarterly maintenance plans for homes and commercial roofs.",
@@ -677,8 +677,8 @@ export const SERVICES: SolarService[] = [
     },
     shortTitle: { en: "Upgrading", ur: "اپ گریڈنگ" },
     summary: {
-      en: "Add extra solar panels, switch from tubular to lithium batteries, or upgrade to a larger hybrid inverter.",
-      ur: "مزید پینلز لگوائیں، ٹیوبلر کی جگہ لیتھیم بیٹری شامل کریں یا بڑا ہائبرڈ انورٹر لگوائیں۔",
+      en: "Expand your solar system with extra panels, lithium batteries, or bigger inverters.",
+      ur: "اضافی پینلز، لیتھیم بیٹری یا بڑے ہائبرڈ انورٹر کے ساتھ سولر سسٹم اپ گریڈ۔",
     },
     description: {
       en: "When household usage grows with new inverter ACs or EV chargers, you rarely need to replace your entire plant. We inspect your existing inverter capacity, string currents, and wiring to add kW or lithium storage safely.",
@@ -761,8 +761,8 @@ export const SERVICES: SolarService[] = [
     },
     shortTitle: { en: "Dismantling", ur: "ڈس مینٹلنگ" },
     summary: {
-      en: "Moving homes or waterproofing your roof? Careful panel unmounting, labeled removal, and re-installation.",
-      ur: "گھر تبدیل کر رہے ہیں یا چھت کی مرمت؟ بغیر نقصان پینلز اتارنا، پیکنگ اور نئی جگہ تنصیب۔",
+      en: "Safe solar panel removal, roof sealing, and relocation when moving or renovating.",
+      ur: "گھر تبدیلی یا چھت کی مرمت پر محفوظ سولر پینل اتارنا، سیلنگ اور منتقلی۔",
     },
     description: {
       en: "Rushed dismantling causes hidden micro-cracks in glass modules and broken connectors. Our technicians isolate DC/AC power safely, label every cable, protect panels for transport, waterproof-seal old roof holes, and re-install at your new address.",

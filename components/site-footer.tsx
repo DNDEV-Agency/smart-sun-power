@@ -9,7 +9,9 @@ import {
   XTwitterIcon,
   YouTubeIcon,
 } from "@/components/brand-icons"
+import { FooterReveal } from "@/components/home/footer-reveal"
 import { PaymentBadges } from "@/components/payment-badges"
+import { SiteLogo } from "@/components/site-logo"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -42,22 +44,25 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="border-t bg-background pb-[env(safe-area-inset-bottom,0px)]">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-12 pb-6 sm:px-6 lg:px-8 lg:pt-14 lg:pb-8">
+    <footer
+      style={{ backgroundColor: "var(--solar-footer-bg)" }}
+      className="z-0 text-[var(--solar-ink)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:sticky md:bottom-0"
+    >
+      <FooterReveal className="mx-auto max-w-7xl px-4 pt-12 pb-6 sm:px-6 lg:px-8 lg:pt-16 lg:pb-8">
+        <div className="flex flex-col gap-10">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="flex flex-col gap-5 md:col-span-4">
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <Link
                 href="/"
-                className="w-fit text-[17px] font-semibold tracking-[-0.02em] text-foreground"
+                aria-label={SITE_CONFIG.name}
+                className="inline-flex w-fit items-center transition-opacity hover:opacity-80"
               >
-                <span translate="no">
-                  {locale === "ur" ? SITE_CONFIG.nameUr : SITE_CONFIG.name}
-                </span>
+                <SiteLogo className="h-9 w-auto text-[var(--solar-ink)]" />
               </Link>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="w-fit text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="w-fit text-sm font-semibold text-[var(--solar-ink)] transition-opacity hover:opacity-75"
               >
                 {SITE_CONFIG.email}
               </a>
@@ -71,6 +76,7 @@ export function SiteFooter() {
                         variant="outline-invert"
                         size="icon-sm"
                         aria-label={label}
+                        className="border-[var(--solar-ink)] bg-transparent text-[var(--solar-ink)] hover:bg-[var(--solar-ink)] hover:text-[var(--solar-footer-bg)]"
                         render={
                           <a
                             href={href}
@@ -91,15 +97,15 @@ export function SiteFooter() {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
             <div className="flex flex-col gap-3.5">
-              <h3 className="text-sm font-medium tracking-[-0.01em] text-foreground">
+              <h3 className="text-sm font-semibold tracking-[-0.01em] text-[var(--solar-ink)]">
                 {t("servicesHeading")}
               </h3>
-              <ul className="flex flex-col gap-2.5 text-sm text-foreground/75">
+              <ul className="flex flex-col gap-2.5 text-sm font-medium text-[var(--solar-ink)]">
                 {SERVICES.map((service) => (
                   <li key={service.slug}>
                     <Link
                       href={`/services/${service.slug}`}
-                      className="transition-colors hover:text-foreground hover:underline underline-offset-4"
+                      className="underline-offset-4 transition-opacity hover:underline hover:opacity-70"
                     >
                       {getLocalized(service.shortTitle, locale)}
                     </Link>
@@ -109,15 +115,15 @@ export function SiteFooter() {
             </div>
 
             <div className="flex flex-col gap-3.5">
-              <h3 className="text-sm font-medium tracking-[-0.01em] text-foreground">
+              <h3 className="text-sm font-semibold tracking-[-0.01em] text-[var(--solar-ink)]">
                 {t("shopHeading")}
               </h3>
-              <ul className="flex flex-col gap-2.5 text-sm text-foreground/75">
+              <ul className="flex flex-col gap-2.5 text-sm font-medium text-[var(--solar-ink)]">
                 {CATEGORIES.map((cat) => (
                   <li key={cat.slug}>
                     <Link
                       href={`/shop/${cat.slug}`}
-                      className="transition-colors hover:text-foreground hover:underline underline-offset-4"
+                      className="underline-offset-4 transition-opacity hover:underline hover:opacity-70"
                     >
                       {getLocalized(cat.name, locale)}
                     </Link>
@@ -126,7 +132,7 @@ export function SiteFooter() {
                 <li>
                   <Link
                     href="/calculator"
-                    className="transition-colors hover:text-foreground hover:underline underline-offset-4"
+                    className="underline-offset-4 transition-opacity hover:underline hover:opacity-70"
                   >
                     {tNav("calculator")}
                   </Link>
@@ -135,32 +141,32 @@ export function SiteFooter() {
             </div>
 
             <div className="col-span-2 flex flex-col gap-4 sm:col-span-1">
-              <h3 className="text-sm font-medium tracking-[-0.01em] text-foreground">
+              <h3 className="text-sm font-semibold tracking-[-0.01em] text-[var(--solar-ink)]">
                 {t("contactHeading")}
               </h3>
               {primaryOffices.map((office) => (
                 <div
                   key={office.id}
-                  className="flex flex-col gap-1 text-sm text-foreground/75"
+                  className="flex flex-col gap-1 text-sm text-[var(--solar-ink)]"
                 >
                   <a
                     href={office.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-fit items-center gap-1 font-semibold text-foreground hover:underline underline-offset-4"
+                    className="inline-flex w-fit items-center gap-1 font-semibold text-[var(--solar-ink)] underline-offset-4 hover:underline"
                   >
                     <span>
                       {locale === "ur" ? office.cityUr : office.cityEn}
                     </span>
                     <ArrowUpRightIcon
-                      className="size-3.5 text-foreground"
+                      className="size-3.5 text-[var(--solar-cta)]"
                       aria-hidden="true"
                     />
                   </a>
                   <a
                     href={`tel:${office.phone.replace(/\s+/g, "")}`}
                     dir="ltr"
-                    className="w-fit font-medium tabular-nums transition-colors hover:text-foreground"
+                    className="w-fit font-medium tabular-nums transition-opacity hover:opacity-70"
                   >
                     {office.phone}
                   </a>
@@ -170,48 +176,48 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-border/70 pt-6">
+        <div className="flex flex-col gap-5 border-t border-[var(--solar-ink)] pt-6">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-foreground/75">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[var(--solar-ink)]">
               <Link
                 href="/track-order"
-                className="transition-colors hover:text-foreground"
+                className="transition-opacity hover:opacity-70"
               >
                 {tNav("trackOrder")}
               </Link>
               <Link
                 href="/account"
-                className="transition-colors hover:text-foreground"
+                className="transition-opacity hover:opacity-70"
               >
                 {tNav("account")}
               </Link>
               <Link
                 href="/about"
-                className="transition-colors hover:text-foreground"
+                className="transition-opacity hover:opacity-70"
               >
                 {tNav("about")}
               </Link>
               <Link
                 href="/reviews"
-                className="transition-colors hover:text-foreground"
+                className="transition-opacity hover:opacity-70"
               >
                 {tNav("reviews")}
               </Link>
               <Link
                 href="/blog"
-                className="transition-colors hover:text-foreground"
+                className="transition-opacity hover:opacity-70"
               >
                 {tNav("blog")}
               </Link>
               <Link
                 href="/contact"
-                className="transition-colors hover:text-foreground"
+                className="transition-opacity hover:opacity-70"
               >
                 {tNav("contact")}
               </Link>
               <a
                 href="/llms.txt"
-                className="font-mono transition-colors hover:text-foreground"
+                className="font-mono transition-opacity hover:opacity-70"
                 title={t("agentReady")}
               >
                 llms.txt
@@ -220,11 +226,12 @@ export function SiteFooter() {
             <PaymentBadges locale={locale} />
           </div>
 
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs font-semibold text-[var(--solar-ink)]">
             {t("copyright", { year: 2026 })}
           </p>
         </div>
-      </div>
+        </div>
+      </FooterReveal>
     </footer>
   )
 }

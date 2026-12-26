@@ -8,7 +8,7 @@ export function PaymentBadges({ locale }: { locale: AppLocale }) {
       aria-label={
         locale === "ur" ? "ادائیگی کے طریقے" : "Accepted payment methods"
       }
-      className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground select-none"
+      className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-current select-none"
     >
       <span className="inline-flex items-center gap-1.5 font-medium">
         <BanknoteIcon className="size-3.5 shrink-0" aria-hidden="true" />

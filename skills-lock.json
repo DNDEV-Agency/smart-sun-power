@@ -1,5 +1,12 @@
 {
   "skills": {
+    "color-expert": {
+      "commit": "5bf7c7704d56bccc6aeea38c36bcf449abe56a6c",
+      "computedHash": "3a9c503277b6e29765655879003748019e10a7da1264963813f5268ac0d1f283",
+      "skillPath": "SKILL.md",
+      "source": "meodai/skill.color-expert",
+      "sourceType": "github"
+    },
     "emil-design-eng": {
       "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6",

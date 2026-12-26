@@ -6,7 +6,6 @@ import {
   ArrowRightIcon,
   BookOpenIcon,
   CalculatorIcon,
-  CalendarIcon,
   CheckIcon,
   GlobeIcon,
   HeartIcon,
@@ -14,15 +13,12 @@ import {
   InfoIcon,
   LogOutIcon,
   MailIcon,
-  MonitorIcon,
-  MoonIcon,
   PackageIcon,
   PhoneIcon,
   SearchIcon,
   ShoppingBagIcon,
   StarIcon,
   StoreIcon,
-  SunIcon,
   TextAlignEndIcon,
   TruckIcon,
   UserIcon,
@@ -31,7 +27,6 @@ import {
   WrenchIcon,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
-import { useTheme } from "next-themes"
 import * as React from "react"
 
 import { AuthDialog } from "@/components/auth-dialog"
@@ -50,6 +45,9 @@ import { CommandSearch } from "@/components/command-search"
 import { MaskedValue } from "@/components/masked-value"
 import { ProductImage } from "@/components/product-image"
 import { useAppSound } from "@/components/sound-provider"
+import { buildConsultationWhatsAppMessage } from "@/components/cal-booking-trigger"
+import { NavServiceIcon } from "@/components/home/service-illustrations"
+import { SiteLogo } from "@/components/site-logo"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -116,7 +114,6 @@ export function SiteHeader() {
   const locale = useLocale() as AppLocale
   const isRtl = isRtlLocale(locale)
   const pathname = usePathname()
-  const { setTheme } = useTheme()
   const { enabled: soundEnabled, toggleEnabled } = useAppSound()
   const { itemCount, setDrawerOpen } = useCart()
   const { user, isAuthenticated, wishlist, openAuthModal, signOut } = useAuth()
@@ -167,35 +164,65 @@ export function SiteHeader() {
   }
 
   const whatsAppHref = buildWhatsAppUrl(
-    locale === "ur"
-      ? "السلام علیکم اسمارٹ سن پاور، مجھے سولر سسٹم کے بارے میں معلومات درکار ہیں۔"
-      : "Assalam-o-Alaikum Smart Sun Power, I would like information about solar solutions or installation."
+    buildConsultationWhatsAppMessage(locale)
   )
+  const isHome = pathname === "/"
+  const homeOutlineHover = isHome
+    ? "border border-transparent text-current hover:bg-transparent hover:border-current hover:text-current focus:bg-transparent focus:border-current data-open:bg-transparent data-open:border-current data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:bg-transparent data-popup-open:border-current data-popup-open:hover:bg-transparent data-[current]:bg-transparent data-[current]:border-current aria-expanded:bg-transparent aria-expanded:border-current"
+    : ""
 
   return (
     <>
-      <div className="hidden border-b bg-muted/35 text-xs text-muted-foreground md:block">
+      <div
+        className={cn(
+          "hidden text-xs md:block",
+          isHome
+            ? "bg-[var(--solar-header-bg)] text-[var(--solar-ink)]"
+            : "border-b bg-muted/35 text-muted-foreground"
+        )}
+      >
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-5">
             <a
               href={`tel:${SITE_CONFIG.phoneKarachi.replace(/\s+/g, "")}`}
               dir="ltr"
-              className="flex items-center gap-1.5 font-medium tabular-nums text-foreground transition-opacity hover:opacity-75"
+              className={cn(
+                "flex items-center gap-1.5 font-medium tabular-nums transition-opacity hover:opacity-75",
+                isHome ? "text-current" : "text-foreground"
+              )}
             >
-              <WhatsAppIcon className="size-3.5 text-foreground" />
+              <WhatsAppIcon
+                className={cn(
+                  "size-3.5",
+                  isHome ? "text-[var(--solar-cta)]" : "text-foreground"
+                )}
+              />
               <span>Khi: {SITE_CONFIG.phoneKarachi}</span>
             </a>
             <a
               href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`}
               dir="ltr"
-              className="flex items-center gap-1.5 font-medium tabular-nums text-foreground transition-opacity hover:opacity-75"
+              className={cn(
+                "flex items-center gap-1.5 font-medium tabular-nums transition-opacity hover:opacity-75",
+                isHome ? "text-current" : "text-foreground"
+              )}
             >
-              <WhatsAppIcon className="size-3.5 text-foreground" />
+              <WhatsAppIcon
+                className={cn(
+                  "size-3.5",
+                  isHome ? "text-[var(--solar-cta)]" : "text-foreground"
+                )}
+              />
               <span>Isl: {SITE_CONFIG.phoneSales}</span>
             </a>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="hidden items-center gap-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground lg:flex"
+              className={cn(
+                "hidden items-center gap-1.5 font-medium transition-opacity hover:opacity-75 lg:flex",
+                isHome
+                  ? "text-current"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
             >
               <MailIcon className="size-3.5" aria-hidden="true" />
               <span>{SITE_CONFIG.email}</span>
@@ -205,11 +232,20 @@ export function SiteHeader() {
           <div className="flex items-center gap-3.5">
             <Link
               href="/reviews"
-              className="font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className={cn(
+                "font-medium transition-opacity hover:opacity-75",
+                isHome
+                  ? "text-current"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
             >
               {t("reviews")}
             </Link>
-            <Separator orientation="vertical" size="sm" />
+            <Separator
+              orientation="vertical"
+              size="sm"
+              className={isHome ? "bg-[var(--solar-ink)]" : undefined}
+            />
             {SOCIAL_LINKS.map(({ href, label, Icon }) => (
               <Tooltip key={label}>
                 <TooltipTrigger
@@ -219,7 +255,12 @@ export function SiteHeader() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="text-muted-foreground transition-colors hover:text-foreground"
+                      className={cn(
+                        "transition-opacity hover:opacity-70",
+                        isHome
+                          ? "text-current"
+                          : "text-muted-foreground hover:text-foreground"
+                      )}
                     />
                   }
                 >
@@ -232,15 +273,21 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 w-full border-b bg-background pt-[env(safe-area-inset-top,0px)]">
+      <header
+        className={cn(
+          "sticky top-0 z-40 w-full pt-[env(safe-area-inset-top,0px)]",
+          isHome
+            ? "ssp-home-header bg-[var(--solar-header-bg)] text-[var(--solar-ink)]"
+            : "border-b bg-background"
+        )}
+      >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-6 lg:px-8">
           <Link
             href="/"
-            className="shrink-0 whitespace-nowrap text-[15px] font-semibold tracking-[-0.02em] text-foreground transition-opacity hover:opacity-80 sm:text-base lg:text-[17px]"
+            aria-label={SITE_CONFIG.name}
+            className="inline-flex shrink-0 items-center transition-opacity hover:opacity-80"
           >
-            <span translate="no">
-              {locale === "ur" ? SITE_CONFIG.nameUr : SITE_CONFIG.name}
-            </span>
+            <SiteLogo className={cn("h-7 w-auto sm:h-8", isHome && "text-current")} />
           </Link>
 
           <NavigationMenu
@@ -252,30 +299,23 @@ export function SiteHeader() {
                 <NavigationMenuTrigger
                   className={cn(
                     pathname.startsWith("/services") &&
-                      "bg-secondary text-secondary-foreground"
+                      !isHome &&
+                      "bg-secondary text-secondary-foreground",
+                    homeOutlineHover
                   )}
                 >
                   {t("services")}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="w-[580px] max-w-[calc(100vw-2rem)] p-3">
+                <NavigationMenuContent className="w-[580px] max-w-[calc(100vw-2rem)] p-4 pb-4">
                   <div className="grid grid-cols-2 gap-1.5">
                     {SERVICES.map((service) => (
                       <NavigationMenuLink
                         key={service.slug}
                         render={<Link href={`/services/${service.slug}`} />}
                         current={pathname === `/services/${service.slug}`}
-                        className="group/navitem items-center gap-3 rounded-2xl p-2"
+                        className="group/navitem items-center gap-3 rounded-none p-2"
                       >
-                        <div className="size-11 shrink-0 overflow-hidden bg-muted">
-                          <ProductImage
-                            src={service.image}
-                            alt={getLocalized(service.title, locale)}
-                            kind="service"
-                            fit="cover"
-                            sizes="44px"
-                            className="size-full"
-                          />
-                        </div>
+                        <NavServiceIcon slug={service.slug} />
                         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                           <span className="flex items-center justify-between gap-1 text-sm font-medium text-foreground">
                             <span className="truncate">
@@ -315,9 +355,15 @@ export function SiteHeader() {
                     <NavigationMenuLink
                       variant="outline"
                       size="sm"
-                      render={<Link href="/consultation" />}
+                      render={
+                        <a
+                          href={whatsAppHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        />
+                      }
                     >
-                      <CalendarIcon
+                      <WhatsAppIcon
                         data-icon="inline-start"
                         aria-hidden="true"
                       />
@@ -332,19 +378,21 @@ export function SiteHeader() {
                   className={cn(
                     (pathname.startsWith("/shop") ||
                       pathname.startsWith("/products")) &&
-                      "bg-secondary text-secondary-foreground"
+                      !isHome &&
+                      "bg-secondary text-secondary-foreground",
+                    homeOutlineHover
                   )}
                 >
                   {t("shop")}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="w-[560px] max-w-[calc(100vw-2rem)] p-3">
+                <NavigationMenuContent className="w-[560px] max-w-[calc(100vw-2rem)] p-4 pb-4">
                   <div className="grid grid-cols-2 gap-1.5">
                     {CATEGORIES.map((cat, idx) => (
                       <NavigationMenuLink
                         key={cat.slug}
                         render={<Link href={`/shop/${cat.slug}`} />}
                         current={pathname === `/shop/${cat.slug}`}
-                        className="group/navitem items-start gap-3 rounded-2xl p-2.5"
+                        className="group/navitem items-start gap-3 rounded-none p-2.5"
                       >
                         <div className="size-12 shrink-0 overflow-hidden border border-border/60 bg-white">
                           <ProductImage
@@ -412,7 +460,7 @@ export function SiteHeader() {
                     <NavigationMenuLink
                       render={<Link href={item.href} />}
                       current={active}
-                      className={navigationMenuTriggerStyle()}
+                      className={cn(navigationMenuTriggerStyle(), homeOutlineHover)}
                     >
                       {item.label}
                     </NavigationMenuLink>
@@ -432,6 +480,7 @@ export function SiteHeader() {
                     size="icon"
                     data-command-trigger
                     aria-label={t("searchShort")}
+                    className={homeOutlineHover}
                     onClick={() => {
                       feedback("open")
                       setSearchOpen(true)
@@ -454,6 +503,7 @@ export function SiteHeader() {
                     type="button"
                     variant="ghost"
                     size={itemCount > 0 ? "sm" : "icon"}
+                    className={homeOutlineHover}
                     aria-label={
                       itemCount > 0 ? `${t("cart")} (${itemCount})` : t("cart")
                     }
@@ -509,6 +559,7 @@ export function SiteHeader() {
                             type="button"
                             variant="ghost"
                             size="icon"
+                            className={homeOutlineHover}
                             aria-label={t("account")}
                           />
                         )
@@ -618,48 +669,6 @@ export function SiteHeader() {
                     </DropdownMenuSubContent>
                   </DropdownMenuSub>
 
-                  <DropdownMenuSub>
-                    <DropdownMenuSubTrigger>
-                      <SunIcon className="dark:hidden" aria-hidden="true" />
-                      <MoonIcon
-                        className="hidden dark:block"
-                        aria-hidden="true"
-                      />
-                      <span className="flex-1">
-                        {locale === "ur" ? "تھیم" : "Appearance"}
-                      </span>
-                    </DropdownMenuSubTrigger>
-                    <DropdownMenuSubContent>
-                      <DropdownMenuItem
-                        onClick={() => {
-                          feedback("toggle")
-                          setTheme("system")
-                        }}
-                      >
-                        <MonitorIcon aria-hidden="true" />
-                        {t("themeSystem")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => {
-                          feedback("toggle")
-                          setTheme("light")
-                        }}
-                      >
-                        <SunIcon aria-hidden="true" />
-                        {t("themeLight")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => {
-                          feedback("toggle")
-                          setTheme("dark")
-                        }}
-                      >
-                        <MoonIcon aria-hidden="true" />
-                        {t("themeDark")}
-                      </DropdownMenuItem>
-                    </DropdownMenuSubContent>
-                  </DropdownMenuSub>
-
                   <DropdownMenuItem
                     data-sound="custom"
                     onClick={toggleEnabled}
@@ -695,10 +704,20 @@ export function SiteHeader() {
 
             <Button
               size="default"
-              render={<Link href="/consultation" />}
-              className="ms-1 hidden sm:inline-flex"
+              render={
+                <a
+                  href={whatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+              className={cn(
+                "ms-1 hidden sm:inline-flex",
+                isHome &&
+                  "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
+              )}
             >
-              <CalendarIcon data-icon="inline-start" aria-hidden="true" />
+              <WhatsAppIcon data-icon="inline-start" aria-hidden="true" />
               {t("consultation")}
             </Button>
 
@@ -712,7 +731,11 @@ export function SiteHeader() {
                           type="button"
                           variant="outline"
                           size="icon"
-                          className="lg:hidden"
+                          className={cn(
+                            "lg:hidden",
+                            isHome &&
+                              "border-current bg-transparent text-current hover:bg-transparent hover:opacity-75"
+                          )}
                           aria-label={t("menu")}
                         />
                       }
@@ -728,8 +751,8 @@ export function SiteHeader() {
               </Tooltip>
               <SheetContent side={isRtl ? "left" : "right"}>
                 <SheetHeader className="border-b border-border/60 pe-14">
-                  <SheetTitle translate="no">
-                    {locale === "ur" ? SITE_CONFIG.nameUr : SITE_CONFIG.name}
+                  <SheetTitle className="flex items-center">
+                    <SiteLogo className="h-6 w-auto" />
                   </SheetTitle>
                 </SheetHeader>
                 <nav
@@ -846,95 +869,43 @@ export function SiteHeader() {
 
                   <Separator className="my-3" />
 
-                  <div className="flex items-center justify-between gap-2 px-1">
-                    <div className="flex items-center gap-1">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t("themeLight")}
-                        onClick={() => {
-                          feedback("toggle")
-                          setTheme("light")
-                        }}
-                      >
-                        <SunIcon aria-hidden="true" />
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t("themeDark")}
-                        onClick={() => {
-                          feedback("toggle")
-                          setTheme("dark")
-                        }}
-                      >
-                        <MoonIcon aria-hidden="true" />
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={t("themeSystem")}
-                        onClick={() => {
-                          feedback("toggle")
-                          setTheme("system")
-                        }}
-                      >
-                        <MonitorIcon aria-hidden="true" />
-                      </Button>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="xs"
-                        onClick={() =>
-                          selectLocale(locale === "ur" ? "en" : "ur")
-                        }
-                      >
-                        <GlobeIcon
-                          data-icon="inline-start"
-                          aria-hidden="true"
-                        />
-                        {t("switchLanguage")}
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon-sm"
-                        data-sound="custom"
-                        aria-label={
-                          soundEnabled ? t("soundOn") : t("soundMuted")
-                        }
-                        onClick={toggleEnabled}
-                      >
-                        {soundEnabled ? (
-                          <Volume2Icon aria-hidden="true" />
-                        ) : (
-                          <VolumeXIcon aria-hidden="true" />
-                        )}
-                      </Button>
-                    </div>
+                  <div className="flex items-center justify-end gap-1 px-1">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
+                      onClick={() =>
+                        selectLocale(locale === "ur" ? "en" : "ur")
+                      }
+                    >
+                      <GlobeIcon
+                        data-icon="inline-start"
+                        aria-hidden="true"
+                      />
+                      {t("switchLanguage")}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      data-sound="custom"
+                      aria-label={
+                        soundEnabled ? t("soundOn") : t("soundMuted")
+                      }
+                      onClick={toggleEnabled}
+                    >
+                      {soundEnabled ? (
+                        <Volume2Icon aria-hidden="true" />
+                      ) : (
+                        <VolumeXIcon aria-hidden="true" />
+                      )}
+                    </Button>
                   </div>
 
                   <Separator className="my-3" />
 
                   <div className="flex flex-col gap-2 pb-2">
                     <Button
-                      fit="full"
-                      render={<Link href="/consultation" />}
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      <CalendarIcon
-                        data-icon="inline-start"
-                        aria-hidden="true"
-                      />
-                      {t("consultation")}
-                    </Button>
-                    <Button
-                      variant="outline"
                       fit="full"
                       render={
                         <a
@@ -943,9 +914,13 @@ export function SiteHeader() {
                           rel="noopener noreferrer"
                         />
                       }
+                      onClick={() => setMobileMenuOpen(false)}
                     >
-                      <WhatsAppIcon data-icon="inline-start" />
-                      {tCommon("whatsappUs")}
+                      <WhatsAppIcon
+                        data-icon="inline-start"
+                        aria-hidden="true"
+                      />
+                      {t("consultation")}
                     </Button>
                   </div>
                 </nav>
@@ -964,7 +939,11 @@ export function SiteHeader() {
           variant="default"
           size="icon-xl"
           aria-label={tCommon("whatsappUs")}
-          className="shadow-sm md:hidden"
+          className={cn(
+            "shadow-sm md:hidden",
+            isHome &&
+              "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
+          )}
           render={
             <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" />
           }
@@ -974,7 +953,11 @@ export function SiteHeader() {
         <Button
           variant="default"
           size="lg"
-          className="hidden shadow-sm hover:-translate-y-0.5 md:inline-flex"
+          className={cn(
+            "hidden shadow-sm hover:-translate-y-0.5 md:inline-flex",
+            isHome &&
+              "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
+          )}
           render={
             <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" />
           }

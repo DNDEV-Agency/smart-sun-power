@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { Geist, Geist_Mono, Noto_Sans_Arabic } from "next/font/google"
@@ -31,6 +31,11 @@ const notoUrdu = Noto_Sans_Arabic({
   variable: "--font-urdu",
   display: "swap",
 })
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#ffffff",
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -90,7 +95,7 @@ export default async function LocaleLayout({
             </a>
             <div className="flex min-h-dvh flex-col overflow-x-clip">
               <SiteHeader />
-              <main id="main-content" className="flex-1">
+              <main id="main-content" className="relative z-10 flex-1 bg-background">
                 {children}
               </main>
               <SiteFooter />

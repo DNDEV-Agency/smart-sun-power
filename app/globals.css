@@ -18,6 +18,7 @@
 
 @theme inline {
   --font-heading: var(--font-sans);
+  --font-display: var(--font-sans);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-urdu: var(--font-urdu);
@@ -78,8 +79,51 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.585 0.195 44);
-  --primary-foreground: oklch(0.99 0.008 73.684);
+  --primary: oklch(0.62 0.23 36);
+  --primary-foreground: oklch(1 0 0);
+  --solar-canvas: #daff00;
+  --solar-header-bg: var(--solar-canvas);
+  --solar-sky-bg: var(--solar-canvas);
+  --solar-footer-bg: var(--solar-canvas);
+  --solar-about-bg: #5cffa1;
+  --solar-band-bg: #c2ff29;
+  --solar-soft-bg: #5cffa1;
+  --solar-hill: #92e000;
+  --solar-hill-mid: #5ca300;
+  --solar-cloud: var(--solar-hill);
+  --solar-map-fill: var(--solar-svg-fill);
+  --solar-ink: #0e1205;
+  --solar-ink-soft: #1f260c;
+  --solar-border: var(--solar-ink);
+  --solar-floor: var(--solar-ink);
+  --solar-orange: #ff4800;
+  --solar-orange-hover: #d93800;
+  --solar-cta: #0e1205;
+  --solar-cta-hover: #242d0d;
+  --solar-cta-ink: #ffffff;
+  --solar-logo-mark: var(--solar-cta);
+  --solar-svg-fill: #ffffff;
+  --solar-svg-ink: #0e1205;
+  --solar-svg-accent: #ff4800;
+  --solar-guide-1: #daff00;
+  --solar-guide-2: #5cffa1;
+  --solar-guide-3: #9dff6b;
+  --solar-guide-4: #d4ff33;
+  --solar-panel-deep: #0b2f75;
+  --solar-panel-bright: #1e6bff;
+  --solar-panel-grid: #93c5fd;
+  --solar-panel-glint: #fff6cc;
+  --solar-pulse: #ff7a00;
+  --solar-yellow: var(--solar-canvas);
+  --solar-yellow-bar: var(--solar-header-bg);
+  --solar-yellow-soft: var(--solar-hill);
+  --solar-highlight: var(--solar-canvas);
+  --illust-accent: var(--solar-svg-accent);
+  --illust-ink: var(--solar-svg-ink);
+  --illust-surface: var(--solar-svg-fill);
+  --illust-mid: var(--solar-hill);
+  --illust-tint: var(--solar-hill-mid);
+  --solar-hero-svg-line: #daff00;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -109,43 +153,6 @@
   --skullet-animation: shimmer;
   --skullet-speed: slow;
   --skullet-radius: 10px;
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.18 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.705 0.213 47.604);
-  --primary-foreground: oklch(0.145 0 0);
-  --secondary: oklch(0.24 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.24 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.24 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.705 0.213 47.604);
-  --chart-1: oklch(0.837 0.128 66.29);
-  --chart-2: oklch(0.705 0.213 47.604);
-  --chart-3: oklch(0.646 0.222 41.116);
-  --chart-4: oklch(0.553 0.195 38.402);
-  --chart-5: oklch(0.47 0.157 37.304);
-  --sidebar: oklch(0.145 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.705 0.213 47.604);
-  --sidebar-primary-foreground: oklch(0.145 0 0);
-  --sidebar-accent: oklch(0.24 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.705 0.213 47.604);
-  --skullet-base: rgb(255 255 255 / 0.07);
-  --skullet-highlight: rgb(255 255 255 / 0.14);
 }
 
 @layer base {
@@ -297,4 +304,211 @@
 
 [data-slot="carousel-viewport"]::-webkit-scrollbar {
   display: none;
+}
+
+/* Below-the-fold rendering optimization (never apply above the fold) */
+.ssp-deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 620px;
+}
+
+/* Pause ambient animations when toggled by user (WCAG 2.2.2) */
+.ssp-motion-paused *,
+.ssp-motion-paused *::before,
+.ssp-motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ssp-moon-float {
+    animation: ssp-float-y 7s ease-in-out infinite alternate;
+  }
+
+  .ssp-twinkle-1 {
+    animation: ssp-twinkle 3.4s ease-in-out infinite alternate;
+  }
+
+  .ssp-twinkle-2 {
+    animation: ssp-twinkle 4.8s ease-in-out 0.9s infinite alternate;
+  }
+
+  .ssp-twinkle-3 {
+    animation: ssp-twinkle 2.9s ease-in-out 1.6s infinite alternate;
+  }
+
+  .ssp-water-flow {
+    animation: ssp-dash-flow 2.4s linear infinite;
+  }
+
+  .ssp-pin-pulse {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: ssp-pulse-ring 2.6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  }
+
+  .ssp-panel-shimmer {
+    animation: ssp-panel-glint 8s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+    transform-box: fill-box;
+  }
+
+  .ssp-energy-flow {
+    animation: ssp-energy-dash 2.6s linear infinite;
+  }
+}
+
+@keyframes ssp-panel-glint {
+  0%,
+  12% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.72;
+  }
+  58%,
+  100% {
+    transform: translate3d(180%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ssp-energy-dash {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ssp-float-y {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes ssp-twinkle {
+  from {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes ssp-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ssp-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Targeted internal SVG part hover animations for solar engineering services */
+.ssp-svc-panel-drop,
+.ssp-svc-brush,
+.ssp-svc-rise,
+.ssp-svc-roll,
+.ssp-svc-ray,
+.ssp-svc-sparkle,
+.ssp-svc-bar-1,
+.ssp-svc-bar-2,
+.ssp-svc-bar-3 {
+  transition: transform 320ms var(--ease-out), opacity 220ms var(--ease-out), fill 220ms var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Installation: solar panel lowers cleanly into its frame */
+  .ssp-service-card:hover .ssp-svc-panel-drop {
+    transform: translate3d(0, 7px, 0);
+  }
+  .ssp-service-card:hover .ssp-svc-sparkle {
+    transform: scale(1.28);
+    opacity: 1;
+  }
+
+  /* Consultation: sun rays rotate & chart bars climb */
+  .ssp-service-card:hover .ssp-svc-ray {
+    transform: rotate(30deg);
+  }
+  .ssp-service-card:hover .ssp-svc-bar-1 {
+    transform: translate3d(0, -3px, 0) scaleY(1.18);
+  }
+  .ssp-service-card:hover .ssp-svc-bar-2 {
+    transform: translate3d(0, -5px, 0) scaleY(1.28);
+    transition-delay: 55ms;
+  }
+  .ssp-service-card:hover .ssp-svc-bar-3 {
+    transform: translate3d(0, -7px, 0) scaleY(1.38);
+    transition-delay: 110ms;
+  }
+
+  /* Maintenance: brush sweeps across tilted panel glass */
+  .ssp-service-card:hover .ssp-svc-brush {
+    transform: translate3d(26px, -11px, 0);
+  }
+
+  /* Upgrading: lithium charge bars light sequentially & arrow lifts */
+  .ssp-service-card:hover .ssp-svc-rise {
+    transform: translate3d(0, -7px, 0);
+  }
+
+  /* Dismantling: padded solar trolley glides smoothly forward */
+  .ssp-service-card:hover .ssp-svc-roll {
+    transform: translate3d(8px, 0, 0);
+  }
+}
+
+@media (forced-colors: active) {
+  .ssp-editorial-card,
+  .ssp-floating-card {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Daytime celestial elements only (strict light mode) */
+.ssp-sky-night {
+  display: none;
+}
+
+/* Sharp architectural 0px corners with solid high-contrast ink borders */
+.ssp-editorial-card {
+  border-radius: 0px;
+}
+
+.ssp-floating-card {
+  border-radius: 0px;
+  border: 1.5px solid var(--solar-ink);
+  background-color: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 22px 44px -18px rgb(0 0 0 / 0.22);
+}
+
+/* Keep brand logo mark high-contrast across header and footer */
+.ssp-home-header .ssp-site-logo-mark,
+footer .ssp-site-logo-mark {
+  fill: var(--solar-logo-mark);
+}
+
+.ssp-logo-mark-orange {
+  color: var(--solar-cta);
 }
