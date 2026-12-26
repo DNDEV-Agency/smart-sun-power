@@ -93,12 +93,12 @@ export function HeroSolarSceneMobileSvg({
 
         {/* Scroll-driven drifting clouds */}
         <motion.g style={{ x: cloudsX }}>
-          <g opacity="0.9">
+          <g>
             <rect x="18" y="28" width="32" height="6.2" rx="3.1" fill="var(--solar-cloud)" />
             <circle cx="29" cy="28" r="5.5" fill="var(--solar-cloud)" />
             <circle cx="40" cy="29" r="4.2" fill="var(--solar-cloud)" />
           </g>
-          <g opacity="0.82">
+          <g>
             <rect x="104" y="16" width="32" height="6" rx="3" fill="var(--solar-cloud)" />
             <circle cx="116" cy="16" r="5.4" fill="var(--solar-cloud)" />
             <circle cx="127" cy="17" r="4.1" fill="var(--solar-cloud)" />
@@ -450,12 +450,12 @@ export function HeroSolarSceneSvg({
 
         {/* Scroll-driven drifting clouds */}
         <motion.g style={{ x: cloudsX }}>
-          <g opacity="0.9">
+          <g>
             <rect x="24" y="16" width="26" height="5.2" rx="2.6" fill="var(--solar-cloud)" />
             <circle cx="33" cy="16" r="4.6" fill="var(--solar-cloud)" />
             <circle cx="42" cy="17" r="3.6" fill="var(--solar-cloud)" />
           </g>
-          <g opacity="0.82">
+          <g>
             <rect x="172" y="12" width="28" height="5.5" rx="2.75" fill="var(--solar-cloud)" />
             <circle cx="182" cy="12" r="5" fill="var(--solar-cloud)" />
             <circle cx="192" cy="13" r="3.8" fill="var(--solar-cloud)" />
@@ -771,12 +771,12 @@ export function ResidentialSolarSceneSvg({
       {/* Parallax Layer 1: Sky */}
       <motion.g style={{ y: skyY }}>
         <motion.g style={{ x: cloudsX }}>
-          <g opacity="0.9">
+          <g>
             <rect x="24" y="18" width="26" height="5.5" rx="2.75" fill="var(--solar-cloud)" />
             <circle cx="33" cy="18" r="4.8" fill="var(--solar-cloud)" />
             <circle cx="42" cy="19" r="3.6" fill="var(--solar-cloud)" />
           </g>
-          <g opacity="0.85">
+          <g>
             <rect x="228" y="14" width="28" height="5.5" rx="2.75" fill="var(--solar-cloud)" />
             <circle cx="238" cy="14" r="5" fill="var(--solar-cloud)" />
             <circle cx="247" cy="15" r="3.8" fill="var(--solar-cloud)" />
@@ -966,7 +966,7 @@ export function CommercialSolarSceneSvg({
       {/* Parallax Layer 1: Sky */}
       <motion.g style={{ y: skyY }}>
         <motion.g style={{ x: cloudsX }}>
-          <g opacity="0.9">
+          <g>
             <rect x="28" y="20" width="26" height="5.5" rx="2.75" fill="var(--solar-cloud)" />
             <circle cx="38" cy="20" r="4.8" fill="var(--solar-cloud)" />
             <circle cx="46" cy="21" r="3.6" fill="var(--solar-cloud)" />

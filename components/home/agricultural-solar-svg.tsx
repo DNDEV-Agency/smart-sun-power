@@ -49,7 +49,7 @@ export function AgriculturalSolarSvg({
       <motion.g style={{ y: skyY }}>
         {/* Scroll-driven drifting cloud */}
         <motion.g style={{ x: cloudsX }}>
-          <g opacity="0.9">
+          <g>
             <rect x="22" y="18" width="28" height="6" rx="3" fill="var(--solar-cloud)" />
             <circle cx="32" cy="18" r="5" fill="var(--solar-cloud)" />
             <circle cx="41" cy="19" r="3.8" fill="var(--solar-cloud)" />

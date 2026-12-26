@@ -60,7 +60,7 @@ export function ServicesSection() {
               <div
                 className={
                   mode === "illustrations"
-                    ? "ssp-editorial-card relative aspect-square w-full overflow-hidden rounded-none border-[1.5px] border-[var(--solar-ink)] bg-transparent p-3 transition-transform duration-200 group-hover:-translate-y-0.5"
+                    ? "ssp-editorial-card relative aspect-square w-full overflow-hidden rounded-none border-[1.5px] border-[var(--solar-ink)] bg-[var(--solar-canvas)] p-3 transition-transform duration-200 group-hover:-translate-y-0.5"
                     : "relative aspect-square w-full overflow-hidden rounded-none bg-transparent p-0"
                 }
               >
