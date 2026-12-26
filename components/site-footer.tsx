@@ -50,8 +50,8 @@ export function SiteFooter() {
     >
       <FooterReveal className="mx-auto max-w-7xl px-4 pt-12 pb-6 sm:px-6 lg:px-8 lg:pt-16 lg:pb-8">
         <div className="flex flex-col gap-10">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="flex flex-col gap-5 md:col-span-4">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="flex min-w-0 flex-col gap-5 md:col-span-4">
             <div className="flex flex-col gap-2">
               <Link
                 href="/"
@@ -95,7 +95,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
+          <div className="grid min-w-0 grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
             <div className="flex flex-col gap-3.5">
               <h3 className="text-sm font-semibold tracking-[-0.01em] text-[var(--solar-ink)]">
                 {t("servicesHeading")}

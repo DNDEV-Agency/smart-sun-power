@@ -16,6 +16,360 @@ interface SceneParallaxProps {
 // - Calm DC energy flow pulses into battery cabinets
 // - Minimal solid sun (no halo, no ring, no rays) & scroll-driven birds/clouds parallax
 
+export function HeroSolarSceneMobileSvg({
+  className,
+  skyY = 0,
+  hillsY = 0,
+  birdsX = 0,
+  cloudsX = 0,
+}: { className?: string } & SceneParallaxProps) {
+  const prefersReducedMotion = useReducedMotion()
+
+  return (
+    <svg
+      viewBox="0 -14 220 174"
+      preserveAspectRatio="xMidYMax meet"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Animated solar-powered Pakistani home, battery storage, commercial building, and electric van"
+      className={cn("block h-auto w-full overflow-visible", className)}
+    >
+      <defs>
+        <linearGradient id="ssp-hero-m-panel-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#0b2f75" />
+          <stop offset="52%" stopColor="#1753c8" />
+          <stop offset="100%" stopColor="#2b7fff" />
+        </linearGradient>
+        <linearGradient id="ssp-hero-m-glint-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#fff6cc" stopOpacity="0" />
+          <stop offset="50%" stopColor="#fff6cc" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#fff6cc" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id="ssp-hero-m-home-panels-clip">
+          <path d="M39 104 L49 92 H60 L50 104 Z M55 104 L65 92 H76 L66 104 Z M71 104 L81 92 H92 L82 104 Z M87 104 L97 92 H105 L95 104 Z" />
+        </clipPath>
+        <clipPath id="ssp-hero-m-comm-panels-clip">
+          <path d="M132 76 L141 65 H155 L146 76 Z M150 76 L159 65 H173 L164 76 Z M168 76 L177 65 H191 L182 76 Z M186 76 L195 65 H204 L195 76 Z" />
+        </clipPath>
+      </defs>
+
+      {/* Parallax Layer 1: Sky (minimal sun / moon + stars + scroll-driven clouds & birds) */}
+      <motion.g style={{ y: skyY }}>
+        <g className="ssp-sky-day">
+          <g transform="translate(174 22)">
+            <motion.circle
+              cx="0"
+              cy="0"
+              r="16"
+              fill="var(--solar-svg-accent)"
+              initial={prefersReducedMotion ? false : { y: 145, scale: 0.92 }}
+              animate={{ y: 0, scale: 1 }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.1 }
+              }
+            />
+          </g>
+        </g>
+
+        <g className="ssp-sky-night">
+          <circle cx="28" cy="14" r="1.4" fill="var(--solar-hero-svg-line)" className="ssp-twinkle-1" />
+          <circle cx="64" cy="30" r="1.1" fill="#ffffff" className="ssp-twinkle-2" />
+          <circle cx="96" cy="8" r="1.3" fill="var(--solar-hero-svg-line)" className="ssp-twinkle-3" />
+          <circle cx="132" cy="24" r="1" fill="#ffffff" className="ssp-twinkle-1" />
+          <circle cx="202" cy="16" r="1.3" fill="var(--solar-hero-svg-line)" className="ssp-twinkle-3" />
+          <g transform="translate(174 22)">
+            <circle cx="0" cy="0" r="28" fill="var(--solar-hero-svg-line)" fillOpacity="0.1" />
+            <g className="ssp-moon-float">
+              <path
+                d="M6.5 -11 A12 12 0 1 0 12 7.5 A9.4 9.4 0 1 1 6.5 -11 Z"
+                fill="var(--solar-hero-svg-line)"
+              />
+            </g>
+          </g>
+        </g>
+
+        {/* Scroll-driven drifting clouds */}
+        <motion.g style={{ x: cloudsX }}>
+          <g opacity="0.9">
+            <rect x="18" y="28" width="32" height="6.2" rx="3.1" fill="var(--solar-cloud)" />
+            <circle cx="29" cy="28" r="5.5" fill="var(--solar-cloud)" />
+            <circle cx="40" cy="29" r="4.2" fill="var(--solar-cloud)" />
+          </g>
+          <g opacity="0.82">
+            <rect x="104" y="16" width="32" height="6" rx="3" fill="var(--solar-cloud)" />
+            <circle cx="116" cy="16" r="5.4" fill="var(--solar-cloud)" />
+            <circle cx="127" cy="17" r="4.1" fill="var(--solar-cloud)" />
+          </g>
+        </motion.g>
+
+        {/* Scroll-driven flying birds */}
+        <motion.g style={{ x: birdsX }}>
+          <path
+            d="M82 46 Q85 42.5 88 46 Q91 42.5 94 46"
+            fill="none"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity="0.85"
+          />
+          <path
+            d="M96 38 Q98.5 35 101 38 Q103.5 35 106 38"
+            fill="none"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity="0.75"
+          />
+        </motion.g>
+      </motion.g>
+
+      {/* Parallax Layer 2: Layered rolling hills tapered cleanly to horizon y = 160 */}
+      <motion.g style={{ y: hillsY }}>
+        <path
+          d="M0 160 Q28 112 62 126 Q98 140 132 104 Q166 78 198 110 Q212 126 220 160 Z"
+          fill="var(--solar-hill)"
+        />
+        <path
+          d="M36 160 Q78 122 126 134 Q172 146 206 116 Q216 108 220 160 Z"
+          fill="var(--solar-hill-mid)"
+        />
+      </motion.g>
+
+      {/* Grounded horizon line */}
+      <line
+        x1="-10"
+        y1="160"
+        x2="230"
+        y2="160"
+        stroke="var(--solar-floor)"
+        strokeWidth="1.5"
+      />
+
+      {/* Grounded Foreground Layer pinned flush at y = 160 */}
+      <g>
+        {/* Wind turbine on left ridge */}
+        <g>
+          <path d="M18 160 L19.2 78 H20.8 L22 160 Z" fill="var(--solar-svg-ink)" />
+          <g transform="translate(20 78)">
+            <g>
+              <path d="M0 0 L-1.4 -19 L0 -21.5 L1.4 -19 Z" fill="var(--solar-svg-ink)" />
+              <path d="M0 0 L16.5 9.5 L18.5 11 L15 11.7 Z" fill="var(--solar-svg-ink)" />
+              <path d="M0 0 L-16.5 9.5 L-18.5 11 L-15 11.7 Z" fill="var(--solar-svg-ink)" />
+              <circle cx="0" cy="0" r="2.5" fill="var(--solar-svg-accent)" />
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 0 0"
+                to="360 0 0"
+                dur="24s"
+                repeatCount="indefinite"
+              />
+            </g>
+          </g>
+        </g>
+
+        {/* Commercial solar building (back-right) */}
+        <g>
+          <path
+            d="M126 160 V76 H206 V160 Z"
+            fill="var(--solar-svg-fill)"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <rect
+            x="126"
+            y="88"
+            width="80"
+            height="6.5"
+            fill="var(--solar-svg-accent)"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1.35"
+          />
+          <rect x="135" y="102" width="62" height="13" fill="var(--solar-svg-ink)" opacity="0.9" />
+          <path d="M151 102 V115 M166 102 V115 M181 102 V115" stroke="var(--solar-svg-fill)" strokeOpacity="0.45" strokeWidth="1" />
+          <rect x="135" y="122" width="62" height="13" fill="var(--solar-svg-ink)" opacity="0.9" />
+          <path d="M151 122 V135 M166 122 V135 M181 122 V135" stroke="var(--solar-svg-fill)" strokeOpacity="0.45" strokeWidth="1" />
+          <rect
+            x="148"
+            y="142"
+            width="16"
+            height="18"
+            fill="var(--solar-hill)"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1.35"
+          />
+
+          {/* Commercial Sapphire Photovoltaic Array */}
+          <g>
+            {[132, 150, 168, 186].map((x, i) => (
+              <path
+                key={x}
+                d={`M${x} 76 L${x + 9} 65 H${i === 3 ? x + 18 : x + 23} L${i === 3 ? x + 9 : x + 14} 76 Z`}
+                fill="url(#ssp-hero-m-panel-grad)"
+                stroke="#071d4a"
+                strokeWidth="1.15"
+                strokeLinejoin="round"
+              />
+            ))}
+            <path
+              d="M137 70.5 H199 M143 65 L134 76 M161 65 L152 76 M179 65 L170 76 M197 65 L188 76"
+              stroke="var(--solar-panel-grid)"
+              strokeOpacity="0.65"
+              strokeWidth="0.75"
+            />
+            <g clipPath="url(#ssp-hero-m-comm-panels-clip)">
+              <rect
+                x="126"
+                y="64"
+                width="24"
+                height="14"
+                fill="url(#ssp-hero-m-glint-grad)"
+                transform="skewX(-24)"
+                className="ssp-panel-shimmer"
+                style={{ animationDelay: "1.1s" }}
+              />
+            </g>
+          </g>
+        </g>
+
+        {/* Framing tree on far right */}
+        <g>
+          <rect x="210.8" y="128" width="2.4" height="32" fill="var(--solar-hill-mid)" />
+          <circle cx="212" cy="124" r="10.5" fill="var(--solar-hill-mid)" />
+        </g>
+
+        {/* Residential solar home (front-left) */}
+        <g>
+          <path
+            d="M34 160 V104 H108 V160 Z"
+            fill="var(--solar-svg-fill)"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M30 104 H112 V110 H30 Z"
+            fill="var(--solar-svg-accent)"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+          <rect x="42" y="119" width="22" height="16" fill="var(--solar-svg-ink)" opacity="0.9" />
+          <path d="M53 119 V135" stroke="var(--solar-svg-fill)" strokeWidth="1" />
+          <rect
+            x="70"
+            y="120"
+            width="14"
+            height="40"
+            fill="var(--solar-svg-accent)"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1.35"
+          />
+          <rect x="89" y="119" width="13" height="16" fill="var(--solar-svg-ink)" opacity="0.9" />
+
+          {/* Residential Sapphire Photovoltaic Panels */}
+          <g>
+            {[39, 55, 71, 87].map((x, i) => (
+              <path
+                key={x}
+                d={`M${x} 104 L${x + 10} 92 H${i === 3 ? x + 18 : x + 21} L${i === 3 ? x + 8 : x + 11} 104 Z`}
+                fill="url(#ssp-hero-m-panel-grad)"
+                stroke="#071d4a"
+                strokeWidth="1.15"
+                strokeLinejoin="round"
+              />
+            ))}
+            <path
+              d="M44 98 H100 M50 92 L40 104 M66 92 L56 104 M82 92 L72 104 M98 92 L88 104"
+              stroke="var(--solar-panel-grid)"
+              strokeOpacity="0.65"
+              strokeWidth="0.75"
+            />
+            <g clipPath="url(#ssp-hero-m-home-panels-clip)">
+              <rect
+                x="34"
+                y="90"
+                width="20"
+                height="16"
+                fill="url(#ssp-hero-m-glint-grad)"
+                transform="skewX(-24)"
+                className="ssp-panel-shimmer"
+              />
+            </g>
+          </g>
+        </g>
+
+        {/* Animated DC Energy Flow Conduit: Home -> Battery */}
+        <path
+          d="M108 149 H114"
+          stroke="var(--solar-svg-accent)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeOpacity="0.35"
+        />
+        <path
+          d="M108 149 H114"
+          stroke="var(--solar-pulse)"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeDasharray="3 4"
+          className="ssp-energy-flow"
+        />
+
+        {/* Lithium battery storage cabinet */}
+        <g>
+          <rect
+            x="114"
+            y="132"
+            width="18"
+            height="28"
+            rx="1.8"
+            fill="var(--solar-svg-fill)"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1.6"
+          />
+          <rect x="117.5" y="137" width="11" height="5" rx="1" fill="var(--solar-panel-deep)" />
+          <rect x="119" y="147" width="8" height="6" rx="1" fill="var(--solar-pulse)">
+            <animate
+              attributeName="opacity"
+              values="1;0.4;1"
+              dur="4.5s"
+              repeatCount="indefinite"
+            />
+          </rect>
+        </g>
+
+        {/* Compact electric service van */}
+        <g>
+          <path
+            d="M168 156 V146 Q168 142 172 142 H192 Q196 142 199 147 L204 149 V156 Z"
+            fill="var(--solar-svg-accent)"
+            stroke="var(--solar-svg-ink)"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path d="M174 144.5 H191 L195 149 H174 Z" fill="var(--solar-panel-deep)" />
+          <rect x="171" y="150" width="11" height="3.2" fill="var(--solar-svg-fill)" />
+          <g transform="translate(177 156.5)">
+            <circle cx="0" cy="0" r="3.8" fill="var(--solar-svg-ink)" />
+            <circle cx="0" cy="0" r="1.5" fill="var(--solar-svg-fill)" />
+          </g>
+          <g transform="translate(196 156.5)">
+            <circle cx="0" cy="0" r="3.8" fill="var(--solar-svg-ink)" />
+            <circle cx="0" cy="0" r="1.5" fill="var(--solar-svg-fill)" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  )
+}
+
 export function HeroSolarSceneSvg({
   className,
   skyY = 0,

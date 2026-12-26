@@ -205,7 +205,7 @@ export function ProductDetailClient({
           ]}
         />
 
-        <div className="grid gap-8 md:grid-cols-12 md:items-start lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start lg:gap-12">
           {/* Interactive multi-image gallery powered by shadcn Carousel */}
           <div className="flex min-w-0 flex-col gap-3 md:sticky md:top-20 md:col-span-6 lg:col-span-7">
             <ViewTransition name={`product-image-${product.slug}`}>

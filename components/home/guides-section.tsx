@@ -29,14 +29,14 @@ export function GuidesSection() {
   return (
     <section className="ssp-deferred-section w-full overflow-x-clip bg-background text-foreground">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
           <h2 className="text-[30px] leading-[1.06] font-semibold tracking-[-0.04em] text-foreground sm:text-[38px] lg:text-[42px] rtl:font-[family-name:var(--font-urdu)] rtl:leading-[1.35] rtl:tracking-normal">
             {t("blogTitle")}
           </h2>
 
           <Link
             href="/blog"
-            className="inline-flex h-10 items-center gap-2 rounded-full border-[1.5px] border-foreground bg-transparent px-4 text-sm font-semibold text-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-foreground hover:text-background active:scale-[0.97]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-foreground bg-transparent px-4 text-sm font-semibold text-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-foreground hover:text-background active:scale-[0.97] sm:h-10 sm:w-auto"
           >
             <span>{tCommon("viewAll")}</span>
             <ArrowRightIcon
@@ -54,7 +54,7 @@ export function GuidesSection() {
               style={{
                 backgroundColor: GUIDE_BG_TOKENS[idx % GUIDE_BG_TOKENS.length],
               }}
-              className="group relative flex h-full min-h-[300px] flex-col justify-between overflow-hidden rounded-none border-[1.5px] border-[var(--solar-ink)] text-[var(--solar-ink)] transition-[transform,box-shadow] duration-200 ease-[var(--ease-out)] hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgb(0_0_0/0.26)] sm:min-h-[340px]"
+              className="group relative flex h-full min-h-[300px] min-w-0 flex-col justify-between overflow-hidden rounded-none border-[1.5px] border-[var(--solar-ink)] text-[var(--solar-ink)] transition-[transform,box-shadow] duration-200 ease-[var(--ease-out)] hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgb(0_0_0/0.26)] sm:min-h-[340px]"
             >
               {mode === "images" && (
                 <div className="aspect-[16/10] w-full">
@@ -87,7 +87,7 @@ export function GuidesSection() {
                 <div className="relative z-10">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--solar-ink)] px-4.5 text-sm font-semibold text-white transition-[transform,opacity] duration-150 ease-[var(--ease-out)] hover:opacity-85 active:scale-[0.97]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--solar-ink)] px-4.5 text-sm font-semibold text-white transition-[transform,opacity] duration-150 ease-[var(--ease-out)] hover:opacity-85 active:scale-[0.97] sm:h-10 sm:w-auto"
                   >
                     <span>{tCommon("readMore")}</span>
                     <ArrowRightIcon

@@ -83,12 +83,12 @@ export default async function ContactPage({
         </ActionGroup>
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-7">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="min-w-0 lg:col-span-7">
           <ContactForm />
         </div>
 
-        <div className="flex flex-col gap-10 lg:col-span-5 lg:border-s lg:border-border lg:ps-10">
+        <div className="flex min-w-0 flex-col gap-10 lg:col-span-5 lg:border-s lg:border-border lg:ps-10">
           <section className="flex flex-col gap-4">
             <h2 className="text-lg font-[450] tracking-[-0.02em] text-foreground sm:text-xl rtl:font-medium rtl:tracking-normal">
               {typedLocale === "ur" ? "براہِ راست رابطہ" : "Direct Channels"}

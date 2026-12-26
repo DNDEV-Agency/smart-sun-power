@@ -40,7 +40,7 @@ export async function ReviewsSection({ locale }: { locale: AppLocale }) {
       className="ssp-deferred-section w-full overflow-x-clip text-[var(--solar-ink)]"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-20">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <h2 className="inline-flex flex-wrap items-center gap-3 text-[28px] leading-[1.06] font-semibold tracking-[-0.04em] text-[var(--solar-ink)] sm:text-[38px] lg:text-[42px] rtl:font-[family-name:var(--font-urdu)] rtl:leading-[1.35] rtl:tracking-normal">
             <GoogleColorIcon className="size-7 shrink-0 sm:size-8" />
             <span>
@@ -51,7 +51,7 @@ export async function ReviewsSection({ locale }: { locale: AppLocale }) {
 
           <Link
             href="/reviews"
-            className="inline-flex h-10 items-center gap-2 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-transparent px-4 text-sm font-semibold text-[var(--solar-ink)] transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-ink)] hover:text-[var(--solar-band-bg)] active:scale-[0.97]"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-transparent px-4 text-sm font-semibold text-[var(--solar-ink)] transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-ink)] hover:text-[var(--solar-band-bg)] active:scale-[0.97] sm:h-10 sm:w-auto"
           >
             <span>{tCommon("viewAll")}</span>
             <ArrowRightIcon
@@ -65,7 +65,7 @@ export async function ReviewsSection({ locale }: { locale: AppLocale }) {
           {topReviews.map((review) => (
             <article
               key={review.id}
-              className="ssp-floating-card flex h-full flex-col justify-between gap-6 p-6 sm:p-7"
+              className="ssp-floating-card flex h-full min-w-0 flex-col justify-between gap-6 p-6 sm:p-7"
             >
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-2">

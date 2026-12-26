@@ -183,8 +183,8 @@ export function ReviewsClient() {
 
       <Separator />
 
-      <section className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
+      <section className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="min-w-0 lg:col-span-5">
           <h2 className="text-[28px] leading-[1.08] font-[450] tracking-[-0.035em] text-foreground sm:text-[34px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
             {t("writeReviewTitle")}
           </h2>
@@ -193,10 +193,10 @@ export function ReviewsClient() {
         <form
           onSubmit={form.handleSubmit(onSubmit)}
           noValidate
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
         >
           <FieldGroup>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.customerName}>
                 <FieldLabel htmlFor="review-name">
                   {locale === "ur" ? "آپ کا نام" : "Your Name"}

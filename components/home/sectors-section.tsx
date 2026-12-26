@@ -83,16 +83,62 @@ function SectorBand({
       ref={ref}
       style={{ backgroundColor: "var(--solar-band-bg)" }}
       className={cn(
-        "relative flex min-h-[72dvh] w-full flex-col justify-start overflow-hidden sm:min-h-[78dvh] lg:min-h-[82dvh]",
+        "relative flex w-full flex-col justify-start overflow-hidden sm:min-h-[76dvh] lg:min-h-[82dvh]",
+        mode === "images" ? "min-h-[420px]" : "min-h-0",
         !isLast && "border-b border-[var(--solar-floor)]"
       )}
     >
-      {/* Giant scene anchored flush to bottom floor edge */}
-      {mode === "illustrations" ? (
+      {mode === "images" && (
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <EditorialPhotoPlaceholder
+            tone={SECTOR_TONES[solution.slug] ?? "yellow"}
+          />
+        </div>
+      )}
+
+      {/* Floating elevated copy card with gentle parallax depth */}
+      <div
+        className={cn(
+          "relative z-10 mx-auto w-full max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 sm:pb-64 lg:px-8 lg:pt-16 lg:pb-24",
+          mode === "images" ? "pb-12" : "pb-4"
+        )}
+      >
+        <motion.div
+          style={{ y: cardY }}
+          className={cn(
+            "ssp-floating-card flex w-full max-w-[460px] flex-col gap-4 p-6 sm:p-8",
+            isReversed && "lg:ms-auto"
+          )}
+        >
+          <h3 className="text-[26px] leading-[1.08] font-semibold tracking-[-0.035em] text-foreground sm:text-[32px] rtl:font-[family-name:var(--font-urdu)] rtl:leading-[1.35] rtl:tracking-normal">
+            {title}
+          </h3>
+
+          <p className="text-[15px] leading-relaxed text-foreground/85 sm:text-[15.5px]">
+            {getLocalized(solution.summary, locale)}
+          </p>
+
+          <div className="pt-1">
+            <Link
+              href={`/services/${solution.slug}`}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--solar-cta)] px-5 text-sm font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
+            >
+              <span>{viewDetailsLabel}</span>
+              <ArrowRightIcon
+                className="size-4 rtl:rotate-180"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Giant scene anchored flush to bottom floor edge (flows naturally on mobile) */}
+      {mode === "illustrations" && (
         <div
           className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end",
-            isReversed ? "justify-start" : "justify-end"
+            "pointer-events-none relative z-0 mt-auto flex w-full items-end sm:absolute sm:inset-x-0 sm:bottom-0",
+            isReversed ? "sm:justify-start" : "sm:justify-end"
           )}
         >
           <div className="w-full max-w-[1180px] lg:w-[74%]">
@@ -124,45 +170,7 @@ function SectorBand({
             )}
           </div>
         </div>
-      ) : (
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <EditorialPhotoPlaceholder
-            tone={SECTOR_TONES[solution.slug] ?? "yellow"}
-          />
-        </div>
       )}
-
-      {/* Floating elevated copy card with gentle parallax depth */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-10 pb-52 sm:px-6 sm:pt-14 sm:pb-72 lg:px-8 lg:pt-16 lg:pb-24">
-        <motion.div
-          style={{ y: cardY }}
-          className={cn(
-            "ssp-floating-card flex w-full max-w-[460px] flex-col gap-4 p-6 sm:p-8",
-            isReversed && "lg:ms-auto"
-          )}
-        >
-          <h3 className="text-[26px] leading-[1.08] font-semibold tracking-[-0.035em] text-foreground sm:text-[32px] rtl:font-[family-name:var(--font-urdu)] rtl:leading-[1.35] rtl:tracking-normal">
-            {title}
-          </h3>
-
-          <p className="text-[15px] leading-relaxed text-foreground/85 sm:text-[15.5px]">
-            {getLocalized(solution.summary, locale)}
-          </p>
-
-          <div className="pt-1">
-            <Link
-              href={`/services/${solution.slug}`}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--solar-cta)] px-5 text-sm font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97]"
-            >
-              <span>{viewDetailsLabel}</span>
-              <ArrowRightIcon
-                className="size-4 rtl:rotate-180"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-        </motion.div>
-      </div>
     </article>
   )
 }

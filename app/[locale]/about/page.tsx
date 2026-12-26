@@ -96,7 +96,7 @@ export default async function AboutPage({
       </Reveal>
 
       <Reveal>
-        <section className="grid gap-6 md:grid-cols-12 md:gap-8">
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
           <h2 className="text-xl font-[450] tracking-[-0.025em] text-foreground sm:text-2xl md:col-span-4 rtl:font-medium rtl:tracking-normal">
             {t("missionTitle")}
           </h2>
@@ -109,7 +109,7 @@ export default async function AboutPage({
       <Separator />
 
       <Reveal>
-        <section className="grid gap-6 md:grid-cols-12 md:gap-8">
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
           <h2 className="text-xl font-[450] tracking-[-0.025em] text-foreground sm:text-2xl md:col-span-4 rtl:font-medium rtl:tracking-normal">
             {t("standardsTitle")}
           </h2>
@@ -133,7 +133,7 @@ export default async function AboutPage({
       <Separator />
 
       <Reveal>
-        <section className="grid gap-6 md:grid-cols-12 md:gap-8">
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-8">
           <h2 className="text-xl font-[450] tracking-[-0.025em] text-foreground sm:text-2xl md:col-span-4 rtl:font-medium rtl:tracking-normal">
             {t("brandsTitle")}
           </h2>

@@ -172,6 +172,8 @@
     @apply font-sans;
     -webkit-tap-highlight-color: transparent;
     scrollbar-gutter: stable;
+    scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
   a,
   button,

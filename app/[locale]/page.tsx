@@ -111,7 +111,7 @@ export default async function HomePage({
 
         <HomeEquipmentBar />
 
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-3.5 gap-y-10 sm:gap-x-5 lg:grid-cols-4">
           {curatedProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

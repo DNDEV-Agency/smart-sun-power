@@ -130,8 +130,8 @@ export default async function ServiceDetailPage({
         ]}
       />
 
-      <div className="grid gap-8 md:grid-cols-12 md:items-start lg:gap-12">
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted md:col-span-6">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start lg:gap-12">
+        <div className="relative aspect-[16/10] w-full min-w-0 overflow-hidden bg-muted md:col-span-6">
           <ProductImage
             src={service.image}
             alt={title}
@@ -143,7 +143,7 @@ export default async function ServiceDetailPage({
           />
         </div>
 
-        <div className="flex flex-col gap-5 md:col-span-6">
+        <div className="flex min-w-0 flex-col gap-5 md:col-span-6">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary" className="tabular-nums">
               {service.startingPricePkr === 0
@@ -216,7 +216,7 @@ export default async function ServiceDetailPage({
             value: "steps",
             label: t("process"),
             content: (
-              <div className="grid gap-y-8 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-border">
+              <div className="grid grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-border">
                 {service.steps.map((step, idx) => (
                   <div
                     key={step.title.en}
@@ -281,7 +281,7 @@ export default async function ServiceDetailPage({
             />
           </Button>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {otherServices.map((other) => (
             <Button
               key={other.slug}

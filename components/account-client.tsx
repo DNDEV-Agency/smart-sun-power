@@ -239,8 +239,8 @@ export function AccountClient() {
           ]}
         />
 
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="flex flex-col gap-6 lg:col-span-7">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
             <h1 className="text-[32px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[42px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
               {t("signInPromptTitle")}
             </h1>
@@ -248,7 +248,7 @@ export function AccountClient() {
               {t("signInPromptDesc")}
             </p>
 
-            <div className="grid gap-6 border-y border-border py-6 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 border-y border-border py-6 sm:grid-cols-3">
               <div className="flex flex-col gap-1.5">
                 <TruckIcon className="size-5 text-foreground" aria-hidden="true" />
                 <span className="text-sm font-medium text-foreground">
@@ -781,7 +781,7 @@ function AccountDashboard({
               </EmptyContent>
             </Empty>
           ) : (
-            <div className="grid gap-6 border-t border-border pt-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2">
               {addresses.map((addr) => (
                 <div
                   key={addr.id}
@@ -886,7 +886,7 @@ function AccountDashboard({
               </EmptyContent>
             </Empty>
           ) : (
-            <div className="grid gap-6 border-t border-border pt-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-2 lg:grid-cols-3">
               {paymentMethods.map((pm) => {
                 const Icon = getPaymentIcon(pm.type)
                 return (
@@ -1054,7 +1054,7 @@ function AccountDashboard({
               className="flex flex-col gap-6"
             >
               <FieldGroup>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field data-invalid={!!pErrors.fullName}>
                     <FieldLabel htmlFor="prof-name">
                       {tCheckout("fullName")}
@@ -1095,7 +1095,7 @@ function AccountDashboard({
                   <FieldError errors={[pErrors.email]} />
                 </Field>
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Controller
                     control={profileForm.control}
                     name="province"
@@ -1169,7 +1169,7 @@ function AccountDashboard({
             className="flex flex-col gap-5"
           >
             <FieldGroup>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field data-invalid={!!aErrors.label}>
                   <FieldLabel htmlFor="addr-label">
                     {t("addressLabel")}
@@ -1194,7 +1194,7 @@ function AccountDashboard({
                   <FieldError errors={[aErrors.fullName]} />
                 </Field>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field data-invalid={!!aErrors.phone}>
                   <FieldLabel htmlFor="addr-phone">
                     {tCheckout("phone")}

@@ -26,20 +26,21 @@ export function ServicesSection() {
       className="ssp-deferred-section w-full overflow-x-clip text-[var(--solar-ink)]"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <h2 className="text-[30px] leading-[1.06] font-semibold tracking-[-0.04em] text-[var(--solar-ink)] sm:text-[38px] lg:text-[42px] rtl:font-[family-name:var(--font-urdu)] rtl:leading-[1.35] rtl:tracking-normal">
             {t("servicesTitle")}
           </h2>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center">
             <CalBookingButton
               label={tCommon("bookConsultation")}
               size="default"
-              className="bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] shadow-none hover:bg-[var(--solar-cta-hover)]"
+              fit="mobileFull"
+              className="h-11 bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] shadow-none hover:bg-[var(--solar-cta-hover)] sm:h-10"
             />
             <Link
               href="/services"
-              className="inline-flex h-10 items-center gap-2 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-transparent px-4 text-sm font-semibold text-[var(--solar-ink)] transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-ink)] hover:text-[var(--solar-soft-bg)] active:scale-[0.97]"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-transparent px-4 text-sm font-semibold text-[var(--solar-ink)] transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-ink)] hover:text-[var(--solar-soft-bg)] active:scale-[0.97] sm:h-10 sm:w-auto"
             >
               <span>{tCommon("viewAll")}</span>
               <ArrowRightIcon

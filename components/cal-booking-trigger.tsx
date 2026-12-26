@@ -86,12 +86,19 @@ export function CalInlineEmbed() {
     return `Assalam-o-Alaikum Smart Sun Power! I'd like a free solar consultation.\n\n• City: ${city}\n• Monthly Electricity Bill: ${bill}\n• Need: ${need}`
   }, [locale, city, bill, need])
 
-  const [text, setText] = React.useState(template)
-  React.useEffect(() => setText(template), [template])
+  const [textOverride, setTextOverride] = React.useState<{
+    template: string
+    value: string
+  } | null>(null)
+  const text =
+    textOverride && textOverride.template === template
+      ? textOverride.value
+      : template
+  const setText = (value: string) => setTextOverride({ template, value })
 
   return (
-    <div className="grid overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-12">
-      <div className="flex flex-col justify-between gap-6 border-b border-border bg-muted/40 p-6 sm:p-8 lg:col-span-5 lg:border-e lg:border-b-0">
+    <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-12">
+      <div className="flex min-w-0 flex-col justify-between gap-6 border-b border-border bg-muted/40 p-6 sm:p-8 lg:col-span-5 lg:border-e lg:border-b-0">
         <div className="flex flex-col gap-3">
           <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground">
             {locale === "ur"
@@ -138,7 +145,7 @@ export function CalInlineEmbed() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-5 p-6 sm:p-8 lg:col-span-7">
+      <div className="flex min-w-0 flex-col gap-5 p-6 sm:p-8 lg:col-span-7">
         <div className="flex flex-wrap gap-2">
           {["Bahria Town Karachi", "Islamabad / Rawalpindi", "Lahore"].map((c) => (
             <button
@@ -206,7 +213,8 @@ export function CalInlineEmbed() {
 
         <Button
           size="xl"
-          className="w-fit"
+          fit="mobileFull"
+          className="sm:w-fit"
           render={
             <a
               href={buildWhatsAppUrl(text)}

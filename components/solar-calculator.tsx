@@ -92,8 +92,8 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="flex flex-col">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-0">
-        <div className="flex flex-col gap-7 py-2 lg:col-span-6 lg:py-4 lg:pe-10">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
+        <div className="flex min-w-0 flex-col gap-7 py-2 lg:col-span-6 lg:py-4 lg:pe-10">
           <Field>
             <div className="flex items-center justify-between gap-2">
               <FieldLabel className="text-[15px] font-semibold">

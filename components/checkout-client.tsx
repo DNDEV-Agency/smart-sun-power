@@ -355,10 +355,10 @@ export function CheckoutClient() {
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         noValidate
-        className="grid gap-12 lg:grid-cols-12 lg:items-start"
+        className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start"
       >
         {/* Left: delivery + payment */}
-        <div className="flex flex-col gap-10 lg:col-span-7">
+        <div className="flex min-w-0 flex-col gap-10 lg:col-span-7">
           {!isAuthenticated && (
             <Alert>
               <UserCheckIcon aria-hidden="true" />
@@ -396,7 +396,7 @@ export function CheckoutClient() {
                   {t("savedAddressesTitle")}
                 </h2>
               </div>
-              <div className="grid gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {addresses.map((addr) => {
                   const active = activeAddressId === addr.id
                   return (
@@ -456,7 +456,7 @@ export function CheckoutClient() {
               {t("contactHeading")}
             </h2>
             <FieldGroup>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field data-invalid={!!errors.fullName}>
                   <FieldLabel htmlFor="checkout-name">
                     {t("fullName")}
@@ -502,7 +502,7 @@ export function CheckoutClient() {
                 <FieldError errors={[errors.email]} />
               </Field>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Controller
                   control={form.control}
                   name="province"

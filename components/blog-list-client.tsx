@@ -34,7 +34,7 @@ export function BlogListClient() {
 
   return (
     <div className="flex flex-col gap-12">
-      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
         {visiblePosts.map((post, idx) => {
           const isNewBatch = batchStart > 0 && idx >= batchStart
           return (

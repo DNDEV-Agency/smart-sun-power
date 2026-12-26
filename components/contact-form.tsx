@@ -112,7 +112,7 @@ export function ContactForm() {
     <section className="flex flex-col gap-5">
       <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
         <FieldGroup>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field data-invalid={!!errors.name}>
               <FieldLabel htmlFor="contact-name">{t("name")}</FieldLabel>
               <Input
@@ -140,7 +140,7 @@ export function ContactForm() {
             </Field>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field data-invalid={!!errors.city}>
               <FieldLabel htmlFor="contact-city">{t("city")}</FieldLabel>
               <Input

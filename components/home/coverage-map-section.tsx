@@ -54,7 +54,7 @@ export function CoverageMapSection() {
     <section
       ref={sectionRef}
       style={{ backgroundColor: "var(--solar-about-bg)" }}
-      className="ssp-deferred-section flex min-h-[75dvh] w-full flex-col justify-center overflow-x-clip text-[var(--solar-ink)]"
+      className="ssp-deferred-section flex min-h-0 w-full flex-col justify-center overflow-x-clip text-[var(--solar-ink)] lg:min-h-[75dvh]"
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-20">
         <div className="flex flex-col gap-2">
@@ -67,15 +67,16 @@ export function CoverageMapSection() {
         </div>
 
         {/* Borderless Pakistan map directly on canvas + solid floating office cards */}
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <motion.div
             style={{ y: mapY }}
-            className="flex flex-col gap-5 will-change-transform lg:col-span-7"
+            className="flex min-w-0 flex-col gap-5 will-change-transform lg:col-span-7"
           >
-            <div className="mx-auto w-full max-w-[480px]">
+            <div className="mx-auto w-full max-w-[360px] sm:max-w-[460px]">
               <svg
-                viewBox="0 0 420 400"
-                className="h-auto w-full"
+                viewBox="15 10 385 375"
+                style={{ direction: "ltr" }}
+                className="block h-auto w-full max-w-full"
                 role="img"
                 aria-label="Map of Smart Sun Power engineering offices in Islamabad, Lahore, and Bahria Town Karachi"
               >
@@ -142,13 +143,14 @@ export function CoverageMapSection() {
                         transform={
                           office.id === "islamabad-office"
                             ? "translate(-14 -12)"
-                            : "translate(14 4)"
+                            : "translate(16 4)"
                         }
                       >
                         <text
                           textAnchor={
                             office.id === "islamabad-office" ? "end" : "start"
                           }
+                          unicodeBidi="plaintext"
                           fill="var(--solar-ink)"
                           className="text-[13px] font-semibold"
                         >
@@ -161,12 +163,12 @@ export function CoverageMapSection() {
               </svg>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--solar-ink)] pt-4">
+            <div className="flex flex-col gap-3 border-t border-[var(--solar-ink)] pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-[var(--solar-ink)]">
                   {locale === "ur" ? activeOffice.cityUr : activeOffice.cityEn}
                 </p>
-                <p className="truncate text-xs text-[var(--solar-ink)]/85">
+                <p className="text-xs leading-relaxed text-[var(--solar-ink)]/85 sm:truncate">
                   {locale === "ur"
                     ? activeOffice.addressUr
                     : activeOffice.addressEn}
@@ -176,7 +178,7 @@ export function CoverageMapSection() {
                 href={activeOffice.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[var(--solar-cta)] px-4.5 text-xs font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97]"
+                className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--solar-cta)] px-4.5 text-xs font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
               >
                 <span>
                   {locale === "ur" ? "گوگل میپس پر کھولیں" : "Open Google Maps"}
@@ -186,7 +188,7 @@ export function CoverageMapSection() {
             </div>
           </motion.div>
 
-          <div className="flex flex-col gap-4 lg:col-span-5">
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
             {SITE_CONFIG.offices.map((office) => {
               const isSelected = office.id === activeId
               const waHref = buildWhatsAppUrl(
@@ -201,14 +203,14 @@ export function CoverageMapSection() {
                   key={office.id}
                   onClick={() => setActiveId(office.id)}
                   className={cn(
-                    "ssp-floating-card flex cursor-pointer flex-col gap-3 p-5 transition-[transform,border-color,background-color] duration-150",
+                    "ssp-floating-card flex min-w-0 cursor-pointer flex-col gap-3 p-5 transition-[transform,border-color,background-color] duration-150",
                     isSelected
                       ? "border-[var(--solar-cta)] ring-1 ring-[var(--solar-cta)]"
                       : "opacity-90 hover:opacity-100"
                   )}
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
                       <MapPinIcon
                         className={cn(
                           "size-4 shrink-0",
@@ -238,7 +240,7 @@ export function CoverageMapSection() {
                     {locale === "ur" ? office.addressUr : office.addressEn}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-foreground pt-3 text-xs font-semibold text-foreground">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-foreground pt-3 text-xs font-semibold text-foreground">
                     <a
                       href={`tel:${office.phone.replace(/\s+/g, "")}`}
                       dir="ltr"

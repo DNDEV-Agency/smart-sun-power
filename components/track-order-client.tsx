@@ -119,7 +119,7 @@ export function TrackOrderClient() {
       <section className="flex flex-col gap-5 border-y border-border py-8">
         <form onSubmit={handleLookup} noValidate className="flex flex-col gap-4">
           <FieldGroup>
-            <div className="grid gap-4 sm:grid-cols-12 sm:items-end">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-end">
               <Field className="sm:col-span-5">
                 <FieldLabel htmlFor="track-order-id">
                   {t("orderIdLabel")}
@@ -235,9 +235,9 @@ export function TrackOrderClient() {
       )}
 
       {foundOrder && (
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left 7 cols: timeline & items */}
-          <div className="flex flex-col gap-8 lg:col-span-7">
+          <div className="flex min-w-0 flex-col gap-8 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2.5">

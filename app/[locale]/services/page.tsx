@@ -49,7 +49,7 @@ function ServiceGrid({
   tCommon: Awaited<ReturnType<typeof getTranslations>>
 }) {
   return (
-    <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
       {items.map((service, idx) => (
         <StaggerItem key={service.slug} index={idx}>
           <article className="group relative flex h-full min-w-0 flex-col gap-4">

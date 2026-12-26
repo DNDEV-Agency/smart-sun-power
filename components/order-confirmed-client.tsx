@@ -93,8 +93,8 @@ export function OrderConfirmedClient() {
 
       <OrderStatusTimeline status={order.status ?? "confirmed"} compact />
 
-      <div className="grid gap-10 border-t border-border pt-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-        <div className="flex flex-col gap-6 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-10 border-t border-border pt-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
           <div className="flex items-center justify-between gap-4">
             <div className="flex flex-col gap-0.5">
               <span className="text-xs text-muted-foreground">

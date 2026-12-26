@@ -325,11 +325,11 @@ export function ProductReviewsSection({ product }: { product: Product }) {
           <EmptyContent>{renderReviewAction()}</EmptyContent>
         </Empty>
       ) : (
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Editorial hairline summary column (matching checkout aside language) */}
           <aside
             ref={summaryRef}
-            className="flex flex-col gap-5 lg:sticky lg:top-24 lg:col-span-4 lg:border-e lg:border-border lg:pe-10"
+            className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-24 lg:col-span-4 lg:border-e lg:border-border lg:pe-10"
           >
             <div className="flex items-center gap-4">
               <span

@@ -8,13 +8,17 @@ import * as React from "react"
 import { GoogleColorIcon, WhatsAppIcon } from "@/components/brand-icons"
 import { buildConsultationWhatsAppMessage } from "@/components/cal-booking-trigger"
 import { AnimatedStat } from "@/components/home/animated-stat"
-import { HeroSolarSceneSvg } from "@/components/home/solar-scene-svgs"
+import {
+  HeroSolarSceneMobileSvg,
+  HeroSolarSceneSvg,
+} from "@/components/home/solar-scene-svgs"
 import {
   EditorialPhotoPlaceholder,
   useHomeVisualMode,
 } from "@/components/home/visual-mode-provider"
 import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl } from "@/lib/site-config"
+import { cn } from "@/lib/utils"
 
 export function HeroSection() {
   const t = useTranslations("home")
@@ -62,28 +66,21 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       style={{ backgroundColor: "var(--solar-header-bg)" }}
-      className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-start overflow-hidden text-[var(--solar-ink)] md:min-h-[calc(100dvh-6.25rem)]"
+      className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden text-[var(--solar-ink)] sm:justify-start md:min-h-[calc(100dvh-6.25rem)]"
     >
-      {/* Full-bleed background scene standing flush on internal horizon line */}
-      {mode === "illustrations" ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex items-end justify-end">
-          <div className="w-full max-w-[1400px] lg:w-[88%] rtl:-scale-x-100">
-            <HeroSolarSceneSvg
-              skyY={skyY}
-              hillsY={hillsY}
-              birdsX={birdsX}
-              cloudsX={cloudsX}
-            />
-          </div>
-        </div>
-      ) : (
+      {mode === "images" && (
         <div className="pointer-events-none absolute inset-0 z-0">
           <EditorialPhotoPlaceholder tone="yellow" />
         </div>
       )}
 
       {/* Compact elevated floating card */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-12 pb-44 sm:px-6 sm:pt-14 sm:pb-56 lg:px-8 lg:pt-12 lg:pb-60">
+      <div
+        className={cn(
+          "relative z-10 mx-auto w-full max-w-7xl px-4 pt-7 sm:px-6 sm:pt-14 sm:pb-56 lg:px-8 lg:pt-12 lg:pb-60",
+          mode === "images" ? "pb-12" : "pb-3"
+        )}
+      >
         <motion.div
           style={{ y: cardY }}
           className="ssp-floating-card flex max-w-[540px] flex-col gap-5 p-6 sm:p-8 lg:p-9"
@@ -116,12 +113,12 @@ export function HeroSection() {
             {t("heroSubtitle")}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="@container/actions flex w-full flex-wrap items-center gap-2.5 pt-1">
             <a
               href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-2.5 rounded-full bg-[var(--solar-cta)] px-5 text-sm font-semibold whitespace-nowrap text-[var(--solar-cta-ink)] shadow-xs transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97]"
+              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-2.5 rounded-full bg-[var(--solar-cta)] px-5 text-sm font-semibold whitespace-nowrap text-[var(--solar-cta-ink)] shadow-xs transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] @sm/actions:flex-initial"
             >
               <WhatsAppIcon className="size-4.5 shrink-0" aria-hidden="true" />
               <span>{t("heroCtaPrimary")}</span>
@@ -129,7 +126,7 @@ export function HeroSection() {
 
             <a
               href="#google-reviews"
-              className="inline-flex h-11 items-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-transparent px-3.5 text-sm font-semibold whitespace-nowrap text-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-foreground hover:text-background active:scale-[0.97]"
+              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-transparent px-3.5 text-sm font-semibold whitespace-nowrap text-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-foreground hover:text-background active:scale-[0.97] @sm/actions:flex-initial"
             >
               <GoogleColorIcon className="size-4 shrink-0" />
               <AnimatedStat
@@ -149,6 +146,30 @@ export function HeroSection() {
           </div>
         </motion.div>
       </div>
+
+      {/* Portrait-optimized mobile illustration & panoramic tablet/desktop scene */}
+      {mode === "illustrations" && (
+        <>
+          <div className="pointer-events-none relative z-0 mt-auto w-full sm:hidden rtl:-scale-x-100">
+            <HeroSolarSceneMobileSvg
+              skyY={skyY}
+              hillsY={hillsY}
+              birdsX={birdsX}
+              cloudsX={cloudsX}
+            />
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 hidden items-end justify-end sm:flex">
+            <div className="w-full max-w-[1400px] lg:w-[88%] rtl:-scale-x-100">
+              <HeroSolarSceneSvg
+                skyY={skyY}
+                hillsY={hillsY}
+                birdsX={birdsX}
+                cloudsX={cloudsX}
+              />
+            </div>
+          </div>
+        </>
+      )}
     </section>
   )
 }
