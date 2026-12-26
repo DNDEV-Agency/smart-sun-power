@@ -119,7 +119,10 @@ export function CalInlineEmbed() {
             locale === "ur" ? "اصلی ٹیر-1 ریٹس" : "Live PKR hardware quotes",
           ].map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <CheckIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              <CheckIcon
+                className="size-4 shrink-0 text-[var(--solar-orange)]"
+                aria-hidden="true"
+              />
               <span>{item}</span>
             </li>
           ))}
@@ -129,7 +132,7 @@ export function CalInlineEmbed() {
           <a
             href={`tel:${SITE_CONFIG.phoneKarachi.replace(/\s+/g, "")}`}
             dir="ltr"
-            className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-primary"
+            className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-[var(--solar-orange-ink)]"
           >
             <PhoneIcon className="size-3.5" aria-hidden="true" />
             Khi: {SITE_CONFIG.phoneKarachi}
@@ -137,7 +140,7 @@ export function CalInlineEmbed() {
           <a
             href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`}
             dir="ltr"
-            className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-primary"
+            className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-[var(--solar-orange-ink)]"
           >
             <PhoneIcon className="size-3.5" aria-hidden="true" />
             Isl: {SITE_CONFIG.phoneSales}

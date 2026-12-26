@@ -46,7 +46,7 @@ export function SiteFooter() {
   return (
     <footer
       style={{ backgroundColor: "var(--solar-footer-bg)" }}
-      className="z-0 text-[var(--solar-ink)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:sticky md:bottom-0"
+      className="ssp-site-footer z-0 text-[var(--solar-ink)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:sticky md:bottom-0"
     >
       <FooterReveal className="mx-auto max-w-7xl px-4 pt-12 pb-6 sm:px-6 lg:px-8 lg:pt-16 lg:pb-8">
         <div className="flex flex-col gap-10">
@@ -76,7 +76,7 @@ export function SiteFooter() {
                         variant="outline-invert"
                         size="icon-sm"
                         aria-label={label}
-                        className="border-[var(--solar-ink)] bg-transparent text-[var(--solar-ink)] hover:bg-[var(--solar-ink)] hover:text-[var(--solar-footer-bg)]"
+                        className="border-[var(--solar-ink)] bg-transparent text-[var(--solar-ink)] hover:border-[var(--solar-cta)] hover:bg-[var(--solar-cta)] hover:text-[var(--solar-cta-ink)]"
                         render={
                           <a
                             href={href}
@@ -159,7 +159,7 @@ export function SiteFooter() {
                       {locale === "ur" ? office.cityUr : office.cityEn}
                     </span>
                     <ArrowUpRightIcon
-                      className="size-3.5 text-[var(--solar-cta)]"
+                      className="size-3.5 text-[var(--solar-orange)]"
                       aria-hidden="true"
                     />
                   </a>

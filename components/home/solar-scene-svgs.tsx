@@ -36,16 +36,6 @@ export function HeroSolarSceneMobileSvg({
       className={cn("block h-auto w-full overflow-visible", className)}
     >
       <defs>
-        <linearGradient id="ssp-hero-m-panel-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0b2f75" />
-          <stop offset="52%" stopColor="#1753c8" />
-          <stop offset="100%" stopColor="#2b7fff" />
-        </linearGradient>
-        <linearGradient id="ssp-hero-m-glint-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#fff6cc" stopOpacity="0" />
-          <stop offset="50%" stopColor="#fff6cc" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#fff6cc" stopOpacity="0" />
-        </linearGradient>
         <clipPath id="ssp-hero-m-home-panels-clip">
           <path d="M39 104 L49 92 H60 L50 104 Z M55 104 L65 92 H76 L66 104 Z M71 104 L81 92 H92 L82 104 Z M87 104 L97 92 H105 L95 104 Z" />
         </clipPath>
@@ -62,7 +52,7 @@ export function HeroSolarSceneMobileSvg({
               cx="0"
               cy="0"
               r="16"
-              fill="var(--solar-svg-accent)"
+              fill="var(--solar-sun)"
               initial={prefersReducedMotion ? false : { y: 145, scale: 0.92 }}
               animate={{ y: 0, scale: 1 }}
               transition={
@@ -93,12 +83,12 @@ export function HeroSolarSceneMobileSvg({
 
         {/* Scroll-driven drifting clouds */}
         <motion.g style={{ x: cloudsX }}>
-          <g opacity="0.9">
+          <g>
             <rect x="18" y="28" width="32" height="6.2" rx="3.1" fill="var(--solar-cloud)" />
             <circle cx="29" cy="28" r="5.5" fill="var(--solar-cloud)" />
             <circle cx="40" cy="29" r="4.2" fill="var(--solar-cloud)" />
           </g>
-          <g opacity="0.82">
+          <g>
             <rect x="104" y="16" width="32" height="6" rx="3" fill="var(--solar-cloud)" />
             <circle cx="116" cy="16" r="5.4" fill="var(--solar-cloud)" />
             <circle cx="127" cy="17" r="4.1" fill="var(--solar-cloud)" />
@@ -211,7 +201,7 @@ export function HeroSolarSceneMobileSvg({
               <path
                 key={x}
                 d={`M${x} 76 L${x + 9} 65 H${i === 3 ? x + 18 : x + 23} L${i === 3 ? x + 9 : x + 14} 76 Z`}
-                fill="url(#ssp-hero-m-panel-grad)"
+                fill="var(--solar-panel-bright)"
                 stroke="#071d4a"
                 strokeWidth="1.15"
                 strokeLinejoin="round"
@@ -229,7 +219,7 @@ export function HeroSolarSceneMobileSvg({
                 y="64"
                 width="24"
                 height="14"
-                fill="url(#ssp-hero-m-glint-grad)"
+                fill="var(--solar-panel-glint)" fillOpacity="0.45"
                 transform="skewX(-24)"
                 className="ssp-panel-shimmer"
                 style={{ animationDelay: "1.1s" }}
@@ -279,7 +269,7 @@ export function HeroSolarSceneMobileSvg({
               <path
                 key={x}
                 d={`M${x} 104 L${x + 10} 92 H${i === 3 ? x + 18 : x + 21} L${i === 3 ? x + 8 : x + 11} 104 Z`}
-                fill="url(#ssp-hero-m-panel-grad)"
+                fill="var(--solar-panel-bright)"
                 stroke="#071d4a"
                 strokeWidth="1.15"
                 strokeLinejoin="round"
@@ -297,7 +287,7 @@ export function HeroSolarSceneMobileSvg({
                 y="90"
                 width="20"
                 height="16"
-                fill="url(#ssp-hero-m-glint-grad)"
+                fill="var(--solar-panel-glint)" fillOpacity="0.45"
                 transform="skewX(-24)"
                 className="ssp-panel-shimmer"
               />
@@ -390,16 +380,6 @@ export function HeroSolarSceneSvg({
       className={cn("block h-auto w-full overflow-visible", className)}
     >
       <defs>
-        <linearGradient id="ssp-hero-panel-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0b2f75" />
-          <stop offset="52%" stopColor="#1753c8" />
-          <stop offset="100%" stopColor="#2b7fff" />
-        </linearGradient>
-        <linearGradient id="ssp-panel-glint-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#fff6cc" stopOpacity="0" />
-          <stop offset="50%" stopColor="#fff6cc" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#fff6cc" stopOpacity="0" />
-        </linearGradient>
         <clipPath id="ssp-hero-home-panels-clip">
           <path d="M45 64 L54 55 H63 L54 64 Z M58 64 L67 55 H76 L67 64 Z M71 64 L80 55 H89 L80 64 Z M84 64 L93 55 H100 L91 64 Z" />
         </clipPath>
@@ -417,7 +397,7 @@ export function HeroSolarSceneSvg({
               cx="0"
               cy="0"
               r="13.5"
-              fill="var(--solar-svg-accent)"
+              fill="var(--solar-sun)"
               initial={prefersReducedMotion ? false : { y: 120, scale: 0.92 }}
               animate={{ y: 0, scale: 1 }}
               transition={
@@ -450,12 +430,12 @@ export function HeroSolarSceneSvg({
 
         {/* Scroll-driven drifting clouds */}
         <motion.g style={{ x: cloudsX }}>
-          <g opacity="0.9">
+          <g>
             <rect x="24" y="16" width="26" height="5.2" rx="2.6" fill="var(--solar-cloud)" />
             <circle cx="33" cy="16" r="4.6" fill="var(--solar-cloud)" />
             <circle cx="42" cy="17" r="3.6" fill="var(--solar-cloud)" />
           </g>
-          <g opacity="0.82">
+          <g>
             <rect x="172" y="12" width="28" height="5.5" rx="2.75" fill="var(--solar-cloud)" />
             <circle cx="182" cy="12" r="5" fill="var(--solar-cloud)" />
             <circle cx="192" cy="13" r="3.8" fill="var(--solar-cloud)" />
@@ -575,7 +555,7 @@ export function HeroSolarSceneSvg({
               <path
                 key={x}
                 d={`M${x} 64 L${x + 9} 55 H${i === 3 ? x + 16 : x + 18} L${i === 3 ? x + 7 : x + 9} 64 Z`}
-                fill="url(#ssp-hero-panel-grad)"
+                fill="var(--solar-panel-bright)"
                 stroke="#071d4a"
                 strokeWidth="0.95"
                 strokeLinejoin="round"
@@ -593,7 +573,7 @@ export function HeroSolarSceneSvg({
                 y="54"
                 width="16"
                 height="12"
-                fill="url(#ssp-panel-glint-grad)"
+                fill="var(--solar-panel-glint)" fillOpacity="0.45"
                 transform="skewX(-24)"
                 className="ssp-panel-shimmer"
               />
@@ -679,7 +659,7 @@ export function HeroSolarSceneSvg({
               <path
                 key={x}
                 d={`M${x} 46 L${x + 7} 39 H${i === 3 ? x + 15 : x + 20} L${i === 3 ? x + 8 : x + 13} 46 Z`}
-                fill="url(#ssp-hero-panel-grad)"
+                fill="var(--solar-panel-bright)"
                 stroke="#071d4a"
                 strokeWidth="0.9"
                 strokeLinejoin="round"
@@ -697,7 +677,7 @@ export function HeroSolarSceneSvg({
                 y="38"
                 width="20"
                 height="10"
-                fill="url(#ssp-panel-glint-grad)"
+                fill="var(--solar-panel-glint)" fillOpacity="0.45"
                 transform="skewX(-24)"
                 className="ssp-panel-shimmer"
                 style={{ animationDelay: "1.1s" }}
@@ -753,16 +733,6 @@ export function ResidentialSolarSceneSvg({
       className={cn("block h-auto w-full overflow-visible", className)}
     >
       <defs>
-        <linearGradient id="ssp-res-panel-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0b2f75" />
-          <stop offset="52%" stopColor="#1753c8" />
-          <stop offset="100%" stopColor="#2b7fff" />
-        </linearGradient>
-        <linearGradient id="ssp-res-glint-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#fff6cc" stopOpacity="0" />
-          <stop offset="50%" stopColor="#fff6cc" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#fff6cc" stopOpacity="0" />
-        </linearGradient>
         <clipPath id="ssp-res-panels-clip">
           <path d="M96 40 L110 29 H122 L108 40 Z M118 40 L132 29 H144 L130 40 Z M140 40 L154 29 H166 L152 40 Z M162 40 L176 29 H188 L174 40 Z M184 40 L198 29 H208 L194 40 Z" />
         </clipPath>
@@ -771,12 +741,12 @@ export function ResidentialSolarSceneSvg({
       {/* Parallax Layer 1: Sky */}
       <motion.g style={{ y: skyY }}>
         <motion.g style={{ x: cloudsX }}>
-          <g opacity="0.9">
+          <g>
             <rect x="24" y="18" width="26" height="5.5" rx="2.75" fill="var(--solar-cloud)" />
             <circle cx="33" cy="18" r="4.8" fill="var(--solar-cloud)" />
             <circle cx="42" cy="19" r="3.6" fill="var(--solar-cloud)" />
           </g>
-          <g opacity="0.85">
+          <g>
             <rect x="228" y="14" width="28" height="5.5" rx="2.75" fill="var(--solar-cloud)" />
             <circle cx="238" cy="14" r="5" fill="var(--solar-cloud)" />
             <circle cx="247" cy="15" r="3.8" fill="var(--solar-cloud)" />
@@ -864,7 +834,7 @@ export function ResidentialSolarSceneSvg({
             <path
               key={x}
               d={`M${x} 40 L${x + 14} 29 H${x + (idx === 4 ? 24 : 26)} L${x + (idx === 4 ? 10 : 12)} 40 Z`}
-              fill="url(#ssp-res-panel-grad)"
+              fill="var(--solar-panel-bright)"
               stroke="#071d4a"
               strokeWidth="1.15"
               strokeLinejoin="round"
@@ -882,7 +852,7 @@ export function ResidentialSolarSceneSvg({
               y="28"
               width="24"
               height="14"
-              fill="url(#ssp-res-glint-grad)"
+              fill="var(--solar-panel-glint)" fillOpacity="0.45"
               transform="skewX(-24)"
               className="ssp-panel-shimmer"
             />
@@ -948,16 +918,6 @@ export function CommercialSolarSceneSvg({
       className={cn("block h-auto w-full overflow-visible", className)}
     >
       <defs>
-        <linearGradient id="ssp-comm-panel-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0b2f75" />
-          <stop offset="52%" stopColor="#1753c8" />
-          <stop offset="100%" stopColor="#2b7fff" />
-        </linearGradient>
-        <linearGradient id="ssp-comm-glint-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#fff6cc" stopOpacity="0" />
-          <stop offset="50%" stopColor="#fff6cc" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#fff6cc" stopOpacity="0" />
-        </linearGradient>
         <clipPath id="ssp-comm-panels-clip">
           <path d="M26 68 L38 56 H53 L41 68 Z M51 68 L63 56 H78 L66 68 Z M76 68 L88 56 H103 L91 68 Z M101 68 L113 56 H128 L116 68 Z M126 68 L138 56 H152 L140 68 Z" />
         </clipPath>
@@ -966,7 +926,7 @@ export function CommercialSolarSceneSvg({
       {/* Parallax Layer 1: Sky */}
       <motion.g style={{ y: skyY }}>
         <motion.g style={{ x: cloudsX }}>
-          <g opacity="0.9">
+          <g>
             <rect x="28" y="20" width="26" height="5.5" rx="2.75" fill="var(--solar-cloud)" />
             <circle cx="38" cy="20" r="4.8" fill="var(--solar-cloud)" />
             <circle cx="46" cy="21" r="3.6" fill="var(--solar-cloud)" />
@@ -1047,7 +1007,7 @@ export function CommercialSolarSceneSvg({
             <path
               key={x}
               d={`M${x} 68 L${x + 12} 56 H${x + (idx === 4 ? 26 : 27)} L${x + (idx === 4 ? 14 : 15)} 68 Z`}
-              fill="url(#ssp-comm-panel-grad)"
+              fill="var(--solar-panel-bright)"
               stroke="#071d4a"
               strokeWidth="1.15"
               strokeLinejoin="round"
@@ -1065,7 +1025,7 @@ export function CommercialSolarSceneSvg({
               y="55"
               width="28"
               height="14"
-              fill="url(#ssp-comm-glint-grad)"
+              fill="var(--solar-panel-glint)" fillOpacity="0.45"
               transform="skewX(-24)"
               className="ssp-panel-shimmer"
             />

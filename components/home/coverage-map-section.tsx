@@ -178,7 +178,7 @@ export function CoverageMapSection() {
                 href={activeOffice.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--solar-cta)] px-4.5 text-xs font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
+                className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-[var(--solar-cta)] px-4.5 text-xs font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
               >
                 <span>
                   {locale === "ur" ? "گوگل میپس پر کھولیں" : "Open Google Maps"}
@@ -205,7 +205,7 @@ export function CoverageMapSection() {
                   className={cn(
                     "ssp-floating-card flex min-w-0 cursor-pointer flex-col gap-3 p-5 transition-[transform,border-color,background-color] duration-150",
                     isSelected
-                      ? "border-[var(--solar-cta)] ring-1 ring-[var(--solar-cta)]"
+                      ? "ring-2 ring-[var(--solar-cta)]"
                       : "opacity-90 hover:opacity-100"
                   )}
                 >

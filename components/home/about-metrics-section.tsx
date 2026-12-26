@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowRightIcon, StarIcon } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 
 import { CalBookingButton } from "@/components/cal-booking-trigger"
@@ -34,7 +34,6 @@ export function AboutMetricsSection() {
               label={tCommon("bookConsultation")}
               size="lg"
               fit="adaptive"
-              className="bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] shadow-none hover:bg-[var(--solar-cta-hover)]"
             />
             <Link
               href="/about"
@@ -64,7 +63,12 @@ export function AboutMetricsSection() {
           <AnimatedMetricCard
             value={5.0}
             decimals={1}
-            suffix={"\u00A0★"}
+            suffix={
+              <StarIcon
+                className="ms-2 inline-block size-[0.58em] fill-[var(--solar-orange)] text-[var(--solar-orange)] align-[0.06em]"
+                aria-hidden="true"
+              />
+            }
             delay={0.08}
             label={t("statRatingLabel")}
             detail={t("statRatingDetail")}

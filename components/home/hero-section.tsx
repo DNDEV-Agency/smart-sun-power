@@ -65,8 +65,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      style={{ backgroundColor: "var(--solar-header-bg)" }}
-      className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden text-[var(--solar-ink)] sm:justify-start md:min-h-[calc(100dvh-6.25rem)]"
+      className="ssp-hero-sky relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden text-[var(--solar-ink)] sm:justify-start md:min-h-[calc(100dvh-6.25rem)]"
     >
       {mode === "images" && (
         <div className="pointer-events-none absolute inset-0 z-0">
@@ -118,7 +117,7 @@ export function HeroSection() {
               href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-2.5 rounded-full bg-[var(--solar-cta)] px-5 text-sm font-semibold whitespace-nowrap text-[var(--solar-cta-ink)] shadow-xs transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] @sm/actions:flex-initial"
+              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-2.5 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-[var(--solar-cta)] px-5 text-sm font-semibold whitespace-nowrap text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] @sm/actions:flex-initial"
             >
               <WhatsAppIcon className="size-4.5 shrink-0" aria-hidden="true" />
               <span>{t("heroCtaPrimary")}</span>
@@ -126,7 +125,7 @@ export function HeroSection() {
 
             <a
               href="#google-reviews"
-              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-transparent px-3.5 text-sm font-semibold whitespace-nowrap text-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-foreground hover:text-background active:scale-[0.97] @sm/actions:flex-initial"
+              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-transparent px-3.5 text-sm font-semibold whitespace-nowrap text-foreground transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-out)] hover:border-[var(--solar-orange-ink)] hover:bg-[var(--solar-orange-ink)]/10 hover:text-[var(--solar-orange-ink)] active:scale-[0.97] @sm/actions:flex-initial"
             >
               <GoogleColorIcon className="size-4 shrink-0" />
               <AnimatedStat

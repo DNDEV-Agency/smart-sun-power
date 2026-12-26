@@ -23,13 +23,6 @@ export function ServiceIllustration({
           aria-hidden="true"
           className={baseClass}
         >
-          <defs>
-            <linearGradient id="svc-inst-panel" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0b2f75" />
-              <stop offset="55%" stopColor="#1753c8" />
-              <stop offset="100%" stopColor="#2b7fff" />
-            </linearGradient>
-          </defs>
           {/* Roofline / Ground */}
           <path
             d="M18 158 H182"
@@ -48,7 +41,7 @@ export function ServiceIllustration({
           {/* Fixed installed sapphire panel (left) */}
           <path
             d="M32 126 L78 104 L92 114 L46 136 Z"
-            fill="url(#svc-inst-panel)"
+            fill="var(--solar-panel-bright)"
             stroke="#071d4a"
             strokeWidth="2.8"
             strokeLinejoin="round"
@@ -72,7 +65,7 @@ export function ServiceIllustration({
             <circle cx="126" cy="30" r="4.5" fill="var(--illust-accent)" stroke="var(--illust-ink)" strokeWidth="2.2" />
             <path
               d="M96 86 L142 66 L158 76 L112 96 Z"
-              fill="url(#svc-inst-panel)"
+              fill="var(--solar-panel-bright)"
               stroke="#071d4a"
               strokeWidth="2.8"
               strokeLinejoin="round"
@@ -120,13 +113,6 @@ export function ServiceIllustration({
           aria-hidden="true"
           className={baseClass}
         >
-          <defs>
-            <linearGradient id="svc-cons-panel" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0b2f75" />
-              <stop offset="55%" stopColor="#1753c8" />
-              <stop offset="100%" stopColor="#2b7fff" />
-            </linearGradient>
-          </defs>
           {/* Baseline */}
           <path
             d="M20 158 H180"
@@ -154,7 +140,7 @@ export function ServiceIllustration({
           {/* Mini sapphire rooftop schematic inside blueprint */}
           <path
             d="M42 94 L62 78 H92 L72 94 Z"
-            fill="url(#svc-cons-panel)"
+            fill="var(--solar-panel-bright)"
             stroke="#071d4a"
             strokeWidth="2.2"
             strokeLinejoin="round"
@@ -239,13 +225,6 @@ export function ServiceIllustration({
           aria-hidden="true"
           className={baseClass}
         >
-          <defs>
-            <linearGradient id="svc-maint-panel" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0b2f75" />
-              <stop offset="55%" stopColor="#1753c8" />
-              <stop offset="100%" stopColor="#2b7fff" />
-            </linearGradient>
-          </defs>
           {/* Baseline */}
           <path
             d="M20 158 H180"
@@ -265,7 +244,7 @@ export function ServiceIllustration({
           {/* Large tilted sapphire solar panel being cleaned */}
           <path
             d="M32 128 L128 84 L164 106 L68 150 Z"
-            fill="url(#svc-maint-panel)"
+            fill="var(--solar-panel-bright)"
             stroke="#071d4a"
             strokeWidth="3"
             strokeLinejoin="round"
@@ -330,13 +309,6 @@ export function ServiceIllustration({
           aria-hidden="true"
           className={baseClass}
         >
-          <defs>
-            <linearGradient id="svc-upg-panel" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0b2f75" />
-              <stop offset="55%" stopColor="#1753c8" />
-              <stop offset="100%" stopColor="#2b7fff" />
-            </linearGradient>
-          </defs>
           {/* Baseline */}
           <path
             d="M20 158 H180"
@@ -354,7 +326,7 @@ export function ServiceIllustration({
           />
           <path
             d="M24 128 L76 102 L94 114 L42 140 Z"
-            fill="url(#svc-upg-panel)"
+            fill="var(--solar-panel-bright)"
             stroke="#071d4a"
             strokeWidth="2.8"
             strokeLinejoin="round"
@@ -451,13 +423,6 @@ export function ServiceIllustration({
           aria-hidden="true"
           className={baseClass}
         >
-          <defs>
-            <linearGradient id="svc-dism-panel" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#0b2f75" />
-              <stop offset="55%" stopColor="#1753c8" />
-              <stop offset="100%" stopColor="#2b7fff" />
-            </linearGradient>
-          </defs>
           {/* Baseline */}
           <path
             d="M18 158 H182"
@@ -482,7 +447,7 @@ export function ServiceIllustration({
               width="76"
               height="24"
               rx="2"
-              fill="url(#svc-dism-panel)"
+              fill="var(--solar-panel-bright)"
               stroke="#071d4a"
               strokeWidth="2.8"
             />
