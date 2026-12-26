@@ -30,16 +30,6 @@ export function AgriculturalSolarSvg({
       className={cn("block h-auto w-full overflow-visible", className)}
     >
       <defs>
-        <linearGradient id="ssp-agri-panel-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0b2f75" />
-          <stop offset="52%" stopColor="#1753c8" />
-          <stop offset="100%" stopColor="#2b7fff" />
-        </linearGradient>
-        <linearGradient id="ssp-agri-glint-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#fff6cc" stopOpacity="0" />
-          <stop offset="50%" stopColor="#fff6cc" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#fff6cc" stopOpacity="0" />
-        </linearGradient>
         <clipPath id="ssp-agri-panels-clip">
           <path d="M24 96 L48 76 H66 L42 96 Z M66 96 L90 76 H108 L84 96 Z M108 96 L132 76 H150 L126 96 Z" />
         </clipPath>
@@ -126,7 +116,7 @@ export function AgriculturalSolarSvg({
             <path
               key={d}
               d={d}
-              fill="url(#ssp-agri-panel-grad)"
+              fill="var(--solar-panel-bright)"
               stroke="#071d4a"
               strokeWidth="1.25"
               strokeLinejoin="round"
@@ -144,7 +134,7 @@ export function AgriculturalSolarSvg({
               y="74"
               width="28"
               height="24"
-              fill="url(#ssp-agri-glint-grad)"
+              fill="var(--solar-panel-glint)" fillOpacity="0.45"
               transform="skewX(-24)"
               className="ssp-panel-shimmer"
             />

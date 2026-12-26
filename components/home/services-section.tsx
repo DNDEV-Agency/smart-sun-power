@@ -36,7 +36,7 @@ export function ServicesSection() {
               label={tCommon("bookConsultation")}
               size="default"
               fit="mobileFull"
-              className="h-11 bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] shadow-none hover:bg-[var(--solar-cta-hover)] sm:h-10"
+              className="h-11 sm:h-10"
             />
             <Link
               href="/services"

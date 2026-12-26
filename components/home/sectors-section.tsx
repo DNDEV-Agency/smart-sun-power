@@ -27,12 +27,9 @@ const SECTOR_TONES: Record<string, "yellow" | "neutral" | "orange"> = {
 }
 
 const SECTOR_BACKGROUNDS: Record<string, string> = {
-  "residential-solar-solutions":
-    "linear-gradient(180deg, #fff6ee 0%, #ffe6d2 100%)",
-  "commercial-solar-solutions":
-    "linear-gradient(180deg, #fff1e6 0%, #ffdcc2 100%)",
-  "agricultural-solar-solutions":
-    "linear-gradient(180deg, #fff8f1 0%, #ffe8d5 100%)",
+  "residential-solar-solutions": "#fff3e6",
+  "commercial-solar-solutions": "#ffe9d3",
+  "agricultural-solar-solutions": "#fff7ee",
 }
 
 function SectorBand({
@@ -91,8 +88,8 @@ function SectorBand({
     <article
       ref={ref}
       style={{
-        backgroundColor: "var(--solar-band-bg)",
-        backgroundImage: SECTOR_BACKGROUNDS[solution.slug],
+        backgroundColor:
+          SECTOR_BACKGROUNDS[solution.slug] ?? "var(--solar-band-bg)",
       }}
       className={cn(
         "relative flex w-full flex-col justify-start overflow-hidden sm:min-h-[76dvh] lg:min-h-[82dvh]",
@@ -133,7 +130,7 @@ function SectorBand({
           <div className="pt-1">
             <Link
               href={`/services/${solution.slug}`}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--solar-cta)] px-5 text-sm font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-[var(--solar-cta)] px-5 text-sm font-semibold text-[var(--solar-cta-ink)] shadow-[0_2px_0_0_var(--solar-ink)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:translate-y-px active:scale-[0.97] active:shadow-none sm:h-10 sm:w-auto"
             >
               <span>{viewDetailsLabel}</span>
               <ArrowRightIcon

@@ -159,7 +159,7 @@ export function SiteFooter() {
                       {locale === "ur" ? office.cityUr : office.cityEn}
                     </span>
                     <ArrowUpRightIcon
-                      className="size-3.5 text-[var(--solar-cta)]"
+                      className="size-3.5 text-[var(--solar-orange)]"
                       aria-hidden="true"
                     />
                   </a>

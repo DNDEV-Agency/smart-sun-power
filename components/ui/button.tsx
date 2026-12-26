@@ -8,7 +8,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/85",
+        default:
+          "border-[var(--solar-ink)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] shadow-[0_2px_0_0_var(--solar-ink)] hover:bg-[var(--solar-cta-hover)] active:translate-y-px active:shadow-none",
         outline:
           "border-foreground/25 bg-background text-foreground hover:border-foreground/50 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-foreground/25 dark:bg-transparent dark:hover:border-foreground/50 dark:hover:bg-input/30",
         "outline-invert":
@@ -21,7 +22,7 @@ const buttonVariants = cva(
           "text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground focus-visible:border-primary-foreground/50 focus-visible:ring-primary-foreground/30",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-[var(--solar-orange-ink)] underline-offset-4 hover:underline",
       },
       size: {
         default:

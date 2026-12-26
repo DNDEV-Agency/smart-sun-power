@@ -194,7 +194,7 @@ export function SiteHeader() {
               <WhatsAppIcon
                 className={cn(
                   "size-3.5",
-                  isHome ? "text-[var(--solar-cta)]" : "text-foreground"
+                  isHome ? "text-[var(--solar-orange)]" : "text-foreground"
                 )}
               />
               <span>Khi: {SITE_CONFIG.phoneKarachi}</span>
@@ -210,7 +210,7 @@ export function SiteHeader() {
               <WhatsAppIcon
                 className={cn(
                   "size-3.5",
-                  isHome ? "text-[var(--solar-cta)]" : "text-foreground"
+                  isHome ? "text-[var(--solar-orange)]" : "text-foreground"
                 )}
               />
               <span>Isl: {SITE_CONFIG.phoneSales}</span>
@@ -940,7 +940,7 @@ export function SiteHeader() {
           size="icon-xl"
           aria-label={tCommon("whatsappUs")}
           className={cn(
-            "shadow-sm md:hidden",
+            "md:hidden",
             isHome &&
               "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
           )}
@@ -954,7 +954,7 @@ export function SiteHeader() {
           variant="default"
           size="lg"
           className={cn(
-            "hidden shadow-sm hover:-translate-y-0.5 md:inline-flex",
+            "hidden hover:-translate-y-0.5 md:inline-flex",
             isHome &&
               "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
           )}

@@ -117,7 +117,7 @@ export function HeroSection() {
               href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-2.5 rounded-full bg-[var(--solar-cta)] px-5 text-sm font-semibold whitespace-nowrap text-[var(--solar-cta-ink)] shadow-xs transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] @sm/actions:flex-initial"
+              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-2.5 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-[var(--solar-cta)] px-5 text-sm font-semibold whitespace-nowrap text-[var(--solar-cta-ink)] shadow-[0_2px_0_0_var(--solar-ink)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:translate-y-px active:scale-[0.97] active:shadow-none @sm/actions:flex-initial"
             >
               <WhatsAppIcon className="size-4.5 shrink-0" aria-hidden="true" />
               <span>{t("heroCtaPrimary")}</span>

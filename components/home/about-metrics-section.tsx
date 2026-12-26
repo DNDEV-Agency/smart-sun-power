@@ -34,7 +34,6 @@ export function AboutMetricsSection() {
               label={tCommon("bookConsultation")}
               size="lg"
               fit="adaptive"
-              className="bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] shadow-none hover:bg-[var(--solar-cta-hover)]"
             />
             <Link
               href="/about"
