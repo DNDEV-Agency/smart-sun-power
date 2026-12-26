@@ -82,7 +82,7 @@ export function HeroSection() {
       >
         <motion.div
           style={{ y: cardY }}
-          className="ssp-floating-card flex max-w-[540px] flex-col gap-5 p-6 sm:p-8 lg:p-9"
+          className="ssp-floating-card flex max-w-[540px] flex-col gap-5 p-6 sm:p-8 lg:max-w-[624px] lg:p-9 xl:max-w-[648px]"
         >
           <h1 className="text-[32px] leading-[1.05] font-semibold tracking-[-0.04em] text-foreground sm:text-[42px] lg:text-[48px] rtl:font-[family-name:var(--font-urdu)] rtl:text-[32px] rtl:leading-[1.35] rtl:tracking-normal sm:rtl:text-[40px]">
             {t("heroTitlePrefix")}
