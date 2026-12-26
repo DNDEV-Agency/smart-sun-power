@@ -27,28 +27,6 @@ export function PaymentBadges({ locale }: { locale: AppLocale }) {
       <span translate="no" className="font-semibold tracking-tight">
         EasyPaisa
       </span>
-
-      <span
-        translate="no"
-        className="font-sans font-bold italic tracking-wider"
-      >
-        VISA
-      </span>
-
-      <span
-        translate="no"
-        className="inline-flex items-center gap-1.5 font-medium"
-      >
-        <svg
-          viewBox="0 0 24 16"
-          className="h-3.5 w-4.5 shrink-0"
-          aria-hidden="true"
-        >
-          <circle cx="9" cy="8" r="6" fill="currentColor" fillOpacity="0.85" />
-          <circle cx="15" cy="8" r="6" fill="currentColor" fillOpacity="0.4" />
-        </svg>
-        <span>Mastercard</span>
-      </span>
     </div>
   )
 }
