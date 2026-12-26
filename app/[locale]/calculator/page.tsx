@@ -18,8 +18,8 @@ export async function generateMetadata({
         : "Solar Size & Savings Estimator",
     description:
       typedLocale === "ur"
-        ? "اپنے ماہانہ بجلی بل کی بنیاد پر موزوں سولر کلو واٹ، پینلز اور بچت کیلکولیٹ کریں۔"
-        : "Estimate your ideal 5kW, 10kW, or 15kW solar system size, panel count, PKR savings, and payback period for Pakistani electricity tariffs.",
+        ? "اپنے ماہانہ بجلی یونٹس کی بنیاد پر موزوں سولر کلو واٹ، پینلز اور بچت کیلکولیٹ کریں۔"
+        : "Enter your monthly electricity units to estimate your ideal 5kW, 10kW, or 15kW hybrid solar system size, panel count, PKR savings, and payback period for Pakistani electricity tariffs.",
     path: "/calculator",
     locale: typedLocale,
   })

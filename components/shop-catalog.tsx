@@ -389,35 +389,30 @@ export function ShopCatalog({
               </SheetHeader>
               <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-6 py-2">
                 <FieldGroup>
-                  <Field>
-                    <FieldLabel>{t("brandLabel")}</FieldLabel>
-                    <Select
-                      items={brands}
-                      value={brand}
-                      onValueChange={(val) => {
-                        feedback("tick")
-                        setBrand(val ?? "all")
-                        resetPagination()
-                      }}
-                      placeholder={t("allBrands")}
-                    >
-                      <SelectTrigger
-                        aria-label={t("brandLabel")}
-                        className="w-full"
-                      >
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {brands.map((item) => (
-                            <SelectItem key={item.value} value={item.value}>
-                              {item.label}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  </Field>
+                  <FieldSet>
+                    <FieldLegend variant="label">{t("brandLabel")}</FieldLegend>
+                    <div className="flex flex-wrap gap-2">
+                      {brands.map((item) => {
+                        const isSelected = brand === item.value
+                        return (
+                          <Button
+                            key={item.value}
+                            type="button"
+                            size="sm"
+                            variant={isSelected ? "default" : "outline"}
+                            aria-pressed={isSelected}
+                            onClick={() => {
+                              feedback("tick")
+                              setBrand(item.value)
+                              resetPagination()
+                            }}
+                          >
+                            {item.label}
+                          </Button>
+                        )
+                      })}
+                    </div>
+                  </FieldSet>
 
                   <FieldSet>
                     <FieldLegend variant="label">{t("ratingLabel")}</FieldLegend>

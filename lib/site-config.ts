@@ -9,17 +9,17 @@ export const SITE_CONFIG = {
   phoneSales: "+92 331 1118325",
   phoneKarachi: "+92 300 0300636",
   phoneSupport: "+92 331 1118325",
-  whatsappNumber: "923311118325",
+  whatsappNumber: "923000300636",
   email: "info@smartsunpower.pk",
   emailIslamabad: "sales.isb@smartsunpower.pk",
   calNamespace: "smartsunpower-consultation",
   calLink: process.env.NEXT_PUBLIC_CAL_LINK ?? "noobships/reacherx-demo",
   socials: {
     facebook: "https://facebook.com/smartsunpowerpk",
-    x: "https://x.com/smartsunpowerpk",
-    instagram: "https://instagram.com/smartsunpowerpk",
+    x: "https://x.com/smartsunpower",
+    instagram: "https://www.instagram.com/smart_sunpower/",
     youtube: "https://youtube.com/@smartsunpowerpk",
-    linkedin: "https://linkedin.com/company/smartsunpower",
+    linkedin: "https://www.linkedin.com/company/smart-sun-power/",
   },
   offices: [
     {

@@ -698,7 +698,7 @@ export function SiteHeader() {
                 />
               }
               className={cn(
-                "ms-1 hidden sm:inline-flex",
+                "ms-1 hidden md:inline-flex",
                 isHome &&
                   "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
               )}
@@ -935,21 +935,6 @@ export function SiteHeader() {
           }
         >
           <WhatsAppIcon />
-        </Button>
-        <Button
-          variant="default"
-          size="lg"
-          className={cn(
-            "hidden md:inline-flex",
-            isHome &&
-              "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
-          )}
-          render={
-            <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" />
-          }
-        >
-          <WhatsAppIcon data-icon="inline-start" />
-          {tCommon("whatsappUs")}
         </Button>
       </div>
     </>

@@ -2,7 +2,6 @@ import { ArrowRightIcon } from "lucide-react"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { WhatsAppIcon } from "@/components/brand-icons"
-import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { StaggerItem } from "@/components/motion-primitives"
 import { ProductImage } from "@/components/product-image"
 import { ActionGroup, Button } from "@/components/ui/button"
@@ -137,11 +136,6 @@ export default async function ServicesPage({
           {t("title")}
         </h1>
         <ActionGroup layout="bar">
-          <CalBookingButton
-            label={tCommon("bookConsultation")}
-            size="lg"
-            fit="bar"
-          />
           <Button
             variant="outline"
             size="lg"
@@ -165,11 +159,11 @@ export default async function ServicesPage({
       <section className="flex flex-col gap-7">
         <h2 className="text-[24px] leading-[1.1] font-[450] tracking-[-0.03em] text-foreground sm:text-[28px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {typedLocale === "ur"
-            ? "شعبہ جات کے مطابق سولر سولوشنز"
-            : "Solar Solutions by Sector"}
+            ? "انجینئرنگ سروسز"
+            : "Engineering Services"}
         </h2>
         <ServiceGrid
-          items={SOLUTION_SERVICES}
+          items={ENGINEERING_SERVICES}
           locale={typedLocale}
           tCommon={tCommon}
         />
@@ -180,11 +174,11 @@ export default async function ServicesPage({
       <section className="flex flex-col gap-7">
         <h2 className="text-[24px] leading-[1.1] font-[450] tracking-[-0.03em] text-foreground sm:text-[28px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
           {typedLocale === "ur"
-            ? "انجینئرنگ سروسز"
-            : "Engineering Services"}
+            ? "شعبہ جات کے مطابق سولر سولوشنز"
+            : "Solar Solutions by Sector"}
         </h2>
         <ServiceGrid
-          items={ENGINEERING_SERVICES}
+          items={SOLUTION_SERVICES}
           locale={typedLocale}
           tCommon={tCommon}
         />

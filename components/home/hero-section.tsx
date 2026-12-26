@@ -1,13 +1,12 @@
 "use client"
 
-import { StarIcon } from "lucide-react"
+import { PackageIcon } from "lucide-react"
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
-import { GoogleColorIcon, WhatsAppIcon } from "@/components/brand-icons"
+import { WhatsAppIcon } from "@/components/brand-icons"
 import { buildConsultationWhatsAppMessage } from "@/components/cal-booking-trigger"
-import { AnimatedStat } from "@/components/home/animated-stat"
 import {
   HeroSolarSceneMobileSvg,
   HeroSolarSceneSvg,
@@ -16,6 +15,7 @@ import {
   EditorialPhotoPlaceholder,
   useHomeVisualMode,
 } from "@/components/home/visual-mode-provider"
+import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl } from "@/lib/site-config"
 import { cn } from "@/lib/utils"
@@ -85,26 +85,10 @@ export function HeroSection() {
           className="ssp-floating-card flex max-w-[540px] flex-col gap-5 p-6 sm:p-8 lg:p-9"
         >
           <h1 className="text-[32px] leading-[1.05] font-semibold tracking-[-0.04em] text-foreground sm:text-[42px] lg:text-[48px] rtl:font-[family-name:var(--font-urdu)] rtl:text-[32px] rtl:leading-[1.35] rtl:tracking-normal sm:rtl:text-[40px]">
-            {t("heroTitlePrefix").endsWith("#") ? (
-              <>
-                {t("heroTitlePrefix").slice(0, -1)}
-                <span
-                  dir="ltr"
-                  className="inline-flex items-baseline whitespace-nowrap tabular-nums text-[var(--solar-orange)]"
-                >
-                  #<AnimatedStat value={1} duration={700} />
-                </span>
-              </>
-            ) : (
-              <>
-                {t("heroTitlePrefix")}
-                <AnimatedStat
-                  value={1}
-                  duration={700}
-                  className="inline-flex items-baseline tabular-nums text-[var(--solar-orange)]"
-                />
-              </>
-            )}
+            {t("heroTitlePrefix")}
+            <span className="text-[var(--solar-orange)]">
+              {t("heroTitleHighlight")}
+            </span>
             {t("heroTitleSuffix")}
           </h1>
 
@@ -123,25 +107,13 @@ export function HeroSection() {
               <span>{t("heroCtaPrimary")}</span>
             </a>
 
-            <a
-              href="#google-reviews"
+            <Link
+              href="/shop/packages"
               className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-transparent px-3.5 text-sm font-semibold whitespace-nowrap text-foreground transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-out)] hover:border-[var(--solar-orange-ink)] hover:bg-[var(--solar-orange-ink)]/10 hover:text-[var(--solar-orange-ink)] active:scale-[0.97] @sm/actions:flex-initial"
             >
-              <GoogleColorIcon className="size-4 shrink-0" />
-              <AnimatedStat
-                value={5.0}
-                decimals={1}
-                duration={550}
-                className="tabular-nums"
-              />
-              <StarIcon
-                className="size-3.5 fill-current text-[var(--solar-orange)]"
-                aria-hidden="true"
-              />
-              <span className="text-xs font-semibold tabular-nums">
-                (<AnimatedStat value={100} duration={650} suffix="+" />)
-              </span>
-            </a>
+              <PackageIcon className="size-4 shrink-0" aria-hidden="true" />
+              <span>{t("heroCtaPackages")}</span>
+            </Link>
           </div>
         </motion.div>
       </div>

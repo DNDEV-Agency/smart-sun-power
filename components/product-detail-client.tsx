@@ -16,7 +16,6 @@ import { ViewTransition } from "react"
 
 import { useAuth } from "@/components/auth-provider"
 import { WhatsAppIcon } from "@/components/brand-icons"
-import { CalBookingButton } from "@/components/cal-booking-trigger"
 import { useCart } from "@/components/cart-provider"
 import { MarkdownProse } from "@/components/markdown-prose"
 import { ProductCard } from "@/components/product-card"
@@ -537,12 +536,6 @@ export function ProductDetailClient({
                     {tCommon("orderViaWhatsApp")}
                   </Button>
                 </ActionGroup>
-                <CalBookingButton
-                  label={tCommon("bookConsultation")}
-                  variant="outline"
-                  size="lg"
-                  fit="full"
-                />
               </div>
             </div>
 
