@@ -62,7 +62,7 @@ export function HeroSolarSceneMobileSvg({
               cx="0"
               cy="0"
               r="16"
-              fill="var(--solar-svg-accent)"
+              fill="var(--solar-sun)"
               initial={prefersReducedMotion ? false : { y: 145, scale: 0.92 }}
               animate={{ y: 0, scale: 1 }}
               transition={
@@ -417,7 +417,7 @@ export function HeroSolarSceneSvg({
               cx="0"
               cy="0"
               r="13.5"
-              fill="var(--solar-svg-accent)"
+              fill="var(--solar-sun)"
               initial={prefersReducedMotion ? false : { y: 120, scale: 0.92 }}
               animate={{ y: 0, scale: 1 }}
               transition={

@@ -76,7 +76,7 @@ export default async function HomePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(solutionsJsonLd) }}
       />
 
-      {/* 1. Hero (Vibrant Solar Yellow + Animated Microillustration Day/Night Stage) */}
+      {/* 1. Hero (Vibrant Flame Orange + Animated Microillustration Day/Night Stage) */}
       <HeroSection />
 
       {/* 2. About Smart Sun Power & Engineering Metrics (No Product Brands) */}

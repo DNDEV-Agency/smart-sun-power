@@ -46,7 +46,7 @@ export function GuidesSection() {
           </Link>
         </div>
 
-        {/* Sharp 0px aligned editorial cards in solid high-voltage Volt theme planes */}
+        {/* Sharp 0px aligned editorial cards in a four-step sunrise-orange ramp */}
         <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featuredGuides.map((post, idx) => (
             <article

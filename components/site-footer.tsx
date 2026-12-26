@@ -46,7 +46,7 @@ export function SiteFooter() {
   return (
     <footer
       style={{ backgroundColor: "var(--solar-footer-bg)" }}
-      className="z-0 text-[var(--solar-ink)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:sticky md:bottom-0"
+      className="ssp-site-footer z-0 text-[var(--solar-ink)] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:sticky md:bottom-0"
     >
       <FooterReveal className="mx-auto max-w-7xl px-4 pt-12 pb-6 sm:px-6 lg:px-8 lg:pt-16 lg:pb-8">
         <div className="flex flex-col gap-10">
