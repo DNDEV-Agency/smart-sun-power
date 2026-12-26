@@ -17,7 +17,11 @@ import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl, formatPkr } from "@/lib/site-config"
 
 const AVG_PKR_PER_UNIT = 58
+const NET_METERING_PER_UNIT = 54
 const UNITS_PER_KW_MONTH = 122
+const MIN_MONTHLY_UNITS = 200
+const MAX_MONTHLY_UNITS = 4000
+const UNITS_STEP = 50
 
 const PKR_FORMAT: Intl.NumberFormatOptions = { maximumFractionDigits: 0 }
 const DECIMAL_FORMAT: Intl.NumberFormatOptions = {
@@ -30,40 +34,34 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   const locale = useLocale() as AppLocale
   const feedback = useFeedback("tick")
 
-  const [monthlyBill, setMonthlyBill] = React.useState<number[]>([55000])
-  const [systemType, setSystemType] = React.useState<string[]>(["hybrid"])
+  const [monthlyUnits, setMonthlyUnits] = React.useState<number[]>([950])
   const [acCount, setAcCount] = React.useState<string[]>(["2"])
 
-  const billValue = monthlyBill[0] ?? 55000
-  const isHybrid = (systemType[0] ?? "hybrid") === "hybrid"
+  const unitsValue = monthlyUnits[0] ?? 950
   const acs = Number(acCount[0] ?? "2")
 
-  const estMonthlyUnits = Math.round(billValue / AVG_PKR_PER_UNIT)
-  const rawKw = Math.max(estMonthlyUnits / UNITS_PER_KW_MONTH, acs * 2.2)
+  const estMonthlyBill = unitsValue * AVG_PKR_PER_UNIT
+  const rawKw = Math.max(unitsValue / UNITS_PER_KW_MONTH, acs * 2.2)
 
   const recommendedKw =
     rawKw <= 5.5 ? 5 : rawKw <= 11 ? 10 : rawKw <= 16 ? 15 : 20
 
   const panelsNeeded = Math.ceil((recommendedKw * 1000) / 590)
   const estGeneration = recommendedKw * UNITS_PER_KW_MONTH
-  const estMonthlySavings = Math.min(billValue, Math.round(estGeneration * 54))
+  const estMonthlySavings = Math.min(
+    estMonthlyBill,
+    Math.round(estGeneration * NET_METERING_PER_UNIT)
+  )
   const estAnnualSavings = estMonthlySavings * 12
 
-  const estCost = isHybrid
-    ? recommendedKw === 5
+  const estCost =
+    recommendedKw === 5
       ? 895000
       : recommendedKw === 10
         ? 1890000
         : recommendedKw === 15
           ? 2450000
           : 3150000
-    : recommendedKw === 5
-      ? 690000
-      : recommendedKw === 10
-        ? 1280000
-        : recommendedKw === 15
-          ? 1820000
-          : 2350000
 
   const paybackYears = Number(
     (estCost / Math.max(1, estAnnualSavings)).toFixed(1)
@@ -75,17 +73,13 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
       return PRODUCTS.find((p) => p.slug === "5kw-hybrid-home-solar-package")
     }
     if (recommendedKw <= 10) {
-      return PRODUCTS.find((p) =>
-        isHybrid
-          ? p.slug === "10kw-hybrid-lithium-package"
-          : p.slug === "10kw-ongrid-net-metering-package"
-      )
+      return PRODUCTS.find((p) => p.slug === "10kw-hybrid-lithium-package")
     }
     return PRODUCTS.find((p) => p.slug === "15kw-commercial-hybrid-package")
-  }, [recommendedKw, isHybrid])
+  }, [recommendedKw])
 
   const whatsAppHref = buildWhatsAppUrl(
-    `Smart Sun Power Calculator Estimate:\n- Monthly Bill: ${formatPkr(billValue, "en")} (~${estMonthlyUnits} units)\n- ACs: ${acs}\n- System Type: ${isHybrid ? "Hybrid" : "On-Grid"}\n- Recommended Size: ${recommendedKw}kW (${panelsNeeded}x 590W panels)\n- Est. Cost: ${formatPkr(estCost, "en")}`
+    `Smart Sun Power Calculator Estimate:\n- Monthly Units: ${unitsValue} kWh\n- Est. Monthly Bill: ${formatPkr(estMonthlyBill, "en")}\n- ACs: ${acs}\n- Recommended Size: ${recommendedKw}kW (${panelsNeeded}x 590W panels)\n- Generation: ${estGeneration} kWh/mo\n- Est. Cost: ${formatPkr(estCost, "en")}`
   )
 
   return (
@@ -95,76 +89,56 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
           <Field>
             <div className="flex items-center justify-between gap-2">
               <FieldLabel className="text-[15px] font-semibold">
-                {t("monthlyBill")}
+                {t("monthlyUnits")}
               </FieldLabel>
               <span
                 dir="ltr"
                 className="inline-flex items-baseline gap-1 text-lg font-semibold tabular-nums text-foreground"
               >
-                <span>{currencyPrefix}</span>
                 <RollingNumber
-                  value={billValue}
+                  value={unitsValue}
                   locales="en-PK"
                   format={PKR_FORMAT}
                   duration={240}
                 />
+                <span className="text-sm font-medium text-muted-foreground">
+                  kWh
+                </span>
               </span>
             </div>
             <Slider
-              aria-label={t("monthlyBill")}
-              min={15000}
-              max={200000}
-              step={5000}
-              value={monthlyBill}
+              aria-label={t("monthlyUnits")}
+              min={MIN_MONTHLY_UNITS}
+              max={MAX_MONTHLY_UNITS}
+              step={UNITS_STEP}
+              value={monthlyUnits}
               onValueChange={(val) =>
-                setMonthlyBill(Array.isArray(val) ? val : [val])
+                setMonthlyUnits(Array.isArray(val) ? val : [val])
               }
               className="py-2"
             />
-            <div className="flex justify-between text-xs font-medium tabular-nums text-muted-foreground">
-              <span>PKR 15,000</span>
-              <span dir="ltr" className="inline-flex items-baseline gap-1 text-foreground">
-                <span>~</span>
-                <RollingNumber value={estMonthlyUnits} duration={240} />
-                <span>kWh / mo</span>
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-medium tabular-nums text-muted-foreground">
+              <span dir="ltr">
+                {MIN_MONTHLY_UNITS.toLocaleString("en-US")} –{" "}
+                {MAX_MONTHLY_UNITS.toLocaleString("en-US")} kWh
               </span>
-              <span>PKR 200,000</span>
+              <span className="inline-flex items-baseline gap-1.5">
+                <span>{t("estMonthlyBill")}</span>
+                <span
+                  dir="ltr"
+                  className="inline-flex items-baseline gap-1 font-semibold text-foreground"
+                >
+                  <span>≈</span>
+                  <span>{currencyPrefix}</span>
+                  <RollingNumber
+                    value={estMonthlyBill}
+                    locales="en-PK"
+                    format={PKR_FORMAT}
+                    duration={240}
+                  />
+                </span>
+              </span>
             </div>
-          </Field>
-
-          <Field className="@container/toggle">
-            <FieldLabel className="text-[15px] font-medium">
-              {t("systemType")}
-            </FieldLabel>
-            <ToggleGroup
-              value={systemType}
-              deselectable={false}
-              spacing={2}
-              onValueChange={(val) => {
-                if (val.length > 0) {
-                  feedback("toggle")
-                  setSystemType(val)
-                }
-              }}
-              className="flex w-full flex-wrap"
-            >
-              <ToggleGroupItem
-                value="hybrid"
-                variant="outline"
-                size="lg"
-                className="min-w-fit flex-1 @md/toggle:flex-initial"
-              >
-                {t("typeHybrid")}
-              </ToggleGroupItem>
-              <ToggleGroupItem
-                value="ongrid"
-                variant="outline"
-                size="lg"
-                className="min-w-fit flex-1 @md/toggle:flex-initial"
-              >
-                {t("typeOngrid")}
-              </ToggleGroupItem>
-            </ToggleGroup>
           </Field>
 
           <Field className="@container/toggle">
@@ -226,9 +200,7 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
                 <span>kWh/mo</span>
               </p>
             </div>
-            <Badge variant="secondary">
-              {isHybrid ? "Hybrid" : "On-Grid"}
-            </Badge>
+            <Badge variant="secondary">{t("systemBadge")}</Badge>
           </div>
 
           <div className="grid grid-cols-2 gap-y-6">
