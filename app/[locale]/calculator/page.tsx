@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
-import { SolarCalculator } from "@/components/solar-calculator"
+import { CalculatorSwitcher } from "@/components/calculator-switcher"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata } from "@/lib/seo"
 
@@ -18,8 +18,8 @@ export async function generateMetadata({
         : "Solar Size & Savings Estimator",
     description:
       typedLocale === "ur"
-        ? "اپنے دن اور رات کے آلات — اے سی، فریج، پنکھے، لائٹس — درج کریں اور موزوں ہائبرڈ سولر سسٹم، بیٹری، بچت اور لاگت واپسی کا اندازہ لگائیں۔"
-        : "Enter your daytime and nighttime appliances — ACs, refrigerators, fans, lights and more — to estimate hybrid solar system size, battery, PKR savings, and payback on Pakistani electricity tariffs.",
+        ? "اپنے ماہانہ بجلی یونٹس یا دن اور رات کے آلات درج کریں اور موزوں ہائبرڈ سولر سسٹم، بیٹری، بچت اور لاگت واپسی کا اندازہ لگائیں۔"
+        : "Estimate hybrid solar system size, battery, PKR savings, and payback from your monthly electricity units or your daytime and nighttime appliance load on Pakistani tariffs.",
     path: "/calculator",
     locale: typedLocale,
   })
@@ -39,7 +39,7 @@ export default async function CalculatorPage({
       <h1 className="text-[34px] leading-[1.04] font-[450] tracking-[-0.045em] text-foreground sm:text-[44px] rtl:font-medium rtl:tracking-normal rtl:leading-[1.35]">
         {t("title")}
       </h1>
-      <SolarCalculator />
+      <CalculatorSwitcher />
     </div>
   )
 }
