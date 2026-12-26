@@ -74,48 +74,48 @@
 :root {
   color-scheme: light;
   --background: #ffffff;
-  --foreground: #0b1b3d;
+  --foreground: #1c1410;
   --card: #ffffff;
-  --card-foreground: #0b1b3d;
+  --card-foreground: #1c1410;
   --popover: #ffffff;
-  --popover-foreground: #0b1b3d;
-  --primary: #ff5a0a;
+  --popover-foreground: #1c1410;
+  --primary: #d63c06;
   --primary-foreground: #ffffff;
-  /* Solar daylight palette: vivid orange + sun gold on cool white, deep navy ink */
-  --solar-ink: #0b1b3d;
-  --solar-ink-soft: #3a4b6e;
-  --solar-border: var(--solar-ink);
+  /* Solar golden-hour palette: ember orange accents on warm white, sunset peach skies, espresso ink */
+  --solar-ink: #1c1410;
+  --solar-ink-soft: #6a574c;
+  --solar-border: var(--solar-cta);
   --solar-floor: var(--solar-ink);
-  --solar-canvas: #ff5a0a;
-  --solar-header-bg: var(--solar-canvas);
-  --solar-sky-bg: var(--solar-canvas);
-  --solar-about-bg: #f3f7fc;
-  --solar-band-bg: #ffc93d;
+  --solar-canvas: #ffefe2;
+  --solar-header-bg: #fffbf8;
+  --solar-sky-bg: #fffbf8;
+  --solar-about-bg: #fffaf5;
+  --solar-band-bg: #fff6ee;
   --solar-soft-bg: #ffffff;
-  --solar-footer-bg: #ffc93d;
-  --solar-hill: #ffb01f;
-  --solar-hill-mid: #0e2f7a;
-  --solar-cloud: #ffffff;
-  --solar-orange: #e84100;
+  --solar-footer-bg: #fff4ea;
+  --solar-hill: #ffb27c;
+  --solar-hill-mid: #f26a26;
+  --solar-cloud: #fffdfb;
+  --solar-orange: #e8430a;
   --solar-orange-hover: #c43700;
-  --solar-cta: #0b1b3d;
-  --solar-cta-hover: #1d3162;
+  --solar-cta: #d63c06;
+  --solar-cta-hover: #b83204;
   --solar-cta-ink: #ffffff;
-  --solar-logo-mark: #ffffff;
+  --solar-logo-mark: #e8430a;
   --solar-svg-fill: #ffffff;
-  --solar-svg-ink: #0b1b3d;
-  --solar-svg-accent: #ffc93d;
-  --solar-sun: #fff3b0;
-  --solar-map-fill: var(--solar-svg-fill);
+  --solar-svg-ink: #2a1c14;
+  --solar-svg-accent: #f26023;
+  --solar-sun: #ffc670;
+  --solar-map-fill: #ffe2cc;
   --solar-guide-1: #ffffff;
-  --solar-guide-2: #d9e8ff;
-  --solar-guide-3: #ffc93d;
-  --solar-guide-4: #ff5a0a;
+  --solar-guide-2: #fff2e7;
+  --solar-guide-3: #ffe4d1;
+  --solar-guide-4: #ffd3b5;
   --solar-panel-deep: #0b2f75;
   --solar-panel-bright: #2b7fff;
   --solar-panel-grid: #93c5fd;
   --solar-panel-glint: #fff6cc;
-  --solar-pulse: #ffe08a;
+  --solar-pulse: #ffce6b;
   --solar-yellow: var(--solar-canvas);
   --solar-yellow-bar: var(--solar-header-bg);
   --solar-yellow-soft: var(--solar-hill);
@@ -125,31 +125,31 @@
   --illust-surface: var(--solar-svg-fill);
   --illust-mid: var(--solar-hill);
   --illust-tint: var(--solar-hill-mid);
-  --solar-hero-svg-line: #ffffff;
-  --secondary: #eaf1fb;
-  --secondary-foreground: #0b1b3d;
-  --muted: #eff4fb;
-  --muted-foreground: #56688a;
-  --accent: #eaf1fb;
-  --accent-foreground: #0b1b3d;
+  --solar-hero-svg-line: #ffb45e;
+  --secondary: #fff1e6;
+  --secondary-foreground: #1c1410;
+  --muted: #fff6ef;
+  --muted-foreground: #6a574c;
+  --accent: #fff1e6;
+  --accent-foreground: #1c1410;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #dce5f2;
-  --input: #dce5f2;
-  --ring: #2b7fff;
-  --chart-1: #ffc93d;
-  --chart-2: #ff8a1f;
-  --chart-3: #ff5a0a;
-  --chart-4: #e84100;
-  --chart-5: #0e2f7a;
+  --border: #f0dfd3;
+  --input: #f0dfd3;
+  --ring: #e8430a;
+  --chart-1: #e8430a;
+  --chart-2: #ff9a5c;
+  --chart-3: #ffc670;
+  --chart-4: #f26a26;
+  --chart-5: #2b7fff;
   --radius: 0.625rem;
-  --sidebar: #f7faff;
-  --sidebar-foreground: #0b1b3d;
-  --sidebar-primary: #ff5a0a;
+  --sidebar: #fffaf5;
+  --sidebar-foreground: #1c1410;
+  --sidebar-primary: #e8430a;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eaf1fb;
-  --sidebar-accent-foreground: #0b1b3d;
-  --sidebar-border: #dce5f2;
-  --sidebar-ring: #2b7fff;
+  --sidebar-accent: #fff1e6;
+  --sidebar-accent-foreground: #1c1410;
+  --sidebar-border: #f0dfd3;
+  --sidebar-ring: #e8430a;
   --skullet-base: rgb(0 0 0 / 0.06);
   --skullet-highlight: rgb(255 255 255 / 0.72);
   --skullet-animation: shimmer;
@@ -504,17 +504,36 @@
   border: 1.5px solid var(--solar-ink);
   background-color: var(--background);
   color: var(--foreground);
-  box-shadow: 0 22px 44px -18px rgb(11 27 61 / 0.22);
+  box-shadow: 0 22px 44px -18px rgb(88 34 8 / 0.18);
 }
 
-/* Sun gold footer: navy type, orange brand mark, navy actions */
+/* Light glass bar over the sunset hero: warm white with a hairline rule */
+.ssp-home-header {
+  border-bottom: 1px solid rgb(28 20 16 / 0.08);
+}
+
+/* Golden-hour hero sky: warm white melting into a peach sunset with a low sun glow */
+.ssp-hero-sky {
+  background-color: var(--solar-header-bg);
+  background-image:
+    radial-gradient(
+      58% 52% at 76% 98%,
+      rgb(255 160 88 / 0.78) 0%,
+      rgb(255 160 88 / 0) 72%
+    ),
+    linear-gradient(
+      180deg,
+      #fffbf8 0%,
+      #fff2e6 34%,
+      #ffe3cd 66%,
+      #ffcfad 100%
+    );
+}
+
+/* Warm cream footer: espresso ink, orange brand mark and actions */
 .ssp-site-footer {
-  --solar-ink: #0b1b3d;
-  --solar-ink-soft: #3a4b6e;
-  --solar-cta: #0b1b3d;
-  --solar-cta-hover: #1d3162;
-  --solar-cta-ink: #ffffff;
-  --solar-logo-mark: #ff5a0a;
+  border-top: 1px solid rgb(28 20 16 / 0.1);
+  --solar-logo-mark: #e8430a;
 }
 
 /* Keep brand logo mark high-contrast across header and footer */

@@ -65,8 +65,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      style={{ backgroundColor: "var(--solar-header-bg)" }}
-      className="relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden text-[var(--solar-ink)] sm:justify-start md:min-h-[calc(100dvh-6.25rem)]"
+      className="ssp-hero-sky relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden text-[var(--solar-ink)] sm:justify-start md:min-h-[calc(100dvh-6.25rem)]"
     >
       {mode === "images" && (
         <div className="pointer-events-none absolute inset-0 z-0">

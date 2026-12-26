@@ -27,9 +27,12 @@ const SECTOR_TONES: Record<string, "yellow" | "neutral" | "orange"> = {
 }
 
 const SECTOR_BACKGROUNDS: Record<string, string> = {
-  "residential-solar-solutions": "var(--solar-band-bg)",
-  "commercial-solar-solutions": "var(--solar-canvas)",
-  "agricultural-solar-solutions": "var(--solar-about-bg)",
+  "residential-solar-solutions":
+    "linear-gradient(180deg, #fff6ee 0%, #ffe6d2 100%)",
+  "commercial-solar-solutions":
+    "linear-gradient(180deg, #fff1e6 0%, #ffdcc2 100%)",
+  "agricultural-solar-solutions":
+    "linear-gradient(180deg, #fff8f1 0%, #ffe8d5 100%)",
 }
 
 function SectorBand({
@@ -88,8 +91,8 @@ function SectorBand({
     <article
       ref={ref}
       style={{
-        backgroundColor:
-          SECTOR_BACKGROUNDS[solution.slug] ?? "var(--solar-band-bg)",
+        backgroundColor: "var(--solar-band-bg)",
+        backgroundImage: SECTOR_BACKGROUNDS[solution.slug],
       }}
       className={cn(
         "relative flex w-full flex-col justify-start overflow-hidden sm:min-h-[76dvh] lg:min-h-[82dvh]",

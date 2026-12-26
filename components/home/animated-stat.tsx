@@ -66,7 +66,7 @@ export function AnimatedMetricCard({
   value: number
   decimals?: number
   prefix?: string
-  suffix?: string
+  suffix?: React.ReactNode
   format?: boolean
   percent?: number
   label: string
