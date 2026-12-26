@@ -1,5 +1,6 @@
 import { BadgeCheckIcon, StarIcon } from "lucide-react"
 
+import { GoogleColorIcon } from "@/components/brand-icons"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   Tooltip,
@@ -47,7 +48,7 @@ export function ReviewCard({
       <div className="flex flex-col gap-3.5">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <div
-            className="flex items-center gap-0.5"
+            className="flex items-center gap-0.5 text-[var(--solar-orange)]"
             aria-label={`${review.rating} out of 5 stars`}
           >
             {Array.from({ length: 5 }, (_, idx) => (
@@ -55,8 +56,8 @@ export function ReviewCard({
                 key={idx}
                 className={
                   idx < starCount
-                    ? "size-4 fill-foreground text-foreground"
-                    : "size-4 text-muted-foreground/35"
+                    ? "size-4 fill-current"
+                    : "size-4 text-muted-foreground/30"
                 }
                 aria-hidden="true"
               />
@@ -67,7 +68,7 @@ export function ReviewCard({
           </span>
           <time
             dateTime={review.date}
-            className="text-xs font-medium tabular-nums text-muted-foreground"
+            className="text-xs font-semibold tabular-nums text-foreground/80"
           >
             {formattedDate}
           </time>
@@ -79,10 +80,18 @@ export function ReviewCard({
       </div>
 
       <div className="flex items-center gap-3.5">
-        <Avatar size="lg">
-          <AvatarImage src={review.avatar} alt={review.customerName} />
-          <AvatarFallback>{getInitials(review.customerName)}</AvatarFallback>
-        </Avatar>
+        <div className="relative shrink-0">
+          <Avatar size="lg">
+            <AvatarImage src={review.avatar} alt={review.customerName} />
+            <AvatarFallback>{getInitials(review.customerName)}</AvatarFallback>
+          </Avatar>
+          <span
+            className="absolute -end-1 -bottom-1 flex size-5 items-center justify-center rounded-full border border-foreground bg-background"
+            aria-hidden="true"
+          >
+            <GoogleColorIcon className="size-3" />
+          </span>
+        </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <p className="truncate text-[15px] font-semibold text-foreground">
@@ -95,7 +104,7 @@ export function ReviewCard({
                   aria-label={
                     locale === "ur" ? "تصدیق شدہ تنصیب" : "Verified installation"
                   }
-                  className="inline-flex shrink-0 items-center justify-center rounded-full text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex shrink-0 items-center justify-center rounded-full text-[var(--solar-orange)] outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <BadgeCheckIcon className="size-4" aria-hidden="true" />
                 </TooltipTrigger>
