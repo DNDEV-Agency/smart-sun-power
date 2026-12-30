@@ -9,6 +9,7 @@ import {
   XTwitterIcon,
   YouTubeIcon,
 } from "@/components/brand-icons"
+import { FooterCopyright } from "@/components/footer-copyright"
 import { FooterReveal } from "@/components/home/footer-reveal"
 import { PaymentBadges } from "@/components/payment-badges"
 import { SiteLogo } from "@/components/site-logo"
@@ -226,9 +227,7 @@ export function SiteFooter() {
             <PaymentBadges locale={locale} />
           </div>
 
-          <p className="text-xs font-semibold text-[var(--solar-ink)]">
-            {t("copyright", { year: 2026 })}
-          </p>
+          <FooterCopyright initialYear={new Date().getFullYear()} />
         </div>
         </div>
       </FooterReveal>

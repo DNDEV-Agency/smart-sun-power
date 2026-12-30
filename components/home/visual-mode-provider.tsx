@@ -22,7 +22,7 @@ export function HomeVisualModeProvider({
 }: {
   children: React.ReactNode
 }) {
-  const [mode, setMode] = React.useState<VisualMode>("illustrations")
+  const [mode, setMode] = React.useState<VisualMode>("images")
 
   const value = React.useMemo(
     () => ({

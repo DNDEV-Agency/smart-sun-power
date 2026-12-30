@@ -130,10 +130,11 @@ function createCheckoutSchema(locale: AppLocale) {
 type CheckoutValues = z.infer<ReturnType<typeof createCheckoutSchema>>
 
 function generateOrderMeta() {
+  const now = new Date()
   const rand = Math.floor(1000 + Math.random() * 9000)
   return {
-    id: `SSP-2026-${rand}`,
-    createdAt: new Date().toISOString(),
+    id: `SSP-${now.getFullYear()}-${rand}`,
+    createdAt: now.toISOString(),
   }
 }
 
