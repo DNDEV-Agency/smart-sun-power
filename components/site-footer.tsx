@@ -76,7 +76,7 @@ export function SiteFooter() {
                         variant="outline-invert"
                         size="icon-sm"
                         aria-label={label}
-                        className="border-[var(--solar-ink)] bg-transparent text-[var(--solar-ink)] hover:border-[var(--solar-cta)] hover:bg-[var(--solar-cta)] hover:text-[var(--solar-cta-ink)]"
+                        className="bg-[var(--solar-ink)]/[0.07] text-[var(--solar-ink)] hover:bg-[var(--solar-cta)] hover:text-[var(--solar-cta-ink)]"
                         render={
                           <a
                             href={href}
@@ -176,7 +176,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-[var(--solar-ink)] pt-6">
+        <div className="flex flex-col gap-5 border-t border-[var(--solar-divider)] pt-6">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[var(--solar-ink)]">
               <Link

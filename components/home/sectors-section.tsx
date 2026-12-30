@@ -2,6 +2,7 @@
 
 import { ArrowRightIcon } from "lucide-react"
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
+import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
@@ -32,6 +33,23 @@ const SECTOR_BACKGROUNDS: Record<string, string> = {
   "agricultural-solar-solutions": "#fff7ee",
 }
 
+const SECTOR_IMAGES: Partial<
+  Record<string, { src: string; objectPositionClass: string }>
+> = {
+  "residential-solar-solutions": {
+    src: "/images/residential-banner.png",
+    objectPositionClass: "object-[68%_center] sm:object-center",
+  },
+  "commercial-solar-solutions": {
+    src: "/images/commercial-banner.png",
+    objectPositionClass: "object-[26%_center] sm:object-[center_60%]",
+  },
+  "agricultural-solar-solutions": {
+    src: "/images/agricultural-banner.png",
+    objectPositionClass: "object-[74%_bottom] sm:object-[center_65%]",
+  },
+}
+
 function SectorBand({
   solution,
   idx,
@@ -52,6 +70,7 @@ function SectorBand({
   const isReversed = idx % 2 === 1
   const isLast = idx === total - 1
   const title = getLocalized(solution.title, locale)
+  const sectorImage = SECTOR_IMAGES[solution.slug]
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -93,29 +112,47 @@ function SectorBand({
       }}
       className={cn(
         "relative flex w-full flex-col justify-start overflow-hidden sm:min-h-[76dvh] lg:min-h-[82dvh]",
-        mode === "images" ? "min-h-[420px]" : "min-h-0",
+        mode === "images"
+          ? sectorImage
+            ? "min-h-[540px]"
+            : "min-h-[420px]"
+          : "min-h-0",
         !isLast && "border-b border-[var(--solar-floor)]"
       )}
     >
-      {mode === "images" && (
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <EditorialPhotoPlaceholder
-            tone={SECTOR_TONES[solution.slug] ?? "yellow"}
-          />
-        </div>
-      )}
+      {mode === "images" &&
+        (sectorImage ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 rtl:-scale-x-100"
+          >
+            <Image
+              src={sectorImage.src}
+              alt=""
+              fill
+              sizes="100vw"
+              className={cn("object-cover", sectorImage.objectPositionClass)}
+            />
+          </div>
+        ) : (
+          <div className="pointer-events-none absolute inset-0 z-0">
+            <EditorialPhotoPlaceholder
+              tone={SECTOR_TONES[solution.slug] ?? "yellow"}
+            />
+          </div>
+        ))}
 
       {/* Floating elevated copy card with gentle parallax depth */}
       <div
         className={cn(
           "relative z-10 mx-auto w-full max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 sm:pb-64 lg:px-8 lg:pt-16 lg:pb-24",
-          mode === "images" ? "pb-12" : "pb-4"
+          mode === "images" ? (sectorImage ? "pb-52" : "pb-12") : "pb-4"
         )}
       >
         <motion.div
           style={{ y: cardY }}
           className={cn(
-            "ssp-floating-card flex w-full max-w-[460px] flex-col gap-4 p-6 sm:p-8",
+            "ssp-glass-card flex w-full max-w-[460px] flex-col gap-4 p-6 sm:p-8",
             isReversed && "lg:ms-auto"
           )}
         >
@@ -130,7 +167,7 @@ function SectorBand({
           <div className="pt-1">
             <Link
               href={`/services/${solution.slug}`}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-[var(--solar-cta)] px-5 text-sm font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--solar-cta)] px-5 text-sm font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
             >
               <span>{viewDetailsLabel}</span>
               <ArrowRightIcon

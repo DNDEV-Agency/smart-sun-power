@@ -119,7 +119,7 @@ export function AnimatedMetricCard({
       </div>
 
       <div
-        className="mt-4 h-[3px] w-full overflow-hidden rounded-none bg-transparent"
+        className="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-[var(--solar-ink)]/10"
         aria-hidden="true"
       >
         <motion.div
@@ -134,7 +134,7 @@ export function AnimatedMetricCard({
                   ease: [0.23, 1, 0.32, 1],
                 }
           }
-          className="h-full w-full origin-left rounded-none bg-[var(--solar-ink)] rtl:origin-right"
+          className="h-full w-full origin-left rounded-full bg-[var(--solar-cta)]/75 rtl:origin-right"
         />
       </div>
     </div>

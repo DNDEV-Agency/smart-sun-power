@@ -86,7 +86,7 @@ export function ReviewCard({
             <AvatarFallback>{getInitials(review.customerName)}</AvatarFallback>
           </Avatar>
           <span
-            className="absolute -end-1 -bottom-1 flex size-5 items-center justify-center rounded-full border border-foreground bg-background"
+            className="absolute -end-1 -bottom-1 flex size-5 items-center justify-center rounded-full border border-black/10 bg-background shadow-xs"
             aria-hidden="true"
           >
             <GoogleColorIcon className="size-3" />

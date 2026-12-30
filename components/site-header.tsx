@@ -121,6 +121,16 @@ export function SiteHeader() {
 
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  const [scrolled, setScrolled] = React.useState(false)
+
+  React.useEffect(() => {
+    const update = () => {
+      setScrolled(window.scrollY > 24)
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [pathname])
 
   React.useEffect(() => {
     const openSearch = () => setSearchOpen(true)
@@ -168,105 +178,97 @@ export function SiteHeader() {
   )
   const isHome = pathname === "/"
   const headerActionHover =
-    "border border-transparent hover:border-[var(--solar-orange-ink)] hover:bg-transparent hover:text-[var(--solar-orange-ink)] focus:bg-transparent focus:text-[var(--solar-orange-ink)] data-open:border-[var(--solar-orange-ink)] data-open:bg-transparent data-open:text-[var(--solar-orange-ink)] data-open:hover:bg-transparent data-open:focus:bg-transparent data-popup-open:border-[var(--solar-orange-ink)] data-popup-open:bg-transparent data-popup-open:hover:bg-transparent data-popup-open:text-[var(--solar-orange-ink)] aria-expanded:border-[var(--solar-orange-ink)] aria-expanded:bg-transparent aria-expanded:text-[var(--solar-orange-ink)]"
+    "border border-transparent hover:bg-[var(--solar-ink)]/6 hover:text-[var(--solar-ink)] focus:bg-[var(--solar-ink)]/6 data-open:bg-[var(--solar-ink)]/8 data-popup-open:bg-[var(--solar-ink)]/8 aria-expanded:bg-[var(--solar-ink)]/8"
 
-  return (
-    <>
-      <div
-        className={cn(
-          "hidden text-xs md:block",
-          isHome
-            ? "bg-[var(--solar-header-bg)] text-[var(--solar-ink)]"
-            : "border-b bg-muted/35 text-muted-foreground"
-        )}
-      >
-        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-5">
-            <a
-              href={`tel:${SITE_CONFIG.phoneKarachi.replace(/\s+/g, "")}`}
-              dir="ltr"
-              className={cn(
-                "flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-[var(--solar-orange-ink)]",
-                isHome ? "text-current" : "text-foreground"
-              )}
-            >
-              <WhatsAppIcon className="size-3.5 text-[var(--solar-orange-ink)]" />
-              <span>Khi: {SITE_CONFIG.phoneKarachi}</span>
-            </a>
-            <a
-              href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`}
-              dir="ltr"
-              className={cn(
-                "flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-[var(--solar-orange-ink)]",
-                isHome ? "text-current" : "text-foreground"
-              )}
-            >
-              <WhatsAppIcon className="size-3.5 text-[var(--solar-orange-ink)]" />
-              <span>Isl: {SITE_CONFIG.phoneSales}</span>
-            </a>
-            <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              className={cn(
-                "hidden items-center gap-1.5 font-medium transition-colors hover:text-[var(--solar-orange-ink)] lg:flex",
-                isHome ? "text-current" : "text-muted-foreground"
-              )}
-            >
-              <MailIcon
-                className="size-3.5 text-[var(--solar-orange-ink)]"
-                aria-hidden="true"
-              />
-              <span>{SITE_CONFIG.email}</span>
-            </a>
-          </div>
-
-          <div className="flex items-center gap-3.5">
-            <Link
-              href="/reviews"
-              className={cn(
-                "font-medium transition-colors hover:text-[var(--solar-orange-ink)]",
-                isHome ? "text-current" : "text-muted-foreground"
-              )}
-            >
-              {t("reviews")}
-            </Link>
-            <Separator
-              orientation="vertical"
-              size="sm"
-              className={isHome ? "bg-[var(--solar-ink)]" : undefined}
-            />
-            {SOCIAL_LINKS.map(({ href, label, Icon }) => (
-              <Tooltip key={label}>
-                <TooltipTrigger
-                  render={
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className={cn(
-                        "transition-colors hover:text-[var(--solar-orange-ink)]",
-                        isHome ? "text-current" : "text-muted-foreground"
-                      )}
-                    />
-                  }
-                >
-                  <Icon className="size-3.5" />
-                </TooltipTrigger>
-                <TooltipContent side="bottom">{label}</TooltipContent>
-              </Tooltip>
-            ))}
-          </div>
-        </div>
+  const utilityBarInner = (
+    <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="flex items-center gap-5">
+        <a
+          href={`tel:${SITE_CONFIG.phoneKarachi.replace(/\s+/g, "")}`}
+          dir="ltr"
+          className={cn(
+            "flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-[var(--solar-orange-ink)]",
+            isHome ? "text-current" : "text-foreground"
+          )}
+        >
+          <WhatsAppIcon className="size-3.5 text-[var(--solar-orange-ink)]" />
+          <span>Khi: {SITE_CONFIG.phoneKarachi}</span>
+        </a>
+        <a
+          href={`tel:${SITE_CONFIG.phoneSales.replace(/\s+/g, "")}`}
+          dir="ltr"
+          className={cn(
+            "flex items-center gap-1.5 font-medium tabular-nums transition-colors hover:text-[var(--solar-orange-ink)]",
+            isHome ? "text-current" : "text-foreground"
+          )}
+        >
+          <WhatsAppIcon className="size-3.5 text-[var(--solar-orange-ink)]" />
+          <span>Isl: {SITE_CONFIG.phoneSales}</span>
+        </a>
+        <a
+          href={`mailto:${SITE_CONFIG.email}`}
+          className={cn(
+            "hidden items-center gap-1.5 font-medium transition-colors hover:text-[var(--solar-orange-ink)] lg:flex",
+            isHome ? "text-current" : "text-muted-foreground"
+          )}
+        >
+          <MailIcon
+            className="size-3.5 text-[var(--solar-orange-ink)]"
+            aria-hidden="true"
+          />
+          <span>{SITE_CONFIG.email}</span>
+        </a>
       </div>
 
-      <header
-        className={cn(
-          "sticky top-0 z-40 w-full pt-[env(safe-area-inset-top,0px)]",
-          isHome
-            ? "ssp-home-header bg-[var(--solar-header-bg)] text-[var(--solar-ink)]"
-            : "border-b bg-background"
-        )}
-      >
+      <div className="flex items-center gap-3.5">
+        <Link
+          href="/reviews"
+          className={cn(
+            "font-medium transition-colors hover:text-[var(--solar-orange-ink)]",
+            isHome ? "text-current" : "text-muted-foreground"
+          )}
+        >
+          {t("reviews")}
+        </Link>
+        <Separator
+          orientation="vertical"
+          size="sm"
+          className={isHome ? "bg-[var(--solar-ink)]/20" : undefined}
+        />
+        {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+          <Tooltip key={label}>
+            <TooltipTrigger
+              render={
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className={cn(
+                    "transition-colors hover:text-[var(--solar-orange-ink)]",
+                    isHome ? "text-current" : "text-muted-foreground"
+                  )}
+                />
+              }
+            >
+              <Icon className="size-3.5" />
+            </TooltipTrigger>
+            <TooltipContent side="bottom">{label}</TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+    </div>
+  )
+
+  const headerElement = (
+    <header
+      className={cn(
+        "w-full pt-[env(safe-area-inset-top,0px)]",
+        isHome
+          ? "ssp-home-header bg-transparent text-[var(--solar-ink)]"
+          : "sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-xl backdrop-saturate-150"
+      )}
+    >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-6 lg:px-8">
           <Link
             href="/"
@@ -299,7 +301,7 @@ export function SiteHeader() {
                         key={service.slug}
                         render={<Link href={`/services/${service.slug}`} />}
                         current={pathname === `/services/${service.slug}`}
-                        className="group/navitem items-center gap-3 rounded-none p-2"
+                        className="group/navitem items-center gap-3 rounded-xl p-2"
                       >
                         <NavServiceIcon slug={service.slug} />
                         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -378,9 +380,9 @@ export function SiteHeader() {
                         key={cat.slug}
                         render={<Link href={`/shop/${cat.slug}`} />}
                         current={pathname === `/shop/${cat.slug}`}
-                        className="group/navitem items-start gap-3 rounded-none p-2.5"
+                        className="group/navitem items-start gap-3 rounded-xl p-2.5"
                       >
-                        <div className="size-12 shrink-0 overflow-hidden border border-border/60 bg-white">
+                        <div className="size-12 shrink-0 overflow-hidden rounded-xl border border-border/60 bg-white">
                           <ProductImage
                             src={cat.image}
                             alt={getLocalized(cat.name, locale)}
@@ -697,11 +699,7 @@ export function SiteHeader() {
                   rel="noopener noreferrer"
                 />
               }
-              className={cn(
-                "ms-1 hidden md:inline-flex",
-                isHome &&
-                  "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
-              )}
+              className="ms-1 hidden md:inline-flex"
             >
               <WhatsAppIcon data-icon="inline-start" aria-hidden="true" />
               {t("consultation")}
@@ -720,7 +718,9 @@ export function SiteHeader() {
                           className={cn(
                             "lg:hidden",
                             isHome &&
-                              "border-current bg-transparent text-current hover:bg-transparent hover:opacity-75"
+                              (scrolled
+                                ? "bg-[var(--solar-ink)]/[0.06] text-[var(--solar-ink)] hover:bg-[var(--solar-ink)]/[0.11]"
+                                : "bg-white/70 text-[var(--solar-ink)] backdrop-blur-md hover:bg-white/90")
                           )}
                           aria-label={t("menu")}
                         />
@@ -915,6 +915,41 @@ export function SiteHeader() {
           </div>
         </div>
       </header>
+  )
+
+  return (
+    <>
+      {isHome ? (
+        <div
+          className={cn(
+            "fixed inset-x-0 top-0 z-40 w-full transition-[background-color,box-shadow,border-color] duration-200 ease-[var(--ease-out)]",
+            scrolled
+              ? "border-b border-[var(--solar-ink)]/8 bg-white/82 shadow-[0_8px_28px_-12px_rgb(28_20_16/0.14)] backdrop-blur-xl backdrop-saturate-150"
+              : "border-b border-transparent bg-transparent"
+          )}
+        >
+          <div
+            className={cn(
+              "hidden transition-[grid-template-rows,opacity] duration-200 ease-[var(--ease-out)] md:grid",
+              scrolled
+                ? "pointer-events-none grid-rows-[0fr] opacity-0"
+                : "grid-rows-[1fr] opacity-100"
+            )}
+          >
+            <div className="overflow-hidden border-b border-[var(--solar-ink)]/8 text-xs text-[var(--solar-ink)]">
+              {utilityBarInner}
+            </div>
+          </div>
+          {headerElement}
+        </div>
+      ) : (
+        <>
+          <div className="hidden border-b border-border/80 bg-muted/35 text-xs text-muted-foreground md:block">
+            {utilityBarInner}
+          </div>
+          {headerElement}
+        </>
+      )}
 
       <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} />
       <CartDrawer />
@@ -925,11 +960,7 @@ export function SiteHeader() {
           variant="default"
           size="icon-xl"
           aria-label={tCommon("whatsappUs")}
-          className={cn(
-            "md:hidden",
-            isHome &&
-              "border border-[var(--solar-border)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]"
-          )}
+          className="shadow-[0_10px_24px_-6px_rgb(208_67_8/0.5)] md:hidden"
           render={
             <a href={whatsAppHref} target="_blank" rel="noopener noreferrer" />
           }

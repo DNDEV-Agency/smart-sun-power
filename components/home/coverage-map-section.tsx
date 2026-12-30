@@ -83,17 +83,17 @@ export function CoverageMapSection() {
                 <path
                   d="M276 22 L318 32 L362 56 L380 78 L342 98 L314 114 L318 142 L338 158 L316 184 L298 206 L278 232 L252 252 L242 284 L240 318 L234 348 L208 356 L186 346 L166 348 L138 332 L98 328 L52 328 L34 306 L40 278 L30 250 L64 232 L92 222 L120 212 L152 198 L174 176 L192 154 L204 128 L208 106 L224 88 L234 64 L250 40 Z"
                   fill="var(--solar-map-fill)"
-                  stroke="var(--solar-svg-ink)"
-                  strokeWidth="2.4"
+                  stroke="rgb(194 120 72 / 0.45)"
+                  strokeWidth="1.5"
                   strokeLinejoin="round"
                 />
 
                 <path
                   d="M268 120 L302 178 L166 344"
                   fill="none"
-                  stroke="var(--solar-svg-ink)"
-                  strokeWidth="1.9"
-                  strokeDasharray="6 6"
+                  stroke="rgb(28 20 16 / 0.25)"
+                  strokeWidth="1.4"
+                  strokeDasharray="5 5"
                 />
 
                 {SITE_CONFIG.offices.map((office) => {
@@ -127,13 +127,9 @@ export function CoverageMapSection() {
                       )}
                       <circle
                         r={isActive ? 10 : 7}
-                        fill={
-                          isActive
-                            ? "var(--solar-cta)"
-                            : "var(--solar-svg-ink)"
-                        }
-                        stroke="var(--solar-svg-ink)"
-                        strokeWidth="2"
+                        fill={isActive ? "var(--solar-cta)" : "#4a3b32"}
+                        stroke="#ffffff"
+                        strokeWidth={isActive ? 2.5 : 2}
                       />
                       <circle
                         r={isActive ? 3.5 : 2.5}
@@ -163,7 +159,7 @@ export function CoverageMapSection() {
               </svg>
             </div>
 
-            <div className="flex flex-col gap-3 border-t border-[var(--solar-ink)] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border-t border-[var(--solar-divider)] pt-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-[var(--solar-ink)]">
                   {locale === "ur" ? activeOffice.cityUr : activeOffice.cityEn}
@@ -178,7 +174,7 @@ export function CoverageMapSection() {
                 href={activeOffice.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-[var(--solar-cta)] px-4.5 text-xs font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
+                className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-[var(--solar-cta)] px-4.5 text-xs font-semibold text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] sm:h-10 sm:w-auto"
               >
                 <span>
                   {locale === "ur" ? "گوگل میپس پر کھولیں" : "Open Google Maps"}
@@ -203,8 +199,10 @@ export function CoverageMapSection() {
                   key={office.id}
                   onClick={() => setActiveId(office.id)}
                   className={cn(
-                    "ssp-floating-card flex min-w-0 cursor-pointer flex-col gap-3 p-5 transition-[transform,opacity] duration-150",
-                    isSelected ? "opacity-100" : "opacity-90 hover:opacity-100"
+                    "ssp-floating-card flex min-w-0 cursor-pointer flex-col gap-3 p-5 transition-[transform,background-color,box-shadow] duration-150",
+                    isSelected
+                      ? "bg-background shadow-[0_12px_28px_-14px_rgb(28_20_16/0.16)]"
+                      : "bg-background/85 hover:bg-background"
                   )}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
@@ -224,7 +222,7 @@ export function CoverageMapSection() {
                     </div>
 
                     {office.id === "karachi-office" && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-foreground px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-foreground">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-500/12 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--solar-ink)]">
                         <StarIcon
                           className="size-3 fill-[var(--solar-orange)] text-[var(--solar-orange)]"
                           aria-hidden="true"
@@ -238,7 +236,7 @@ export function CoverageMapSection() {
                     {locale === "ur" ? office.addressUr : office.addressEn}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-foreground pt-3 text-xs font-semibold text-foreground">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[var(--solar-divider)] pt-3 text-xs font-semibold text-foreground">
                     <a
                       href={`tel:${office.phone.replace(/\s+/g, "")}`}
                       dir="ltr"

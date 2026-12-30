@@ -218,7 +218,7 @@ export default async function ServiceDetailPage({
                     key={step.title.en}
                     className="flex flex-col gap-2 lg:px-6 lg:first:ps-0 lg:last:pe-0"
                   >
-                    <span className="inline-flex w-fit items-center rounded-full border border-[var(--solar-ink)] bg-[var(--solar-cta)] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[var(--solar-cta-ink)]">
+                    <span className="inline-flex w-fit items-center rounded-full bg-[var(--solar-cta)] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[var(--solar-cta-ink)]">
                       {typedLocale === "ur"
                         ? `مرحلہ ${idx + 1}`
                         : `Step ${idx + 1}`}

@@ -37,7 +37,7 @@ export function AboutMetricsSection() {
             />
             <Link
               href="/about"
-              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-2 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-transparent px-5 text-[15px] font-semibold whitespace-nowrap text-[var(--solar-ink)] transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-ink)] hover:text-[var(--solar-about-bg)] active:scale-[0.97] @md/actions:flex-initial"
+              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-2 rounded-full bg-[var(--solar-ink)]/[0.06] px-5 text-[15px] font-semibold whitespace-nowrap text-[var(--solar-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-ink)]/[0.11] active:scale-[0.97] @md/actions:flex-initial"
             >
               <span>{t("aboutCta")}</span>
               <ArrowRightIcon

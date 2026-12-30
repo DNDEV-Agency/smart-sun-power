@@ -105,7 +105,7 @@ export function ProductCard({
 
   return (
     <article className="group relative flex h-full min-w-0 flex-col">
-      <div className="relative aspect-square w-full overflow-hidden border border-border/60 bg-white dark:bg-white/95">
+      <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border/60 bg-white dark:bg-white/95">
         <ViewTransition name={`product-image-${product.slug}`}>
           <ProductImage
             src={product.images[0]}

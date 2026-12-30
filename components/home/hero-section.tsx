@@ -2,6 +2,7 @@
 
 import { PackageIcon } from "lucide-react"
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
+import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 import * as React from "react"
 
@@ -11,10 +12,7 @@ import {
   HeroSolarSceneMobileSvg,
   HeroSolarSceneSvg,
 } from "@/components/home/solar-scene-svgs"
-import {
-  EditorialPhotoPlaceholder,
-  useHomeVisualMode,
-} from "@/components/home/visual-mode-provider"
+import { useHomeVisualMode } from "@/components/home/visual-mode-provider"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl } from "@/lib/site-config"
@@ -65,28 +63,45 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="ssp-hero-sky relative flex min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden text-[var(--solar-ink)] sm:justify-start md:min-h-[calc(100dvh-6.25rem)]"
+      className="ssp-hero-sky relative flex min-h-dvh w-full flex-col justify-between overflow-hidden text-[var(--solar-ink)] sm:justify-start"
     >
       {mode === "images" && (
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <EditorialPhotoPlaceholder tone="yellow" />
-        </div>
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 rtl:-scale-x-100"
+          >
+            <Image
+              src="/images/hero-banner.png"
+              alt=""
+              fill
+              sizes="100vw"
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover object-[70%_bottom] sm:object-[center_65%]"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-36 bg-gradient-to-b from-[#fff7ef]/55 via-[#fff7ef]/22 to-transparent"
+          />
+        </>
       )}
 
-      {/* Compact elevated floating card */}
+      {/* Frosted glass hero card cleared beneath the overlaid header */}
       <div
         className={cn(
-          "relative z-10 mx-auto w-full max-w-7xl px-4 pt-7 sm:px-6 sm:pt-14 sm:pb-56 lg:px-8 lg:pt-12 lg:pb-60",
-          mode === "images" ? "pb-12" : "pb-3"
+          "relative z-10 mx-auto w-full max-w-7xl px-4 pt-24 sm:px-6 sm:pt-28 sm:pb-48 md:pt-36 lg:px-8 lg:pt-38 lg:pb-52",
+          mode === "images" ? "pb-52" : "pb-6"
         )}
       >
         <motion.div
           style={{ y: cardY }}
-          className="ssp-floating-card flex max-w-[540px] flex-col gap-5 p-6 sm:p-8 lg:max-w-[624px] lg:p-9 xl:max-w-[648px]"
+          className="ssp-glass-card flex max-w-[540px] flex-col gap-5 p-6 sm:p-8 lg:max-w-[624px] lg:p-9 xl:max-w-[648px]"
         >
           <h1 className="text-[32px] leading-[1.05] font-semibold tracking-[-0.04em] text-foreground sm:text-[42px] lg:text-[48px] rtl:font-[family-name:var(--font-urdu)] rtl:text-[32px] rtl:leading-[1.35] rtl:tracking-normal sm:rtl:text-[40px]">
             {t("heroTitlePrefix")}
-            <span className="text-[var(--solar-orange)]">
+            <span className="text-[var(--solar-orange-ink)]">
               {t("heroTitleHighlight")}
             </span>
             {t("heroTitleSuffix")}
@@ -101,7 +116,7 @@ export function HeroSection() {
               href={whatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-2.5 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-[var(--solar-cta)] px-5 text-sm font-semibold whitespace-nowrap text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] @sm/actions:flex-initial"
+              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-2.5 rounded-full bg-[var(--solar-cta)] px-5 text-sm font-semibold whitespace-nowrap text-[var(--solar-cta-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-cta-hover)] active:scale-[0.97] @sm/actions:flex-initial"
             >
               <WhatsAppIcon className="size-4.5 shrink-0" aria-hidden="true" />
               <span>{t("heroCtaPrimary")}</span>
@@ -109,7 +124,7 @@ export function HeroSection() {
 
             <Link
               href="/shop/packages"
-              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-foreground bg-transparent px-3.5 text-sm font-semibold whitespace-nowrap text-foreground transition-[transform,background-color,border-color,color] duration-150 ease-[var(--ease-out)] hover:border-[var(--solar-orange-ink)] hover:bg-[var(--solar-orange-ink)]/10 hover:text-[var(--solar-orange-ink)] active:scale-[0.97] @sm/actions:flex-initial"
+              className="inline-flex h-11 min-w-fit flex-1 items-center justify-center gap-1.5 rounded-full bg-white/85 px-4 text-sm font-semibold whitespace-nowrap text-foreground backdrop-blur-sm transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-white active:scale-[0.97] @sm/actions:flex-initial"
             >
               <PackageIcon className="size-4 shrink-0" aria-hidden="true" />
               <span>{t("heroCtaPackages")}</span>

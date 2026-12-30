@@ -84,8 +84,10 @@
   /* Vivid tangerine palette: flat sunlit orange on warm white, cobalt panels, espresso ink */
   --solar-ink: #1c1410;
   --solar-ink-soft: #6a574c;
-  --solar-border: var(--solar-ink);
-  --solar-floor: var(--solar-ink);
+  --solar-border: rgb(28 20 16 / 0.11);
+  --solar-border-strong: rgb(28 20 16 / 0.18);
+  --solar-floor: rgb(28 20 16 / 0.08);
+  --solar-divider: rgb(28 20 16 / 0.09);
   --solar-canvas: #fff1e3;
   --solar-sky-bg: #ffeedb;
   /* Home header shares the hero sky tone so the two read as one field */
@@ -100,8 +102,8 @@
   --solar-orange: #f25a0a;
   --solar-orange-ink: #c2410c;
   --solar-orange-hover: #ff7a1f;
-  --solar-cta: #f25a0a;
-  --solar-cta-hover: #ff6b1a;
+  --solar-cta: #d44808;
+  --solar-cta-hover: #b93c05;
   --solar-cta-ink: #ffffff;
   --solar-logo-mark: #ff6b1a;
   --solar-svg-fill: #ffffff;
@@ -109,10 +111,10 @@
   --solar-svg-accent: #ff6b1a;
   --solar-sun: #ffd166;
   --solar-map-fill: #ffe3cf;
-  --solar-guide-1: #fffaf5;
-  --solar-guide-2: #fff1e2;
-  --solar-guide-3: #ffe5cc;
-  --solar-guide-4: #ffd5b0;
+  --solar-guide-1: #fff9f4;
+  --solar-guide-2: #fff9f4;
+  --solar-guide-3: #fff9f4;
+  --solar-guide-4: #fff9f4;
   --solar-panel-deep: #0b2f75;
   --solar-panel-bright: #2f86ff;
   --solar-panel-grid: #b7dbff;
@@ -486,8 +488,10 @@
 
 @media (forced-colors: active) {
   .ssp-editorial-card,
-  .ssp-floating-card {
+  .ssp-floating-card,
+  .ssp-glass-card {
     border: 1px solid CanvasText;
+    background-color: Canvas;
   }
 }
 
@@ -496,16 +500,47 @@
   display: none;
 }
 
-/* Sharp architectural 0px corners with solid high-contrast ink borders */
+/* Refined rounded architectural surfaces */
 .ssp-editorial-card {
-  border-radius: 0px;
+  border-radius: 1rem;
 }
 
+/* Frosted glass card for overlays directly on photography */
+.ssp-glass-card {
+  border-radius: 1.25rem;
+  border: 0;
+  background-color: rgb(255 253 250 / 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow:
+    0 20px 44px -18px rgb(28 20 16 / 0.16),
+    0 4px 12px -4px rgb(28 20 16 / 0.06);
+  color: var(--foreground);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .ssp-glass-card {
+    background-color: rgb(255 253 250 / 0.92);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ssp-glass-card {
+    background-color: rgb(255 253 250 / 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Elevated solid card for warm canvas sections (reviews, coverage offices) */
 .ssp-floating-card {
-  border-radius: 0px;
-  border: 1.5px solid var(--solar-ink);
+  border-radius: 1rem;
+  border: 0;
   background-color: var(--background);
   color: var(--foreground);
+  box-shadow:
+    0 2px 10px -2px rgb(28 20 16 / 0.05),
+    0 12px 28px -14px rgb(28 20 16 / 0.09);
 }
 
 /* Home header carries no divider or shadow so it merges into the hero sky */

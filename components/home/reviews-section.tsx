@@ -51,7 +51,7 @@ export async function ReviewsSection({ locale }: { locale: AppLocale }) {
 
           <Link
             href="/reviews"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[var(--solar-ink)] bg-transparent px-4 text-sm font-semibold text-[var(--solar-ink)] transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-ink)] hover:text-[var(--solar-band-bg)] active:scale-[0.97] sm:h-10 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--solar-ink)]/[0.06] px-4 text-sm font-semibold text-[var(--solar-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-ink)]/[0.11] active:scale-[0.97] sm:h-10 sm:w-auto"
           >
             <span>{tCommon("viewAll")}</span>
             <ArrowRightIcon
@@ -94,7 +94,7 @@ export async function ReviewsSection({ locale }: { locale: AppLocale }) {
                 </p>
               </div>
 
-              <div className="flex items-center gap-3.5 border-t border-foreground pt-4">
+              <div className="flex items-center gap-3.5 border-t border-[var(--solar-divider)] pt-4">
                 <div className="relative shrink-0">
                   <Avatar size="lg">
                     <AvatarImage src={review.avatar} alt={review.customerName} />
@@ -103,7 +103,7 @@ export async function ReviewsSection({ locale }: { locale: AppLocale }) {
                     </AvatarFallback>
                   </Avatar>
                   <span
-                    className="absolute -end-1 -bottom-1 flex size-5 items-center justify-center rounded-full border border-foreground bg-white"
+                    className="absolute -end-1 -bottom-1 flex size-5 items-center justify-center rounded-full border border-black/10 bg-white shadow-xs"
                     aria-hidden="true"
                   >
                     <GoogleColorIcon className="size-3" />

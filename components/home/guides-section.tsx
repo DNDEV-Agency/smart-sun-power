@@ -1,23 +1,14 @@
 "use client"
 
 import { ArrowRightIcon } from "lucide-react"
+import Image from "next/image"
 import { useLocale, useTranslations } from "next-intl"
 
-import {
-  EditorialPhotoPlaceholder,
-  useHomeVisualMode,
-} from "@/components/home/visual-mode-provider"
+import { useHomeVisualMode } from "@/components/home/visual-mode-provider"
 import { getLocalized } from "@/data/catalog"
 import { BLOG_POSTS } from "@/data/content"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
-
-const GUIDE_BG_TOKENS = [
-  "var(--solar-guide-1)",
-  "var(--solar-guide-2)",
-  "var(--solar-guide-3)",
-  "var(--solar-guide-4)",
-] as const
 
 export function GuidesSection() {
   const t = useTranslations("home")
@@ -36,7 +27,7 @@ export function GuidesSection() {
 
           <Link
             href="/blog"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-foreground bg-transparent px-4 text-sm font-semibold text-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-foreground hover:text-background active:scale-[0.97] sm:h-10 sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--solar-ink)]/[0.06] px-4 text-sm font-semibold text-foreground transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--solar-ink)]/[0.11] active:scale-[0.97] sm:h-10 sm:w-auto"
           >
             <span>{tCommon("viewAll")}</span>
             <ArrowRightIcon
@@ -46,20 +37,21 @@ export function GuidesSection() {
           </Link>
         </div>
 
-        {/* Sharp 0px aligned editorial cards in a four-step sunrise-orange ramp */}
+        {/* Refined rounded editorial guide cards */}
         <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredGuides.map((post, idx) => (
+          {featuredGuides.map((post) => (
             <article
               key={post.slug}
-              style={{
-                backgroundColor: GUIDE_BG_TOKENS[idx % GUIDE_BG_TOKENS.length],
-              }}
-              className="group relative flex h-full min-h-[300px] min-w-0 flex-col justify-between overflow-hidden rounded-none border-[1.5px] border-[var(--solar-ink)] text-[var(--solar-ink)] transition-[transform,box-shadow] duration-200 ease-[var(--ease-out)] hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgb(0_0_0/0.26)] sm:min-h-[340px]"
+              className="group relative flex h-full min-h-[300px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl bg-[var(--solar-about-bg)] text-[var(--solar-ink)] transition-[transform,box-shadow] duration-200 ease-[var(--ease-out)] hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgb(28_20_16/0.14)] sm:min-h-[340px]"
             >
               {mode === "images" && (
-                <div className="aspect-[16/10] w-full">
-                  <EditorialPhotoPlaceholder
-                    tone={idx % 2 === 0 ? "yellow" : "neutral"}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                  <Image
+                    src={post.image}
+                    alt={getLocalized(post.title, locale)}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.04]"
                   />
                 </div>
               )}
@@ -87,7 +79,7 @@ export function GuidesSection() {
                 <div className="relative z-10">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--solar-ink)] px-4.5 text-sm font-semibold text-white transition-[transform,opacity] duration-150 ease-[var(--ease-out)] hover:opacity-85 active:scale-[0.97] sm:h-10 sm:w-auto"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[var(--solar-ink)]/[0.07] px-4.5 text-sm font-semibold text-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] group-hover:bg-[var(--solar-cta)] group-hover:text-white active:scale-[0.97] sm:h-10 sm:w-auto"
                   >
                     <span>{tCommon("readMore")}</span>
                     <ArrowRightIcon

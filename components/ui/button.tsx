@@ -4,16 +4,16 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,color,background-color,border-color,box-shadow,opacity] duration-150 ease-[var(--ease-out)] outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg[data-icon=inline-end]]:transition-transform [&_svg[data-icon=inline-end]]:duration-150 hover:[&_svg[data-icon=inline-end]]:translate-x-0.5 rtl:hover:[&_svg[data-icon=inline-end]]:-translate-x-0.5",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-4xl border-0 bg-clip-padding text-sm font-medium whitespace-nowrap transition-[transform,color,background-color,border-color,box-shadow,opacity] duration-150 ease-[var(--ease-out)] outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg[data-icon=inline-end]]:transition-transform [&_svg[data-icon=inline-end]]:duration-150 hover:[&_svg[data-icon=inline-end]]:translate-x-0.5 rtl:hover:[&_svg[data-icon=inline-end]]:-translate-x-0.5",
   {
     variants: {
       variant: {
         default:
-          "border-[var(--solar-ink)] bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]",
+          "bg-[var(--solar-cta)] text-[var(--solar-cta-ink)] hover:bg-[var(--solar-cta-hover)]",
         outline:
-          "border-foreground/25 bg-background text-foreground hover:border-foreground/50 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-foreground/25 dark:bg-transparent dark:hover:border-foreground/50 dark:hover:bg-input/30",
+          "bg-[var(--solar-ink)]/[0.06] text-foreground hover:bg-[var(--solar-ink)]/[0.11] aria-expanded:bg-[var(--solar-ink)]/[0.11]",
         "outline-invert":
-          "border-foreground/25 bg-background text-foreground hover:border-foreground hover:bg-foreground hover:text-background hover:-translate-y-0.5 dark:border-foreground/25 dark:bg-transparent dark:hover:border-foreground dark:hover:bg-foreground dark:hover:text-background",
+          "bg-[var(--solar-ink)]/[0.06] text-foreground hover:bg-foreground hover:text-background hover:-translate-y-0.5",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_6%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:

@@ -98,7 +98,7 @@ export function AnnouncementBar() {
     <div
       role="region"
       aria-label={locale === "ur" ? "خصوصی آفر" : "Current offer"}
-      className="ssp-marquee relative w-full overflow-hidden border-b border-[var(--solar-ink)] bg-primary text-primary-foreground"
+      className="ssp-marquee relative w-full overflow-hidden border-b border-black/10 bg-primary text-primary-foreground"
     >
       <div className="mx-auto flex h-9 max-w-7xl items-center gap-2 px-3 text-xs leading-none sm:px-6 lg:px-8">
         <div className="ssp-marquee-viewport min-w-0 flex-1 overflow-hidden">

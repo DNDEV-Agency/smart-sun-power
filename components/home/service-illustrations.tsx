@@ -564,7 +564,7 @@ export function NavServiceIcon({
   return (
     <div
       className={cn(
-        "flex size-11 shrink-0 items-center justify-center rounded-none border border-[var(--solar-ink)] bg-[var(--solar-canvas)] p-1.5",
+        "flex size-11 shrink-0 items-center justify-center rounded-xl border border-[var(--solar-border)] bg-[var(--solar-canvas)]/70 p-1.5",
         className
       )}
     >

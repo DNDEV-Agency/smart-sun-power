@@ -60,7 +60,7 @@ export function VisualModeSwitch() {
       aria-label={
         locale === "ur" ? "پیش نظارہ کنٹرولز" : "Homepage preview controls"
       }
-      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] start-4 z-40 inline-flex items-center rounded-full border border-foreground bg-background p-1 shadow-[0_8px_24px_-6px_rgb(0_0_0/0.24)] md:bottom-5"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] start-4 z-40 inline-flex items-center rounded-full bg-white/85 p-1 shadow-[0_8px_24px_-6px_rgb(28_20_16/0.18)] backdrop-blur-md md:bottom-5"
     >
       <div
         role="group"
