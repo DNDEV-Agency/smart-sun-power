@@ -2,21 +2,20 @@ import { setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 import { ProductDetailClient } from "@/components/product-detail-client"
-import {
-  getCategoryBySlug,
-  getLocalized,
-  getProductBySlug,
-  PRODUCTS,
-} from "@/data/catalog"
+import { getCategoryBySlug, getLocalized } from "@/data/catalog"
 import type { AppLocale } from "@/i18n/routing"
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
   buildProductJsonLd,
 } from "@/lib/seo"
+import { getCatalogSafe } from "@/lib/storefront"
 
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }))
+export const dynamicParams = true
+
+export async function generateStaticParams() {
+  const { products } = await getCatalogSafe()
+  return products.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({
@@ -26,7 +25,8 @@ export async function generateMetadata({
 }) {
   const { locale, slug } = await params
   const typedLocale = locale as AppLocale
-  const product = getProductBySlug(slug)
+  const { products } = await getCatalogSafe()
+  const product = products.find((p) => p.slug === slug)
   if (!product) {
     return {}
   }
@@ -48,14 +48,18 @@ export default async function ProductPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
   const typedLocale = locale as AppLocale
-  const product = getProductBySlug(slug)
+  const { products } = await getCatalogSafe()
+  const product = products.find((p) => p.slug === slug)
   if (!product) {
     notFound()
   }
 
-  const related = PRODUCTS.filter(
-    (p) => p.id !== product.id && (p.category === product.category || p.featured)
-  ).slice(0, 4)
+  const related = products
+    .filter(
+      (p) =>
+        p.id !== product.id && (p.category === product.category || p.featured)
+    )
+    .slice(0, 4)
 
   const category = getCategoryBySlug(product.category)
   const jsonLd = buildProductJsonLd(product, typedLocale)

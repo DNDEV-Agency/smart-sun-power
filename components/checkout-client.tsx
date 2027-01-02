@@ -156,7 +156,9 @@ export function CheckoutClient() {
 
   const [promoInput, setPromoInput] = React.useState("")
   const [appliedPromo, setAppliedPromo] = React.useState<string | null>(null)
+  const [promoDiscountPkr, setPromoDiscountPkr] = React.useState(0)
   const [submitting, setSubmitting] = React.useState(false)
+  const idempotencyKeyRef = React.useRef<string | null>(null)
   const [selectedAddressId, setSelectedAddressId] = React.useState<
     string | null
   >(null)
@@ -188,8 +190,7 @@ export function CheckoutClient() {
     },
   })
 
-  const discountPkr =
-    appliedPromo === "SOLAR5" ? Math.round(subtotalPkr * 0.05) : 0
+  const discountPkr = appliedPromo ? promoDiscountPkr : 0
   const shippingPkr = subtotalPkr >= 200000 || subtotalPkr === 0 ? 0 : 2500
   const totalPkr = Math.max(0, subtotalPkr - discountPkr + shippingPkr)
   const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
@@ -245,12 +246,32 @@ export function CheckoutClient() {
     }
   }, [isAuthenticated, user, addresses, paymentMethods, form])
 
-  const handleApplyPromo = () => {
-    if (promoInput.trim().toUpperCase() === "SOLAR5") {
-      feedback("pop")
-      setAppliedPromo("SOLAR5")
-      toast.success(t("promoApplied"))
-    } else {
+  const handleApplyPromo = async () => {
+    const code = promoInput.trim().toUpperCase()
+    if (!code) return
+    try {
+      const res = await fetch("/api/storefront/promo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, subtotalPkr }),
+      })
+      const data = (await res.json().catch(() => null)) as {
+        valid?: boolean
+        code?: string
+        discountPkr?: number
+      } | null
+      if (data?.valid && (data.discountPkr ?? 0) > 0) {
+        feedback("pop")
+        setAppliedPromo(data.code ?? code)
+        setPromoDiscountPkr(data.discountPkr ?? 0)
+        toast.success(t("promoApplied"))
+      } else {
+        feedback("toggle")
+        setAppliedPromo(null)
+        setPromoDiscountPkr(0)
+        toast.error(t("promoInvalid"))
+      }
+    } catch {
       feedback("toggle")
       toast.error(t("promoInvalid"))
     }
@@ -259,45 +280,108 @@ export function CheckoutClient() {
   const onSubmit = async (values: CheckoutValues) => {
     setSubmitting(true)
     feedback("pop")
-    await new Promise((resolve) => setTimeout(resolve, 650))
 
-    const { id: orderId, createdAt } = generateOrderMeta()
-    const order: SavedOrder = {
-      id: orderId,
-      createdAt,
-      items,
-      subtotalPkr,
-      discountPkr,
-      shippingPkr,
-      totalPkr,
-      promoCode: appliedPromo ?? undefined,
-      customer: {
-        fullName: values.fullName,
-        phone: values.phone,
-        email: values.email,
-        province: values.province,
-        city: values.city,
-        address: values.address,
-        notes: values.notes,
-      },
-      paymentMethod: values.paymentMethod,
+    if (!idempotencyKeyRef.current) {
+      idempotencyKeyRef.current = generateOrderMeta().id
     }
+    const idempotencyKey = idempotencyKeyRef.current
 
-    if (isAuthenticated && activeAddressId === "new" && saveAddressChecked) {
-      addAddress({
-        label: values.city,
-        fullName: values.fullName,
-        phone: values.phone,
-        province: values.province,
-        city: values.city,
-        address: values.address,
+    try {
+      const res = await fetch("/api/storefront/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          idempotencyKey,
+          items: items.map((i) => ({
+            productId: i.productId,
+            itemCode: i.productId,
+            quantity: i.quantity,
+          })),
+          customer: {
+            fullName: values.fullName,
+            phone: values.phone,
+            email: values.email,
+            province: values.province,
+            city: values.city,
+            address: values.address,
+            notes: values.notes,
+          },
+          paymentMethod: values.paymentMethod,
+          promoCode: appliedPromo ?? undefined,
+        }),
       })
-    }
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean
+        error?: string
+        order?: {
+          orderId: string
+          subtotalPkr: number
+          discountPkr: number
+          shippingPkr: number
+          totalPkr: number
+          promoCode?: string | null
+          createdAt: string
+          status?: "placed" | "confirmed" | "dispatched" | "delivered"
+        }
+      } | null
 
-    saveOrder(order)
-    clearCart()
-    setSubmitting(false)
-    router.push(`/order-confirmed?id=${orderId}`)
+      if (!res.ok || !data?.order) {
+        toast.error(
+          data?.error ??
+            (locale === "ur"
+              ? "آرڈر محفوظ نہیں ہو سکا، دوبارہ کوشش کریں"
+              : "Could not submit order. Please try again.")
+        )
+        return
+      }
+
+      const orderId = data.order.orderId
+      const order: SavedOrder = {
+        id: orderId,
+        createdAt: data.order.createdAt,
+        status: data.order.status ?? "placed",
+        items,
+        subtotalPkr: data.order.subtotalPkr,
+        discountPkr: data.order.discountPkr,
+        shippingPkr: data.order.shippingPkr,
+        totalPkr: data.order.totalPkr,
+        promoCode: data.order.promoCode ?? undefined,
+        customer: {
+          fullName: values.fullName,
+          phone: values.phone,
+          email: values.email,
+          province: values.province,
+          city: values.city,
+          address: values.address,
+          notes: values.notes,
+        },
+        paymentMethod: values.paymentMethod,
+      }
+
+      if (isAuthenticated && activeAddressId === "new" && saveAddressChecked) {
+        addAddress({
+          label: values.city,
+          fullName: values.fullName,
+          phone: values.phone,
+          province: values.province,
+          city: values.city,
+          address: values.address,
+        })
+      }
+
+      saveOrder(order)
+      clearCart()
+      idempotencyKeyRef.current = null
+      router.push(`/order-confirmed?id=${encodeURIComponent(orderId)}`)
+    } catch {
+      toast.error(
+        locale === "ur"
+          ? "نیٹ ورک مسئلہ، براہ کرم دوبارہ کوشش کریں"
+          : "Network error. Please try again."
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if (items.length === 0) {

@@ -97,13 +97,45 @@ export function ContactForm() {
     },
   })
 
-  const onSubmit = async () => {
+  const onSubmit = async (values: ContactValues) => {
     setSending(true)
     feedback("pop")
-    await new Promise((r) => setTimeout(r, 450))
-    setSending(false)
-    form.reset()
-    toast.success(t("sentSuccess"))
+    try {
+      const res = await fetch("/api/storefront/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: values.name,
+          phone: values.phone,
+          city: values.city,
+          topic: values.topic,
+          message: values.message,
+          source: "Website",
+        }),
+      })
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as {
+          error?: string
+        } | null
+        toast.error(
+          data?.error ??
+            (locale === "ur"
+              ? "درخواست بھیجنے میں مسئلہ آیا، دوبارہ کوشش کریں"
+              : "Could not send inquiry. Please try again.")
+        )
+        return
+      }
+      form.reset()
+      toast.success(t("sentSuccess"))
+    } catch {
+      toast.error(
+        locale === "ur"
+          ? "نیٹ ورک مسئلہ، براہ کرم دوبارہ کوشش کریں"
+          : "Network error. Please try again."
+      )
+    } finally {
+      setSending(false)
+    }
   }
 
   const { errors, isValid } = form.formState

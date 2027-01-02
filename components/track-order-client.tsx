@@ -67,14 +67,45 @@ export function TrackOrderClient() {
     phone: string
   } | null>(null)
 
+  const [remoteOrder, setRemoteOrder] = React.useState<SavedOrder | null>(null)
+  const [remoteLoadedFor, setRemoteLoadedFor] = React.useState<string>("")
+
   const searchedId = manualSearch ? manualSearch.id : urlId
   const searchedPhone = manualSearch ? manualSearch.phone : ""
   const canSubmit = orderIdInput.trim().length >= 4
 
+  React.useEffect(() => {
+    const id = searchedId.trim()
+    if (id.length < 4) return
+    const key = `${id}:${searchedPhone}`
+    let active = true
+    const qs = new URLSearchParams({ id })
+    if (searchedPhone) qs.set("phone", searchedPhone)
+    fetch(`/api/storefront/orders/track?${qs.toString()}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { order?: SavedOrder | null } | null) => {
+        if (!active) return
+        setRemoteOrder(data?.order ?? null)
+        setRemoteLoadedFor(key)
+      })
+      .catch(() => {
+        if (!active) return
+        setRemoteOrder(null)
+        setRemoteLoadedFor(key)
+      })
+    return () => {
+      active = false
+    }
+  }, [searchedId, searchedPhone])
+
   const foundOrder: SavedOrder | undefined = React.useMemo(() => {
     if (!searchedId.trim()) return undefined
+    const key = `${searchedId.trim()}:${searchedPhone}`
+    if (remoteLoadedFor === key && remoteOrder) {
+      return remoteOrder
+    }
     return findOrder(searchedId, searchedPhone || undefined)
-  }, [searchedId, searchedPhone, findOrder])
+  }, [searchedId, searchedPhone, remoteLoadedFor, remoteOrder, findOrder])
 
   const handleLookup = (e: React.FormEvent) => {
     e.preventDefault()

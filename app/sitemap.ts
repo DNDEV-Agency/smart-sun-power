@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next"
-import { CATEGORIES, PRODUCTS } from "@/data/catalog"
 import { BLOG_POSTS } from "@/data/content"
 import { SERVICES } from "@/data/services"
 import { buildLocaleUrl } from "@/lib/seo"
+import { getCatalogSafe } from "@/lib/storefront"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { products, categories } = await getCatalogSafe()
   const staticPaths = [
     "/",
     "/shop",
@@ -20,8 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const allPaths = [
     ...staticPaths,
-    ...CATEGORIES.map((c) => `/shop/${c.slug}`),
-    ...PRODUCTS.map((p) => `/products/${p.slug}`),
+    ...categories.map((c) => `/shop/${c.slug}`),
+    ...products.map((p) => `/products/${p.slug}`),
     ...SERVICES.map((s) => `/services/${s.slug}`),
     ...BLOG_POSTS.map((b) => `/blog/${b.slug}`),
   ]

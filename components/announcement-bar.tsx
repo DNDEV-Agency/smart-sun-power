@@ -14,8 +14,19 @@ import { useFeedback } from "@/hooks/use-feedback"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 
+import type { StoreAnnouncement } from "@/lib/storefront/types"
+
 const DISMISS_KEY = "smart-sun-power:offer-bar-dismissed"
 const DISMISS_EVENT = "smart-sun-power:offer-bar-change"
+
+function hashAnnouncement(text: string, href: string): string {
+  const input = `${text}|${href}`
+  let hash = 0
+  for (let i = 0; i < input.length; i += 1) {
+    hash = (hash * 31 + input.charCodeAt(i)) | 0
+  }
+  return `v1:${Math.abs(hash).toString(36)}`
+}
 
 function subscribeDismiss(callback: () => void) {
   window.addEventListener("storage", callback)
@@ -26,41 +37,53 @@ function subscribeDismiss(callback: () => void) {
   }
 }
 
-function getDismissSnapshot() {
-  try {
-    return window.sessionStorage.getItem(DISMISS_KEY) === "true"
-  } catch {
-    return false
-  }
-}
-
-export function AnnouncementBar() {
+export function AnnouncementBar({
+  announcement,
+}: {
+  announcement?: StoreAnnouncement
+} = {}) {
   const locale = useLocale() as AppLocale
   const feedback = useFeedback("click")
-  const dismissed = React.useSyncExternalStore(
+  const defaultOfferText =
+    locale === "ur"
+      ? "کوڈ SOLAR5 سے مکمل سولر پیکجز پر 5% رعایت · 2 لاکھ سے زائد پر مفت ڈیلیوری"
+      : "Use code SOLAR5 for 5% off solar packages · Free insured delivery over PKR 200,000"
+  const offerText =
+    (locale === "ur" ? announcement?.text.ur : announcement?.text.en) ||
+    defaultOfferText
+  const offerHref = announcement?.href || "/shop/packages"
+  const dismissToken = React.useMemo(
+    () => hashAnnouncement(offerText, offerHref),
+    [offerText, offerHref]
+  )
+  const isEnabled = announcement?.enabled !== false
+
+  const dismissedRaw = React.useSyncExternalStore(
     subscribeDismiss,
-    getDismissSnapshot,
-    () => false
+    () => {
+      try {
+        return window.sessionStorage.getItem(DISMISS_KEY)
+      } catch {
+        return null
+      }
+    },
+    () => null
   )
 
-  if (dismissed) {
+  if (!isEnabled || dismissedRaw === dismissToken || dismissedRaw === "true") {
     return null
   }
 
   const handleDismiss = () => {
     feedback("toggle")
     try {
-      window.sessionStorage.setItem(DISMISS_KEY, "true")
+      window.sessionStorage.setItem(DISMISS_KEY, dismissToken)
       window.dispatchEvent(new Event(DISMISS_EVENT))
     } catch {
       // Ignore storage errors.
     }
   }
 
-  const offerText =
-    locale === "ur"
-      ? "کوڈ SOLAR5 سے مکمل سولر پیکجز پر 5% رعایت · 2 لاکھ سے زائد پر مفت ڈیلیوری"
-      : "Use code SOLAR5 for 5% off solar packages · Free insured delivery over PKR 200,000"
   const ctaText = locale === "ur" ? "پیکجز دیکھیں" : "Shop Packages"
 
   const renderItem = (isDuplicate: boolean, key: string) => (
@@ -75,7 +98,7 @@ export function AnnouncementBar() {
     >
       <span className="whitespace-nowrap font-normal">{offerText}</span>
       <Link
-        href="/shop/packages"
+        href={offerHref}
         tabIndex={isDuplicate ? -1 : undefined}
         className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-medium underline underline-offset-4 transition-opacity hover:opacity-80"
       >
