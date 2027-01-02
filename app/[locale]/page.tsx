@@ -15,11 +15,11 @@ import {
 import { HomeEquipmentBar } from "@/components/home-equipment-bar"
 import { ProductCard } from "@/components/product-card"
 import { Button } from "@/components/ui/button"
-import { PRODUCTS } from "@/data/catalog"
 import { SOLUTION_SERVICES } from "@/data/services"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { buildHomeSolutionsJsonLd, buildPageMetadata } from "@/lib/seo"
+import { getCatalogSafe } from "@/lib/storefront"
 
 const CURATED_SHOP_SLUGS = [
   "10kw-ongrid-net-metering-package",
@@ -61,9 +61,23 @@ export default async function HomePage({
   const t = await getTranslations("home")
   const tCommon = await getTranslations("common")
 
-  const curatedProducts = CURATED_SHOP_SLUGS.map((slug) =>
-    PRODUCTS.find((p) => p.slug === slug)
-  ).filter((p): p is (typeof PRODUCTS)[number] => Boolean(p))
+  const { products } = await getCatalogSafe()
+  const curatedBySlug = CURATED_SHOP_SLUGS.map((slug) =>
+    products.find((p) => p.slug === slug)
+  ).filter((p): p is (typeof products)[number] => Boolean(p))
+  const curatedIds = new Set(curatedBySlug.map((p) => p.id))
+  const featuredFill = products.filter(
+    (p) => p.featured && !curatedIds.has(p.id)
+  )
+  const featuredIds = new Set([
+    ...curatedIds,
+    ...featuredFill.map((p) => p.id),
+  ])
+  const restFill = products.filter((p) => !featuredIds.has(p.id))
+  const curatedProducts = [...curatedBySlug, ...featuredFill, ...restFill].slice(
+    0,
+    4
+  )
   const solutionsJsonLd = buildHomeSolutionsJsonLd(
     SOLUTION_SERVICES,
     typedLocale

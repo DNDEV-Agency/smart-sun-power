@@ -1,4 +1,3 @@
-import { CATEGORIES, PRODUCTS } from "@/data/catalog"
 import { BLOG_POSTS, COMPLETED_PROJECTS, REVIEWS } from "@/data/content"
 import {
   getSeedProductReviews,
@@ -6,8 +5,10 @@ import {
 } from "@/data/product-reviews"
 import { SERVICES } from "@/data/services"
 import { formatPkr, SITE_CONFIG } from "@/lib/site-config"
+import { getCatalogSafe } from "@/lib/storefront"
 
-export function GET() {
+export async function GET() {
+  const { products, categories } = await getCatalogSafe()
   const parts: string[] = [
     `# ${SITE_CONFIG.name} Complete Solar Engineering & Equipment Knowledge Base`,
     "",
@@ -46,10 +47,10 @@ export function GET() {
     )
   }
 
-  parts.push("", `## Product Catalog (${PRODUCTS.length} items)`)
-  for (const cat of CATEGORIES) {
+  parts.push("", `## Product Catalog (${products.length} items)`)
+  for (const cat of categories) {
     parts.push("", `### ${cat.name.en} (${SITE_CONFIG.url}/shop/${cat.slug})`)
-    const items = PRODUCTS.filter((p) => p.category === cat.slug)
+    const items = products.filter((p) => p.category === cat.slug)
     for (const p of items) {
       const stats = getSeedProductStats(p.id)
       const productReviews = getSeedProductReviews(p.id)

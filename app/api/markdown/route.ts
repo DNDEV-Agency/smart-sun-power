@@ -1,10 +1,5 @@
 import type { NextRequest } from "next/server"
-import {
-  CATEGORIES,
-  getCategoryBySlug,
-  getProductBySlug,
-  PRODUCTS,
-} from "@/data/catalog"
+import { getCategoryBySlug } from "@/data/catalog"
 import { BLOG_POSTS, getBlogBySlug, REVIEWS } from "@/data/content"
 import {
   getSeedProductReviews,
@@ -12,8 +7,10 @@ import {
 } from "@/data/product-reviews"
 import { getServiceBySlug, SERVICES } from "@/data/services"
 import { formatPkr, SITE_CONFIG } from "@/lib/site-config"
+import { getCatalogSafe } from "@/lib/storefront"
 
-export function GET(request: NextRequest) {
+export async function GET(request: NextRequest) {
+  const { products, categories } = await getCatalogSafe()
   const rawPath =
     request.headers.get("x-markdown-path") ??
     request.nextUrl.searchParams.get("path") ??
@@ -22,7 +19,7 @@ export function GET(request: NextRequest) {
 
   const productMatch = stripped.match(/^\/products\/([^/]+)$/)
   if (productMatch) {
-    const product = getProductBySlug(productMatch[1])
+    const product = products.find((p) => p.slug === productMatch[1])
     if (product) {
       const stats = getSeedProductStats(product.id)
       const productReviews = getSeedProductReviews(product.id)
@@ -137,7 +134,7 @@ export function GET(request: NextRequest) {
   if (catMatch) {
     const cat = getCategoryBySlug(catMatch[1])
     if (cat) {
-      const items = PRODUCTS.filter((p) => p.category === cat.slug)
+      const items = products.filter((p) => p.category === cat.slug)
       const md = [
         `# ${cat.name.en} | ${SITE_CONFIG.name}`,
         "",
@@ -161,8 +158,8 @@ export function GET(request: NextRequest) {
     "",
     `## Quick Index`,
     `- Full LLM Knowledge Base: ${SITE_CONFIG.url}/llms-full.txt`,
-    `- Categories (${CATEGORIES.length}): ${CATEGORIES.map((c) => c.name.en).join(", ")}`,
-    `- Products (${PRODUCTS.length}): ${PRODUCTS.slice(0, 6).map((p) => `${p.name.en} (${formatPkr(p.pricePkr)})`).join("; ")}`,
+    `- Categories (${categories.length}): ${categories.map((c) => c.name.en).join(", ")}`,
+    `- Products (${products.length}): ${products.slice(0, 6).map((p) => `${p.name.en} (${formatPkr(p.pricePkr)})`).join("; ")}`,
     `- Services (${SERVICES.length}): ${SERVICES.map((s) => s.shortTitle.en).join(", ")}`,
     `- Reviews (${REVIEWS.length}) · Guides (${BLOG_POSTS.length})`,
     `- Contact: ${SITE_CONFIG.phoneSales} | ${SITE_CONFIG.email} | ${SITE_CONFIG.offices[0].addressEn}`,

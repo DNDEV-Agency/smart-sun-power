@@ -11,6 +11,7 @@ import { SiteHeader } from "@/components/site-header"
 import { isRtlLocale, routing, type AppLocale } from "@/i18n/routing"
 import { buildOrganizationJsonLd } from "@/lib/seo"
 import { SITE_CONFIG } from "@/lib/site-config"
+import { getCatalogSafe } from "@/lib/storefront"
 import { cn } from "@/lib/utils"
 
 const geist = Geist({
@@ -63,7 +64,10 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale)
-  const messages = await getMessages()
+  const [messages, initialCatalog] = await Promise.all([
+    getMessages(),
+    getCatalogSafe(),
+  ])
   const typedLocale = locale as AppLocale
   const dir = isRtlLocale(typedLocale) ? "rtl" : "ltr"
   const orgJsonLd = buildOrganizationJsonLd()
@@ -86,7 +90,7 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
         <NextIntlClientProvider messages={messages}>
-          <Providers>
+          <Providers initialCatalog={initialCatalog}>
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-lg focus:border focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground"

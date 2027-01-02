@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { useStorefront } from "@/components/storefront-provider"
+
 export type PaymentMethodType =
   | "cod"
   | "bank"
@@ -245,6 +247,8 @@ interface AuthContextValue {
 const AuthContext = React.createContext<AuthContextValue | null>(null)
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const { source } = useStorefront()
+  const isLive = source === "erpnext"
   const state = React.useSyncExternalStore(
     subscribeAuth,
     getAuthSnapshot,
@@ -382,7 +386,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       paymentMethods: prev.paymentMethods,
       wishlist: prev.wishlist,
     })
-  }, [])
+    if (isLive) {
+      void fetch("/api/auth/logout", { method: "POST" }).catch(() => {})
+    }
+  }, [isLive])
 
   const updateProfile = React.useCallback(
     (updates: Partial<Omit<UserProfile, "id" | "createdAt">>) => {

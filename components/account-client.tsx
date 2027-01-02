@@ -88,7 +88,8 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs"
 import { toast } from "@/components/ui/toast"
-import { getLocalized, PRODUCTS } from "@/data/catalog"
+import { useStorefront } from "@/components/storefront-provider"
+import { getLocalized } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
@@ -359,6 +360,7 @@ function AccountDashboard({
     setDefaultPaymentMethod,
   } = useAuth()
   const { orders } = useCart()
+  const { products } = useStorefront()
   const { getUserReviews, deleteReview } = useProductReviews()
 
   const [activeTab, setActiveTab] = React.useState(initialTab)
@@ -428,8 +430,8 @@ function AccountDashboard({
   }, [user.authMethod, orders])
 
   const savedProducts = React.useMemo(
-    () => PRODUCTS.filter((p) => wishlist.includes(p.id)),
-    [wishlist]
+    () => products.filter((p) => wishlist.includes(p.id)),
+    [products, wishlist]
   )
 
   const userReviews = React.useMemo(
@@ -982,7 +984,7 @@ function AccountDashboard({
           ) : (
             <div className="flex flex-col divide-y divide-border border-y border-border">
               {userReviews.map((rev) => {
-                const prod = PRODUCTS.find((p) => p.id === rev.productId)
+                const prod = products.find((p) => p.id === rev.productId)
                 return (
                   <article
                     key={rev.id}

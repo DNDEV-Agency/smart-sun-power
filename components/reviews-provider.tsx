@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useStorefront } from "@/components/storefront-provider"
 import {
   SEED_PRODUCT_REVIEWS,
   type ProductReview,
@@ -125,6 +126,11 @@ function normalizePhone(phone?: string) {
 const ReviewsContext = React.createContext<ReviewsContextValue | null>(null)
 
 export function ReviewsProvider({ children }: { children: React.ReactNode }) {
+  const { source } = useStorefront()
+  const isLive = source === "erpnext"
+  const [liveReviews, setLiveReviews] = React.useState<ProductReview[] | null>(
+    null
+  )
   const userReviews = React.useSyncExternalStore(
     subscribe,
     getUserReviewsSnapshot,
@@ -136,9 +142,30 @@ export function ReviewsProvider({ children }: { children: React.ReactNode }) {
     () => EMPTY_VOTES
   )
 
+  React.useEffect(() => {
+    if (!isLive) return
+    let active = true
+    fetch("/api/storefront/reviews")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { reviews?: ProductReview[] } | null) => {
+        if (active && Array.isArray(data?.reviews)) {
+          setLiveReviews(data.reviews)
+        }
+      })
+      .catch(() => {
+        if (active) setLiveReviews([])
+      })
+    return () => {
+      active = false
+    }
+  }, [isLive])
+
   const allReviews = React.useMemo(
-    () => [...userReviews, ...SEED_PRODUCT_REVIEWS],
-    [userReviews]
+    () =>
+      isLive
+        ? [...userReviews, ...(liveReviews ?? [])]
+        : [...userReviews, ...SEED_PRODUCT_REVIEWS],
+    [isLive, liveReviews, userReviews]
   )
 
   const reviewsByProduct = React.useMemo(() => {
@@ -229,8 +256,22 @@ export function ReviewsProvider({ children }: { children: React.ReactNode }) {
     }
     const prev = getUserReviewsSnapshot()
     writeUserReviews([created, ...prev])
+    if (isLive) {
+      void fetch("/api/storefront/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          itemCode: input.productId,
+          rating: input.rating,
+          title: input.title.trim(),
+          comment: input.comment.trim(),
+        }),
+      }).catch(() => {
+        // Keep optimistic local review; server error surfaces on refresh.
+      })
+    }
     return created
-  }, [])
+  }, [isLive])
 
   const deleteReview = React.useCallback((reviewId: string) => {
     const prev = getUserReviewsSnapshot()

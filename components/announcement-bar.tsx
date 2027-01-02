@@ -14,6 +14,7 @@ import { useFeedback } from "@/hooks/use-feedback"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 
+import { useStorefront } from "@/components/storefront-provider"
 import type { StoreAnnouncement } from "@/lib/storefront/types"
 
 const DISMISS_KEY = "smart-sun-power:offer-bar-dismissed"
@@ -38,10 +39,12 @@ function subscribeDismiss(callback: () => void) {
 }
 
 export function AnnouncementBar({
-  announcement,
+  announcement: announcementProp,
 }: {
   announcement?: StoreAnnouncement
 } = {}) {
+  const { storeConfig } = useStorefront()
+  const announcement = announcementProp ?? storeConfig.announcement
   const locale = useLocale() as AppLocale
   const feedback = useFeedback("click")
   const defaultOfferText =

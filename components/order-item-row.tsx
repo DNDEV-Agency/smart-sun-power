@@ -5,7 +5,7 @@ import * as React from "react"
 
 import type { CartItem } from "@/components/cart-provider"
 import { ProductImage, type MediaKind } from "@/components/product-image"
-import { getProductBySlug } from "@/data/catalog"
+import { useStorefront } from "@/components/storefront-provider"
 import { Link } from "@/i18n/navigation"
 import type { AppLocale } from "@/i18n/routing"
 import { formatPkr } from "@/lib/site-config"
@@ -21,6 +21,7 @@ export function OrderItemRow({
   className?: string
 }) {
   const locale = useLocale() as AppLocale
+  const { getProductBySlug } = useStorefront()
   const title = locale === "ur" ? item.nameUr : item.nameEn
   const resolvedImage = getProductBySlug(item.slug)?.images[0] ?? item.image
 

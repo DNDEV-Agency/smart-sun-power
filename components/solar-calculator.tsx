@@ -7,10 +7,10 @@ import * as React from "react"
 
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { ProductCard } from "@/components/product-card"
+import { useStorefront } from "@/components/storefront-provider"
 import { Badge } from "@/components/ui/badge"
 import { ActionGroup, Button } from "@/components/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { PRODUCTS } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
 import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl, formatPkr } from "@/lib/site-config"
@@ -160,6 +160,13 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("calculator")
   const locale = useLocale() as AppLocale
   const feedback = useFeedback("tick")
+  const { products, storeConfig } = useStorefront()
+  const calc = storeConfig.calculator
+  const avgPkrPerUnit = calc.avgTariffPkrPerUnit || AVG_PKR_PER_UNIT
+  const exportPkrPerUnit = calc.netMeteringExportPkr || NET_METERING_EXPORT_PKR
+  const peakSunHours = calc.peakSunHours || PEAK_SUN_HOURS
+  const unitsPerKwMonth = calc.unitsPerKwMonth || UNITS_PER_KW_MONTH
+  const systemCosts = { ...SYSTEM_COSTS, ...calc.systemCosts }
 
   const [loads, setLoads] = React.useState<LoadState>(INITIAL_LOADS)
 
@@ -197,10 +204,10 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   }, [loads])
 
   const requiredKw =
-    (totals.dayKwh + totals.nightKwh * NIGHT_BACKUP_SHARE) / PEAK_SUN_HOURS
+    (totals.dayKwh + totals.nightKwh * NIGHT_BACKUP_SHARE) / peakSunHours
   const recommendedKw = pickSystemSize(requiredKw)
   const panelsNeeded = Math.ceil((recommendedKw * 1000) / 590)
-  const estGeneration = recommendedKw * UNITS_PER_KW_MONTH
+  const estGeneration = recommendedKw * unitsPerKwMonth
 
   const monthlyDayKwh = totals.dayKwh * 30
   const monthlyNightKwh = totals.nightKwh * 30
@@ -217,11 +224,11 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   )
   const exportUnits = Math.max(0, surplus - batteryCovered)
   const estMonthlySavings = Math.round(
-    (dayUnitsUsed + batteryCovered) * AVG_PKR_PER_UNIT +
-      exportUnits * NET_METERING_EXPORT_PKR
+    (dayUnitsUsed + batteryCovered) * avgPkrPerUnit +
+      exportUnits * exportPkrPerUnit
   )
   const estAnnualSavings = estMonthlySavings * 12
-  const estCost = SYSTEM_COSTS[recommendedKw] ?? 0
+  const estCost = systemCosts[recommendedKw] ?? 0
   const paybackYears =
     estAnnualSavings > 0 ? Number((estCost / estAnnualSavings).toFixed(1)) : 0
   const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
@@ -231,17 +238,19 @@ export function SolarCalculator({ compact = false }: { compact?: boolean }) {
   const nightPercent = totals.dailyKwh > 0 ? 100 - dayPercent : 0
 
   const matchingPackage = React.useMemo(() => {
+    const byTier = products.find((p) => p.calculatorTierKw === recommendedKw)
+    if (byTier) return byTier
     if (recommendedKw === 5) {
-      return PRODUCTS.find((p) => p.slug === "5kw-hybrid-home-solar-package")
+      return products.find((p) => p.slug === "5kw-hybrid-home-solar-package")
     }
     if (recommendedKw === 10) {
-      return PRODUCTS.find((p) => p.slug === "10kw-hybrid-lithium-package")
+      return products.find((p) => p.slug === "10kw-hybrid-lithium-package")
     }
     if (recommendedKw === 15) {
-      return PRODUCTS.find((p) => p.slug === "15kw-commercial-hybrid-package")
+      return products.find((p) => p.slug === "15kw-commercial-hybrid-package")
     }
     return undefined
-  }, [recommendedKw])
+  }, [products, recommendedKw])
 
   const applianceSummary = APPLIANCES.filter(
     (appliance) => (loads[appliance.id]?.qty ?? 0) > 0

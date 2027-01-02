@@ -24,7 +24,8 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
-import { getLocalized, PRODUCTS } from "@/data/catalog"
+import { useStorefront } from "@/components/storefront-provider"
+import { getLocalized } from "@/data/catalog"
 import { BLOG_POSTS } from "@/data/content"
 import { SERVICES } from "@/data/services"
 import { useFeedback } from "@/hooks/use-feedback"
@@ -45,6 +46,7 @@ export function CommandSearch({
   const feedback = useFeedback("click")
   const { isAuthenticated } = useAuth()
   const { getProductStats } = useProductReviews()
+  const { products } = useStorefront()
 
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -76,7 +78,7 @@ export function CommandSearch({
           <CommandEmpty>No matching products, services, or guides.</CommandEmpty>
 
           <CommandGroup heading={tNav("shop")}>
-            {PRODUCTS.map((product) => {
+            {products.map((product) => {
               const stats = getProductStats(product.id)
               return (
                 <CommandItem

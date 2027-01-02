@@ -13,7 +13,7 @@ import * as React from "react"
 
 import { useCart } from "@/components/cart-provider"
 import { ProductImage } from "@/components/product-image"
-import { getProductBySlug } from "@/data/catalog"
+import { useStorefront } from "@/components/storefront-provider"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -49,6 +49,7 @@ export function CartDrawer() {
   const locale = useLocale() as AppLocale
   const isRtl = isRtlLocale(locale)
   const feedback = useFeedback("click")
+  const { getProductBySlug } = useStorefront()
   const {
     items,
     isDrawerOpen,

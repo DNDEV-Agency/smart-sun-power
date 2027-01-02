@@ -22,7 +22,7 @@ import { useAuth } from "@/components/auth-provider"
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { useCart, type SavedOrder } from "@/components/cart-provider"
 import { ProductImage } from "@/components/product-image"
-import { getProductBySlug } from "@/data/catalog"
+import { useStorefront } from "@/components/storefront-provider"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -145,6 +145,7 @@ export function CheckoutClient() {
   const router = useRouter()
   const feedback = useFeedback("pop")
   const { items, subtotalPkr, saveOrder, clearCart } = useCart()
+  const { getProductBySlug, storeConfig } = useStorefront()
   const {
     user,
     isAuthenticated,
@@ -191,7 +192,10 @@ export function CheckoutClient() {
   })
 
   const discountPkr = appliedPromo ? promoDiscountPkr : 0
-  const shippingPkr = subtotalPkr >= 200000 || subtotalPkr === 0 ? 0 : 2500
+  const shippingPkr =
+    subtotalPkr >= storeConfig.freeShippingThresholdPkr || subtotalPkr === 0
+      ? 0
+      : storeConfig.flatShippingFeePkr
   const totalPkr = Math.max(0, subtotalPkr - discountPkr + shippingPkr)
   const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
 

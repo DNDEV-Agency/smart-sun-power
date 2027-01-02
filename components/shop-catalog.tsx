@@ -62,25 +62,35 @@ import {
 } from "@/components/ui/sheet"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
+import { useStorefront } from "@/components/storefront-provider"
 import {
-  CATEGORIES,
   getLocalized,
-  PRODUCTS,
   type ProductCategorySlug,
 } from "@/data/catalog"
 import { useFeedback } from "@/hooks/use-feedback"
 import { Link, useRouter } from "@/i18n/navigation"
 import { isRtlLocale, type AppLocale } from "@/i18n/routing"
 import { formatPkr } from "@/lib/site-config"
+import type { StorefrontProduct } from "@/lib/storefront/types"
 
-const MAX_CATALOG_PRICE = 2500000
+const DEFAULT_MAX_CATALOG_PRICE = 2500000
 const PAGE_SIZE = 8
 
 export function ShopCatalog({
   initialCategory,
+  products: productsProp,
 }: {
   initialCategory?: ProductCategorySlug
+  products?: StorefrontProduct[]
 }) {
+  const storefront = useStorefront()
+  const catalogProducts = productsProp ?? storefront.products
+  const catalogCategories = storefront.categories
+  const maxCatalogPrice = React.useMemo(() => {
+    if (catalogProducts.length === 0) return DEFAULT_MAX_CATALOG_PRICE
+    const highest = Math.max(...catalogProducts.map((p) => p.pricePkr))
+    return Math.max(250000, Math.ceil(highest / 25000) * 25000)
+  }, [catalogProducts])
   const t = useTranslations("shop")
   const tCommon = useTranslations("common")
   const locale = useLocale() as AppLocale
@@ -96,7 +106,7 @@ export function ShopCatalog({
   const [inStockOnly, setInStockOnly] = React.useState(false)
   const [savedOnly, setSavedOnly] = React.useState(false)
   const [sort, setSort] = React.useState("featured")
-  const [maxPrice, setMaxPrice] = React.useState<number[]>([MAX_CATALOG_PRICE])
+  const [maxPrice, setMaxPrice] = React.useState<number[]>([maxCatalogPrice])
   const [filtersOpen, setFiltersOpen] = React.useState(false)
   const [visibleCount, setVisibleCount] = React.useState(PAGE_SIZE)
   const [batchStart, setBatchStart] = React.useState(0)
@@ -104,21 +114,21 @@ export function ShopCatalog({
   const categoryItems = React.useMemo(
     () => [
       { value: "all", label: t("allCategories") },
-      ...CATEGORIES.map((cat) => ({
+      ...catalogCategories.map((cat) => ({
         value: cat.slug,
         label: getLocalized(cat.name, locale),
       })),
     ],
-    [t, locale]
+    [t, locale, catalogCategories]
   )
 
   const brands = React.useMemo(() => {
-    const list = Array.from(new Set(PRODUCTS.map((p) => p.brand)))
+    const list = Array.from(new Set(catalogProducts.map((p) => p.brand)))
     return [
       { value: "all", label: t("allBrands") },
       ...list.map((b) => ({ value: b, label: b })),
     ]
-  }, [t])
+  }, [t, catalogProducts])
 
   const sortOptions = React.useMemo(
     () => [
@@ -142,10 +152,10 @@ export function ShopCatalog({
 
   const filtered = React.useMemo(() => {
     const q = query.trim().toLowerCase()
-    const priceCeiling = maxPrice[0] ?? MAX_CATALOG_PRICE
+    const priceCeiling = maxPrice[0] ?? maxCatalogPrice
     const ratingFloor = Number(minRating) || 0
 
-    const list = PRODUCTS.filter((p) => {
+    const list = catalogProducts.filter((p) => {
       if (initialCategory && p.category !== initialCategory) {
         return false
       }
@@ -203,6 +213,8 @@ export function ShopCatalog({
       (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
     )
   }, [
+    catalogProducts,
+    maxCatalogPrice,
     initialCategory,
     brand,
     query,
@@ -240,7 +252,7 @@ export function ShopCatalog({
     setInStockOnly(false)
     setSavedOnly(false)
     setSort("featured")
-    setMaxPrice([MAX_CATALOG_PRICE])
+    setMaxPrice([maxCatalogPrice])
     resetPagination()
     if (initialCategory) {
       router.push("/shop")
@@ -254,7 +266,7 @@ export function ShopCatalog({
     (minRating !== "0" ? 1 : 0) +
     (inStockOnly ? 1 : 0) +
     (effectiveSavedOnly ? 1 : 0) +
-    ((maxPrice[0] ?? MAX_CATALOG_PRICE) < MAX_CATALOG_PRICE ? 1 : 0)
+    ((maxPrice[0] ?? maxCatalogPrice) < maxCatalogPrice ? 1 : 0)
 
   const hasFilters =
     Boolean(query) || activeFilterCount > 0 || Boolean(initialCategory)
@@ -458,13 +470,13 @@ export function ShopCatalog({
                     <div className="flex items-center justify-between gap-2">
                       <FieldLabel>{t("maxPrice")}</FieldLabel>
                       <span className="text-sm font-medium tabular-nums text-foreground">
-                        {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
+                        {formatPkr(maxPrice[0] ?? maxCatalogPrice, locale)}
                       </span>
                     </div>
                     <Slider
                       aria-label={t("maxPrice")}
                       min={25000}
-                      max={MAX_CATALOG_PRICE}
+                      max={maxCatalogPrice}
                       step={25000}
                       value={maxPrice}
                       onValueChange={(val) => {
@@ -586,18 +598,18 @@ export function ShopCatalog({
               <XIcon data-icon="inline-end" aria-hidden="true" />
             </Button>
           )}
-          {(maxPrice[0] ?? MAX_CATALOG_PRICE) < MAX_CATALOG_PRICE && (
+          {(maxPrice[0] ?? maxCatalogPrice) < maxCatalogPrice && (
             <Button
               type="button"
               variant="secondary"
               size="sm"
               onClick={() => {
                 feedback("toggle")
-                setMaxPrice([MAX_CATALOG_PRICE])
+                setMaxPrice([maxCatalogPrice])
                 resetPagination()
               }}
             >
-              ≤ {formatPkr(maxPrice[0] ?? MAX_CATALOG_PRICE, locale)}
+              ≤ {formatPkr(maxPrice[0] ?? maxCatalogPrice, locale)}
               <XIcon data-icon="inline-end" aria-hidden="true" />
             </Button>
           )}

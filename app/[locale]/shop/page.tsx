@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { ShopCatalog } from "@/components/shop-catalog"
 import type { AppLocale } from "@/i18n/routing"
 import { buildPageMetadata } from "@/lib/seo"
+import { getCatalogSafe } from "@/lib/storefront"
 
 export async function generateMetadata({
   params,
@@ -30,11 +31,12 @@ export default async function ShopPage({
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations("shop")
+  const { products } = await getCatalogSafe()
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col px-4 pb-16 sm:px-6 lg:px-8">
       <h1 className="sr-only">{t("title")}</h1>
-      <ShopCatalog />
+      <ShopCatalog products={products} />
     </div>
   )
 }

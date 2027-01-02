@@ -36,12 +36,7 @@ export async function getCatalogSafe(): Promise<StoreCatalogPayload> {
     return repo.getCatalog()
   }
   try {
-    const live = await repo.getCatalog()
-    if (live.products.length === 0) {
-      const fallback = await mockAdapter.getCatalog()
-      return { ...fallback, storeConfig: live.storeConfig }
-    }
-    return live
+    return await repo.getCatalog()
   } catch (err) {
     console.warn("[storefront] ERPNext catalog unavailable, using fallback:", err)
     return mockAdapter.getCatalog()

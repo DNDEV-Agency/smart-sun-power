@@ -46,6 +46,7 @@ import { Separator } from "@/components/ui/separator"
 import { Spinner } from "@/components/ui/spinner"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { toast } from "@/components/ui/toast"
+import { useStorefront } from "@/components/storefront-provider"
 import { useFeedback } from "@/hooks/use-feedback"
 import type { AppLocale } from "@/i18n/routing"
 
@@ -92,9 +93,12 @@ export function AuthPanel({
   const locale = useLocale() as AppLocale
   const feedback = useFeedback("pop")
   const { signInWithPhone, signInWithEmail, signInDemo } = useAuth()
+  const { source, storeConfig } = useStorefront()
+  const isLive = source === "erpnext"
+  const waEnabled = !isLive || storeConfig.whatsappOtpEnabled
 
   const [tab, setTab] = React.useState<"phone" | "email">(
-    options?.defaultTab ?? "phone"
+    options?.defaultTab ?? (waEnabled ? "phone" : "email")
   )
   const [otpChannel, setOtpChannel] = React.useState<"phone" | "email" | null>(
     null
@@ -141,38 +145,138 @@ export function AuthPanel({
   ) => {
     setSubmitting(true)
     feedback("tick")
-    await new Promise((r) => setTimeout(r, 280))
+    const formattedTarget =
+      channel === "phone" ? formatPakistaniPhone(target) : target.trim()
+
+    if (isLive) {
+      try {
+        const res = await fetch("/api/auth/otp/request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            channel: channel === "phone" ? "whatsapp" : "email",
+            target: formattedTarget,
+            fullName: fullName?.trim() || undefined,
+          }),
+        })
+        const data = (await res.json().catch(() => null)) as {
+          sent?: boolean
+          error?: string
+          resendAfterSec?: number
+        } | null
+        if (!res.ok || !data?.sent) {
+          toast.error(
+            data?.error === "whatsapp_otp_unavailable"
+              ? locale === "ur"
+                ? "واٹس ایپ او ٹی پی ابھی دستیاب نہیں، براہ کرم ای میل استعمال کریں"
+                : "WhatsApp OTP is not enabled yet. Please use Email sign-in."
+              : (data?.error ??
+                  (locale === "ur"
+                    ? "کوڈ بھیجنے میں مسئلہ آیا، دوبارہ کوشش کریں"
+                    : "Could not send verification code."))
+          )
+          setSubmitting(false)
+          return
+        }
+        setResendTimer(data.resendAfterSec ?? 60)
+      } catch {
+        toast.error(
+          locale === "ur"
+            ? "نیٹ ورک مسئلہ، دوبارہ کوشش کریں"
+            : "Network error. Please try again."
+        )
+        setSubmitting(false)
+        return
+      }
+    } else {
+      await new Promise((r) => setTimeout(r, 280))
+      setResendTimer(30)
+    }
+
     setSubmitting(false)
     setOtpChannel(channel)
-    setOtpTarget(
-      channel === "phone" ? formatPakistaniPhone(target) : target.trim()
-    )
+    setOtpTarget(formattedTarget)
     setOtpName(fullName?.trim() ?? "")
     setOtpCode("")
-    setResendTimer(30)
   }
 
   const completeVerify = React.useCallback(
     async (code: string) => {
       if (code.length < 6 || !otpChannel) return
       setSubmitting(true)
-      await new Promise((r) => setTimeout(r, 280))
-      const profile =
-        otpChannel === "phone"
-          ? signInWithPhone({
-              phone: otpTarget,
+      let profile: UserProfile
+
+      if (isLive) {
+        try {
+          const res = await fetch("/api/auth/otp/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              channel: otpChannel === "phone" ? "whatsapp" : "email",
+              target: otpTarget,
+              code,
               fullName: otpName || undefined,
-            })
-          : signInWithEmail({
-              email: otpTarget,
-              fullName: otpName || undefined,
-            })
+            }),
+          })
+          const data = (await res.json().catch(() => null)) as {
+            verified?: boolean
+            error?: string
+            user?: UserProfile
+          } | null
+          if (!res.ok || !data?.verified || !data.user) {
+            toast.error(
+              locale === "ur"
+                ? "غلط یا میعاد ختم شدہ کوڈ، دوبارہ کوشش کریں"
+                : "Invalid or expired code. Please try again."
+            )
+            setSubmitting(false)
+            return
+          }
+          profile =
+            otpChannel === "phone"
+              ? signInWithPhone({
+                  phone: data.user.phone || otpTarget,
+                  fullName: data.user.fullName,
+                  email: data.user.email,
+                  city: data.user.city,
+                  province: data.user.province,
+                })
+              : signInWithEmail({
+                  email: data.user.email || otpTarget,
+                  fullName: data.user.fullName,
+                  phone: data.user.phone,
+                })
+        } catch {
+          toast.error(
+            locale === "ur"
+              ? "نیٹ ورک مسئلہ، دوبارہ کوشش کریں"
+              : "Network error. Please try again."
+          )
+          setSubmitting(false)
+          return
+        }
+      } else {
+        await new Promise((r) => setTimeout(r, 280))
+        profile =
+          otpChannel === "phone"
+            ? signInWithPhone({
+                phone: otpTarget,
+                fullName: otpName || undefined,
+              })
+            : signInWithEmail({
+                email: otpTarget,
+                fullName: otpName || undefined,
+              })
+      }
+
       setSubmitting(false)
       feedback("pop")
       toast.success(t("welcomeBack", { name: profile.fullName }))
       onSignedIn?.(profile)
     },
     [
+      isLive,
+      locale,
       otpChannel,
       otpTarget,
       otpName,
@@ -461,22 +565,28 @@ export function AuthPanel({
         </Tabs>
       )}
 
-      <div className="flex items-center gap-3">
-        <Separator className="flex-1" />
-        <span className="text-xs text-muted-foreground">{t("orDivider")}</span>
-        <Separator className="flex-1" />
-      </div>
+      {!isLive && (
+        <>
+          <div className="flex items-center gap-3">
+            <Separator className="flex-1" />
+            <span className="text-xs text-muted-foreground">
+              {t("orDivider")}
+            </span>
+            <Separator className="flex-1" />
+          </div>
 
-      <Button
-        type="button"
-        variant="secondary"
-        size="lg"
-        fit="full"
-        onClick={handleDemoLogin}
-      >
-        <UserCheckIcon data-icon="inline-start" aria-hidden="true" />
-        {t("demoLogin")}
-      </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            fit="full"
+            onClick={handleDemoLogin}
+          >
+            <UserCheckIcon data-icon="inline-start" aria-hidden="true" />
+            {t("demoLogin")}
+          </Button>
+        </>
+      )}
     </div>
   )
 }

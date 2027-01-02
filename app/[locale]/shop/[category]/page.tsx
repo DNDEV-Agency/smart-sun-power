@@ -10,6 +10,7 @@ import {
 } from "@/data/catalog"
 import type { AppLocale } from "@/i18n/routing"
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo"
+import { getCatalogSafe } from "@/lib/storefront"
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ category: c.slug }))
@@ -47,6 +48,7 @@ export default async function CategoryShopPage({
     notFound()
   }
 
+  const { products } = await getCatalogSafe()
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(
     [
       { name: typedLocale === "ur" ? "ہوم" : "Home", path: "/" },
@@ -64,7 +66,10 @@ export default async function CategoryShopPage({
       />
       <div className="mx-auto flex max-w-7xl flex-col px-4 pb-16 sm:px-6 lg:px-8">
         <h1 className="sr-only">{getLocalized(cat.name, typedLocale)}</h1>
-        <ShopCatalog initialCategory={cat.slug as ProductCategorySlug} />
+        <ShopCatalog
+          initialCategory={cat.slug as ProductCategorySlug}
+          products={products}
+        />
       </div>
     </>
   )

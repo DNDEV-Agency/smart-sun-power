@@ -6,11 +6,11 @@ import * as React from "react"
 
 import { WhatsAppIcon } from "@/components/brand-icons"
 import { ProductCard } from "@/components/product-card"
+import { useStorefront } from "@/components/storefront-provider"
 import { Badge } from "@/components/ui/badge"
 import { ActionGroup, Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Slider } from "@/components/ui/slider"
-import { PRODUCTS } from "@/data/catalog"
 import type { AppLocale } from "@/i18n/routing"
 import { buildWhatsAppUrl, formatPkr } from "@/lib/site-config"
 
@@ -30,25 +30,29 @@ const DECIMAL_FORMAT: Intl.NumberFormatOptions = {
 export function UnitsCalculator({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("calculator")
   const locale = useLocale() as AppLocale
+  const { products, storeConfig } = useStorefront()
+  const calc = storeConfig.calculator
+  const avgPkrPerUnit = calc.avgTariffPkrPerUnit || AVG_PKR_PER_UNIT
+  const unitsPerKwMonth = calc.unitsPerKwMonth || UNITS_PER_KW_MONTH
 
   const [monthlyUnits, setMonthlyUnits] = React.useState<number[]>([950])
   const unitsValue = monthlyUnits[0] ?? 950
 
-  const estMonthlyBill = unitsValue * AVG_PKR_PER_UNIT
-  const rawKw = unitsValue / UNITS_PER_KW_MONTH
+  const estMonthlyBill = unitsValue * avgPkrPerUnit
+  const rawKw = unitsValue / unitsPerKwMonth
 
   const recommendedKw =
     rawKw <= 5.5 ? 5 : rawKw <= 11 ? 10 : rawKw <= 16 ? 15 : 20
 
   const panelsNeeded = Math.ceil((recommendedKw * 1000) / 590)
-  const estGeneration = recommendedKw * UNITS_PER_KW_MONTH
+  const estGeneration = recommendedKw * unitsPerKwMonth
   const estMonthlySavings = Math.min(
     estMonthlyBill,
     Math.round(estGeneration * NET_METERING_PER_UNIT)
   )
   const estAnnualSavings = estMonthlySavings * 12
 
-  const estCost =
+  const fallbackCost =
     recommendedKw === 5
       ? 895000
       : recommendedKw === 10
@@ -56,6 +60,7 @@ export function UnitsCalculator({ compact = false }: { compact?: boolean }) {
         : recommendedKw === 15
           ? 2450000
           : 3150000
+  const estCost = calc.systemCosts[recommendedKw] ?? fallbackCost
 
   const paybackYears = Number(
     (estCost / Math.max(1, estAnnualSavings)).toFixed(1)
@@ -63,14 +68,16 @@ export function UnitsCalculator({ compact = false }: { compact?: boolean }) {
   const currencyPrefix = locale === "ur" ? "روپے" : "PKR"
 
   const matchingPackage = React.useMemo(() => {
+    const byTier = products.find((p) => p.calculatorTierKw === recommendedKw)
+    if (byTier) return byTier
     if (recommendedKw <= 5) {
-      return PRODUCTS.find((p) => p.slug === "5kw-hybrid-home-solar-package")
+      return products.find((p) => p.slug === "5kw-hybrid-home-solar-package")
     }
     if (recommendedKw <= 10) {
-      return PRODUCTS.find((p) => p.slug === "10kw-hybrid-lithium-package")
+      return products.find((p) => p.slug === "10kw-hybrid-lithium-package")
     }
-    return PRODUCTS.find((p) => p.slug === "15kw-commercial-hybrid-package")
-  }, [recommendedKw])
+    return products.find((p) => p.slug === "15kw-commercial-hybrid-package")
+  }, [products, recommendedKw])
 
   const whatsAppHref = buildWhatsAppUrl(
     `Smart Sun Power Calculator Estimate:\n- Monthly Units: ${unitsValue} kWh\n- Est. Monthly Bill: ${formatPkr(estMonthlyBill, "en")}\n- Recommended Size: ${recommendedKw}kW (${panelsNeeded}x 590W panels)\n- Generation: ${estGeneration} kWh/mo\n- Est. Cost: ${formatPkr(estCost, "en")}`

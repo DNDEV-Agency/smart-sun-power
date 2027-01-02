@@ -1,9 +1,10 @@
-import { CATEGORIES, PRODUCTS } from "@/data/catalog"
 import { BLOG_POSTS, COMPLETED_PROJECTS } from "@/data/content"
 import { ENGINEERING_SERVICES, SOLUTION_SERVICES } from "@/data/services"
 import { formatPkr, SITE_CONFIG } from "@/lib/site-config"
+import { getCatalogSafe } from "@/lib/storefront"
 
-export function GET() {
+export async function GET() {
+  const { products, categories } = await getCatalogSafe()
   const lines = [
     `# ${SITE_CONFIG.name}`,
     "",
@@ -19,7 +20,7 @@ export function GET() {
     `- [Solar Solutions & Services](${SITE_CONFIG.url}/services): Sector solutions and engineering services`,
     `- [Book a Free Consultation](${SITE_CONFIG.url}/consultation): Schedule a 20-minute engineering call or on-site roof survey`,
     `- [Solar Calculator](${SITE_CONFIG.url}/calculator): kW capacity, panel count, and PKR payback estimator`,
-    `- [Equipment Shop](${SITE_CONFIG.url}/shop): Full PKR catalog (${PRODUCTS.length} items across ${CATEGORIES.length} categories)`,
+    `- [Equipment Shop](${SITE_CONFIG.url}/shop): Full PKR catalog (${products.length} items across ${categories.length} categories)`,
     `- [Customer Reviews](${SITE_CONFIG.url}/reviews): Completed installations with before/after electricity bills`,
     `- [Solar Guides](${SITE_CONFIG.url}/blog): Practical engineering guides for Pakistan`,
     `- [About Smart Sun Power](${SITE_CONFIG.url}/about): Engineering standards & authorized equipment brands`,
@@ -44,13 +45,13 @@ export function GET() {
     ),
     "",
     `## Equipment Categories`,
-    ...CATEGORIES.map(
+    ...categories.map(
       (c) =>
         `- [${c.name.en}](${SITE_CONFIG.url}/shop/${c.slug}): ${c.description.en}`
     ),
     "",
     `## Featured Equipment & Packages`,
-    ...PRODUCTS.map(
+    ...products.map(
       (p) =>
         `- [${p.name.en}](${SITE_CONFIG.url}/products/${p.slug}) (${formatPkr(p.pricePkr)}, ${p.capacityLabel}): ${p.shortDescription.en}`
     ),
